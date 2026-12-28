@@ -1,0 +1,272 @@
+/* 03 Settings: one list of outlined cards; scrolls when a picker is open (DESIGN-SPEC §6.C). Colours: tokens only. */
+.st { height: 100%; }
+.st-body {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(var(--sp-safe-top) + 4px) 20px var(--sp-safe-bottom);
+  display: flex;
+  flex-direction: column;
+}
+.st-head { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.st-back {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--sp-color-surface-2);
+  color: var(--sp-color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.st-back span { width: 10px; height: 10px; margin-left: 4px; border-left: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg); }
+.st-title { margin: 0; font: var(--sp-type-weight-black) 30px var(--sp-font-display); letter-spacing: -0.5px; }
+.st-section { margin: 18px 0 0; font-size: var(--sp-type-size-md); }
+.st-list { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.st-section + .st-list { margin-top: 10px; }
+.st-list + .st-list { margin-top: 12px; }
+.st-card {
+  box-sizing: border-box;
+  border: var(--sp-ui-tile-border);
+  border-radius: 14px;
+  background: var(--sp-color-surface);
+  overflow: hidden;
+}
+.st-row-button {
+  width: 100%;
+  min-height: 64px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--sp-color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--sp-font-body);
+  cursor: pointer;
+}
+.st-row-title { font-size: 17px; font-weight: var(--sp-type-weight-bold); }
+.st-value { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: var(--sp-type-weight-medium); color: var(--sp-color-text-muted); }
+.st-value-marble.sp-marble { width: 22px; height: 22px; }
+.st-chev { width: 8px; height: 8px; margin: 0 4px 4px 4px; border-right: 2.5px solid var(--sp-color-text); border-bottom: 2.5px solid var(--sp-color-text); transform: rotate(45deg); transition: transform var(--sp-motion-fast) var(--sp-motion-ease); }
+[data-open] .st-chev { transform: translateY(4px) rotate(-135deg); }
+
+/* Theme picker (regal.md §5, picker frames replaced 2026-12-15): a 3 + 2 grid. The tile is drawn in the viewer's
+   theme; only its preview carries the tile's own data-theme, so each preview shows its theme. */
+.st-themes {
+  margin: 0 12px 12px;
+  padding: 10px;
+  border: var(--sp-ui-tile-border);
+  border-radius: 12px;
+  background: var(--sp-ui-panel);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.st-theme {
+  grid-column: span 2;
+  min-height: 84px;
+  box-sizing: border-box;
+  padding: 6px 6px 8px;
+  border: var(--sp-ui-tile-border);
+  border-radius: 12px;
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  cursor: pointer;
+}
+/* Row 2 (Christmas, Regal) is centred. */
+.st-theme:nth-child(4) { grid-column: 2 / span 2; }
+.st-theme[aria-selected="true"] { border: var(--sp-ui-st-selected-border, 3px solid var(--sp-color-text)); }
+.st-theme-preview {
+  position: relative;
+  height: 50px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: var(--sp-ui-st-swatch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.st-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--sp-ui-gloss), var(--sp-ui-st-dot-1); box-shadow: var(--sp-ui-st-dot-ring, none); }
+.st-dot:nth-child(2) { background: var(--sp-ui-gloss), var(--sp-ui-st-dot-2); }
+.st-dot:nth-child(3) { background: var(--sp-ui-gloss), var(--sp-ui-st-dot-3); }
+.st-theme-bar { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 4px; border-radius: 2px; background: var(--sp-ui-st-swatch-bar); }
+.st-theme-name { display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; font: var(--sp-type-weight-bold) 13px var(--sp-font-body); }
+
+/* Picker tiles per host theme (picker frames 2026-12-15). The host's colours are literals, as in the frames. No theme and Clean keep the base tile. */
+[data-theme="retro"] .st-theme { border: 2px solid #4A2A8A; border-radius: 8px; background: #140930; color: #F4ECFF; }
+[data-theme="retro"] .st-theme-name { font: 7px 'Press Start 2P', monospace; letter-spacing: 0.5px; text-transform: uppercase; }
+[data-theme="retro"] .st-theme[aria-selected="true"] { border: 3px solid #29E6FF; box-shadow: 0 0 10px #29E6FF; }
+[data-theme="christmas"] .st-theme { border: 2px solid rgba(255,255,255,0.25); background: #0D2438; color: #FFF6E0; }
+[data-theme="christmas"] .st-theme-name { font-family: 'Fredoka', Inter, sans-serif; }
+[data-theme="christmas"] .st-theme[aria-selected="true"] { border: 3px solid #F7C948; box-shadow: 0 0 10px rgba(247,201,72,0.6); }
+[data-theme="regal"] .st-theme { border: 1.5px solid rgba(227,180,60,0.5); background: rgba(6,36,25,0.8); color: #F6EFD9; }
+[data-theme="regal"] .st-theme-name { font-family: 'Cinzel', Georgia, serif; }
+[data-theme="regal"] .st-theme[aria-selected="true"] { border: 3px solid #F8C42E; box-shadow: 0 0 0 1px #9A7420, 0 0 12px rgba(248,196,46,0.5); }
+[data-theme="regal"] .st-themes { border: 1.5px solid #E3B43C; background: rgba(6,36,25,0.85); }
+
+/* Default colour: 4×2 grid (DESIGN-SPEC §6.C row 2b); Retro and Christmas use a list. */
+.st-colors {
+  margin: 0 12px 12px;
+  padding: 10px;
+  border: var(--sp-ui-tile-border);
+  border-radius: 12px;
+  background: var(--sp-ui-panel);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.st-color {
+  position: relative;
+  min-height: 60px;
+  padding: 4px 0;
+  border: var(--sp-ui-tile-border);
+  border-radius: 12px;
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: var(--sp-type-weight-bold) 12px var(--sp-font-body);
+  cursor: pointer;
+}
+.st-color .sp-marble { width: 24px; height: 24px; }
+.st-color[aria-selected="true"] { outline: 3px solid var(--sp-color-text); outline-offset: -3px; }
+.st-check { display: none; }
+
+/* Toggles */
+.st-toggle-row { min-height: 84px; padding: 14px 16px 14px 18px; display: flex; align-items: center; gap: 14px; }
+.st-toggle-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.st-desc { font-size: 14px; line-height: 19px; color: var(--sp-color-text-muted); }
+.st-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  padding: 2px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sp-ui-toggle-off);
+  display: flex;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: background var(--sp-motion-fast) var(--sp-motion-ease);
+}
+/* A 44pt touch target around the 31pt switch. */
+.st-switch::before { content: ''; position: absolute; inset: -7px -4px; }
+.st-switch[aria-checked="true"] { background: var(--sp-color-accent); justify-content: flex-end; }
+.st-switch span { width: 27px; height: 27px; border-radius: 50%; background: var(--sp-color-surface); box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+.st button:focus-visible { outline: 3px solid var(--sp-color-text); outline-offset: 2px; }
+
+/* Retro and Christmas show only the version number on the right (frames). */
+[data-theme="retro"] .st-version-name, [data-theme="christmas"] .st-version-name { display: none; }
+.st-footer { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--sp-color-text-muted); }
+
+/* No theme */
+[data-theme="none"] .st-back { background: var(--sp-color-surface-2); }
+
+/* Retro */
+/* The sunset and the snowy hills would sit behind the cards and the footer and hide their text. */
+.st .sp-sun, .st .sp-hills { display: none; }
+[data-theme="retro"] .st-back { border: 3px solid var(--sp-color-cyan); border-radius: 10px; background: none; color: var(--sp-color-cyan); }
+[data-theme="retro"] .st-back span { width: 0; height: 0; margin: 0; border: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 10px solid currentColor; transform: none; }
+[data-theme="retro"] .st-title { font-size: 24px; color: var(--sp-color-text); text-shadow: 0 0 10px var(--sp-color-magenta); }
+[data-theme="retro"] .st-section { font: 12px var(--sp-font-display); color: var(--sp-color-cyan); }
+[data-theme="retro"] .st-card { border-radius: 10px; background: var(--sp-ui-panel); }
+[data-theme="retro"] .st-card[data-open] { border-color: var(--sp-color-magenta); box-shadow: 0 0 12px var(--sp-color-magenta); }
+[data-theme="retro"] .st-value { font: 12px var(--sp-font-display); color: var(--sp-color-cyan); text-transform: uppercase; }
+[data-theme="retro"] .st-chev { width: 0; height: 0; margin: 0; border: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--sp-color-cyan); transform: none; }
+[data-theme="retro"] [data-open] .st-chev { transform: rotate(180deg); }
+[data-theme="retro"] .st-colors, [data-theme="retro"] .st-themes { border: 0; background: none; margin: 0; }
+[data-theme="retro"] .st-switch { width: 56px; height: 30px; border: 3px solid var(--sp-color-border); border-radius: 6px; background: var(--sp-color-surface-2); box-shadow: none; }
+[data-theme="retro"] .st-switch[aria-checked="true"] { border-color: var(--sp-color-cyan); box-shadow: 0 0 8px var(--sp-color-cyan); }
+[data-theme="retro"] .st-switch span { width: 20px; height: 18px; border-radius: 2px; background: var(--sp-color-text-muted); box-shadow: none; }
+[data-theme="retro"] .st-switch[aria-checked="true"] { background: var(--sp-ui-toggle-off); }
+[data-theme="retro"] .st-switch[aria-checked="true"] span { background: var(--sp-color-cyan); }
+[data-theme="retro"] .st-footer { flex-direction: row; justify-content: space-between; margin-top: 24px; font: 11px var(--sp-font-display); letter-spacing: 1px; text-transform: uppercase; }
+
+/* Retro and Christmas: the colour picker is a list with a check. */
+[data-theme="retro"] .st-colors, [data-theme="christmas"] .st-colors { grid-template-columns: 1fr; gap: 0; padding: 6px; }
+[data-theme="retro"] .st-color, [data-theme="christmas"] .st-color {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 14px;
+  font-size: 17px;
+}
+[data-theme="retro"] .st-color[aria-selected="true"], [data-theme="christmas"] .st-color[aria-selected="true"] { outline: 0; background: var(--sp-ui-row-selected); }
+[data-theme="retro"] .st-check, [data-theme="christmas"] .st-check { display: block; margin-left: auto; color: var(--sp-color-gold); }
+[data-theme="retro"] .st-check { color: var(--sp-color-yellow); }
+
+/* Christmas */
+[data-theme="christmas"] .st-body { padding-top: calc(var(--sp-safe-top) + 6px); }
+[data-theme="christmas"] .st-back { width: 46px; height: 46px; border-radius: 23px; background: var(--sp-color-surface); color: var(--sp-color-text-on-surface); }
+[data-theme="christmas"] .st-title { font: var(--sp-type-weight-bold) 44px var(--sp-font-display); color: var(--sp-color-text); text-shadow: 2px 2px 0 var(--sp-color-accent-dark); }
+[data-theme="christmas"] .st-section { font: var(--sp-type-weight-bold) 17px var(--sp-font-ui); color: var(--sp-color-gold); }
+[data-theme="christmas"] .st-card { border: var(--sp-ui-card-border); border-radius: 16px; background: var(--sp-ui-card); }
+[data-theme="christmas"] .st-row-title { font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .st-value { font: var(--sp-type-weight-semibold) 16px var(--sp-font-ui); color: var(--sp-color-gold); }
+[data-theme="christmas"] .st-chev { width: 0; height: 0; margin: 0; border: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--sp-color-gold); transform: none; }
+[data-theme="christmas"] [data-open] .st-chev { transform: rotate(180deg); }
+[data-theme="christmas"] .st-colors, [data-theme="christmas"] .st-themes { border: 0; background: var(--sp-ui-panel); }
+[data-theme="christmas"] .st-switch { width: 58px; height: 32px; background: var(--sp-ui-toggle-off); }
+[data-theme="christmas"] .st-switch[aria-checked="true"] { background: var(--sp-ui-candy); }
+[data-theme="christmas"] .st-switch span { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+[data-theme="christmas"] .st-switch[aria-checked="true"] span::after { content: '⭐'; }
+[data-theme="christmas"] .st-footer { flex-direction: row; justify-content: space-between; margin-top: 24px; }
+
+/* Regal (settings--*--regal frames): emerald panels with a gold edge, so the cream text reads. The rest of Regal Settings is plan Task 7a. */
+[data-theme="regal"] .st-card { border: 1.5px solid rgba(227,180,60,0.45); background: var(--sp-color-surface-dark); }
+[data-theme="regal"] .st-card[data-open] { border-color: var(--sp-color-gold); }
+[data-theme="regal"] .st-back { border: 2px solid var(--sp-color-gold); background: rgba(6,36,25,0.6); color: var(--sp-color-gold-bright); }
+[data-theme="regal"] .st-value { font: var(--sp-type-weight-bold) 15px var(--sp-font-display); color: var(--sp-color-gold-bright); }
+[data-theme="regal"] .st-chev { border-color: var(--sp-color-gold-bright); }
+
+/* Regal Task 11 (settings--*--regal frames): Cinzel gold headers, 60 px rows, a 56 × 30 gold switch with a dark thumb, a list colour picker, the footer in one row. */
+[data-theme="regal"] .st-body { padding: var(--sp-safe-top) 16px var(--sp-safe-bottom); }
+[data-theme="regal"] .st-head { gap: 10px; min-height: 44px; }
+[data-theme="regal"] .st-back span { width: 8px; height: 8px; margin-left: 3px; border-width: 2px; }
+[data-theme="regal"] .st-title { font: 700 30px var(--sp-font-display); letter-spacing: 0; color: #F6EFD9; }
+[data-theme="regal"] .st-section { margin: 20px 0 0; font: 700 16px var(--sp-font-display); letter-spacing: 1px; color: #E3B43C; }
+[data-theme="regal"] .st-list { margin-top: 10px; gap: 10px; }
+[data-theme="regal"] .st-list + .st-list { margin-top: 10px; }
+[data-theme="regal"] .st-card { border-radius: 14px; background: rgba(6, 36, 25, 0.62); }
+[data-theme="regal"] .st-row-button { min-height: 60px; padding: 0 14px; }
+[data-theme="regal"] .st-row-title { font-size: 16px; font-weight: 700; }
+[data-theme="regal"] .st-toggle-row { min-height: 72px; padding: 12px 14px; gap: 12px; }
+[data-theme="regal"] .st-desc { font-size: 13px; line-height: normal; color: #B9C7B4; }
+[data-theme="regal"] .st-switch { width: 56px; height: 30px; padding: 2px; box-sizing: border-box; border: 2px solid #4E6A5E; border-radius: 999px; background: #0A2A1F; }
+[data-theme="regal"] .st-switch[aria-checked="true"] { border-color: #E3B43C; background: linear-gradient(180deg, #F8C42E, #E3B43C); }
+[data-theme="regal"] .st-switch span { width: 22px; height: 22px; background: #6E8A7E; box-shadow: 0 0 0 1.5px #3A5246; }
+[data-theme="regal"] .st-switch[aria-checked="true"] span { background: #0B3A2C; box-shadow: 0 0 0 1.5px #9A7420; }
+[data-theme="regal"] .st-colors { grid-template-columns: 1fr; gap: 2px; margin: 0; padding: 6px; border: 0; background: rgba(6, 36, 25, 0.85); }
+[data-theme="regal"] .st-color { color: #F6EFD9; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; flex-direction: row; justify-content: flex-start; gap: 12px; font-size: 16px; font-weight: 600; }
+[data-theme="regal"] .st-color .sp-marble { width: 20px; height: 20px; }
+[data-theme="regal"] .st-color[aria-selected="true"] { outline: 0; background: rgba(248, 196, 46, 0.16); }
+[data-theme="regal"] .st-check { display: block; margin-left: auto; color: #F8C42E; }
+[data-theme="regal"] .st-footer { margin-top: 10px; padding-top: 0; flex-direction: row; justify-content: space-between; font-size: 12px; color: #B9C7B4; }
+
+.st-corners { display: none; }
+[data-theme="regal"] .st-corners { display: flex; justify-content: space-between; margin-top: 12px; padding: 0 0 4px; }
+[data-theme="regal"] .st-corners span { width: 44px; height: 44px; background: url('../../assets/regal/filigree-corner.svg') center / contain no-repeat; }
+[data-theme="regal"] .st-corners span:first-child { transform: scaleY(-1); }
+[data-theme="regal"] .st-corners span:last-child { transform: scale(-1, -1); }

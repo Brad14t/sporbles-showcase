@@ -1,0 +1,75 @@
+/* Regal (plan Task 7b): 04 Play vs AI, 05 Lobby waiting, 06 Lobby mode, 07 Colour fight. The pre-lobby screens are dark emerald
+   panels with a gold edge; gold leaf marks the chosen tile and the primary button (docs/design/screens/04–06/*--regal.html). */
+[data-theme="regal"] :is(.ai-mode, .ai-stepper, .ai-diffs, .lw-chip, .lw-mode, .lw-leave, .lw-addbot, .lw-level-pill, .lm-row, .lm-length-value) {
+  background: #11483A;
+  border: 1.5px solid rgba(227,180,60,0.45);
+  color: #F6EFD9;
+  --sp-color-text: #F6EFD9;
+  --sp-color-text-muted: #B9C7B4;
+  box-shadow: none;
+}
+[data-theme="regal"] .ai-diffs { padding: 3px; }
+[data-theme="regal"] .ai-diff { color: #F6EFD9; }
+[data-theme="regal"] .lw-chip[data-swap], [data-theme="regal"] .lm-row[data-swap] { background: rgba(248,196,46,0.18); border-color: #F8C42E; }
+[data-theme="regal"] .lw-mode:disabled { background: #11483A; }
+[data-theme="regal"] .lw-mode[data-dim] { background: #0B3A2C; border: 2px dashed #E3B43C; color: #B9C7B4; }
+
+/* The chosen tile: gold leaf with ink text. */
+[data-theme="regal"] .ai-mode[aria-pressed="true"],
+[data-theme="regal"] .lw-mode[aria-checked="true"],
+[data-theme="regal"] .ai-diff[aria-checked="true"] {
+  background: linear-gradient(180deg, #FBE08A, #E3B43C 45%, #C8952A);
+  border: 2px solid #9A7420;
+  color: #13241D;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1.5px #9A7420, 0 4px 0 #9A7420, 0 8px 14px rgba(0,0,0,0.35);
+}
+[data-theme="regal"] .lw-mode[aria-checked="true"] .lw-ring { border-color: #13241D; }
+[data-theme="regal"] .ai-color[aria-pressed="true"] { box-shadow: 0 0 0 2.5px #F8C42E; }
+
+/* Primary buttons and headings. */
+[data-theme="regal"] .lw-invite,
+[data-theme="regal"] .ai-start,
+[data-theme="regal"] .lw-next,
+[data-theme="regal"] .lm-fight {
+  border: 0;
+  background: linear-gradient(180deg, #FBE08A, #E3B43C 45%, #C8952A);
+  color: #13241D;
+  font: 700 22px var(--sp-font-display);
+ 
+  box-shadow: 0 4px 0 #9A7420, 0 8px 14px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.55);
+}
+[data-theme="regal"] .lb-section,
+[data-theme="regal"] .ai-section { font: 800 15px var(--sp-font-display); letter-spacing: 0.5px; color: #E3B43C; }
+[data-theme="regal"] .lw-dim-head { color: #E3B43C; }
+[data-theme="regal"] .ai-title, [data-theme="regal"] .lm-title { font: 900 24px var(--sp-font-display); letter-spacing: 0.5px; color: #E3B43C; }
+[data-theme="regal"] .lw-code, [data-theme="regal"] .lw-count { color: #F6EFD9; }
+[data-theme="regal"] .lw-tag { background: linear-gradient(180deg, #FBE08A, #E3B43C 60%, #C8952A); color: #13241D; box-shadow: 0 2px 0 #9A7420; }
+[data-theme="regal"] .lw-leave { height: 52px; border: 1.5px solid rgba(227,180,60,0.7); background: transparent; }
+
+/* 07 Colour fight: an ivory sheet with a gold edge over the dimmed lobby. */
+[data-theme="regal"] .cp-sheet { padding: 22px; gap: 18px; background: #F2ECDD; border: 2px solid #E3B43C; color: #13241D; box-shadow: inset 0 0 0 4px #F2ECDD, inset 0 0 0 5px rgba(154,116,32,0.55), 0 18px 40px rgba(0,0,0,0.45); }
+[data-theme="regal"] .cp-title { font-family: var(--sp-font-display); font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #0B3A2C; }
+[data-theme="regal"] .cp-draw-button { min-height: 52px; border: 1.5px solid #E3B43C; background: linear-gradient(180deg, #145A45, #0B3A2C); color: #F8C42E; font: 800 18px var(--sp-font-body); }
+[data-theme="regal"] .cp-slot { border-color: #9A7420; color: #4C5E53; }
+
+/* Task 11 (04–06 frames): the exact sizes. 04's Start game is Inter; 06's is Cinzel. */
+[data-theme="regal"] .ai-start-wrap:not(.lm-start-wrap) .ai-start { height: 64px; border-radius: 16px; font: 900 22px var(--sp-font-body); letter-spacing: 0.5px; }
+[data-theme="regal"] .lm-start-wrap .ai-start { height: 60px; border-radius: 16px; font: 700 21px var(--sp-font-display); letter-spacing: 0.5px; }
+[data-theme="regal"] .ai-step { border: 1.5px solid rgba(227,180,60,0.45); border-radius: 12px; background: #11483A; color: #F6EFD9; }
+[data-theme="regal"] .sp-confirm { border: 2px solid #E3B43C; background: #F2ECDD; box-shadow: inset 0 0 0 4px #F2ECDD, inset 0 0 0 5px rgba(154,116,32,0.55), 0 18px 40px rgba(0,0,0,0.45); }
+[data-theme="regal"] .sp-confirm h2 { font: 900 24px var(--sp-font-display); letter-spacing: 0.5px; color: #0B3A2C; }
+[data-theme="regal"] .lw-invite { height: 52px; border-radius: 14px; font: 700 17px var(--sp-font-display); letter-spacing: 0.5px; }
+[data-theme="regal"] .lw-next { height: 60px; border-radius: 16px; font: 700 21px var(--sp-font-display); letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+[data-theme="regal"] .lw-next::after { content: ''; width: 8px; height: 8px; border-top: 3px solid #13241D; border-right: 3px solid #13241D; transform: rotate(45deg); }
+[data-theme="regal"] .lw-leave { font: 700 16px var(--sp-font-body); }
+[data-theme="regal"] .lm-row { min-height: 52px; }
+[data-theme="regal"] .lm-name { font-size: 16px; }
+[data-theme="regal"] .lm-diagram { margin: 16px 0 18px; }
+[data-theme="regal"] .lm-diagram ~ .lb-section:first-of-type { margin-top: 0; }
+[data-theme="regal"] .lm-banner { background: #0A3428; color: #F6EFD9; }
+[data-theme="regal"] .lm-fight { min-height: 44px; padding: 0 18px; border-radius: 12px; font: 700 15px var(--sp-font-display); letter-spacing: 0.5px; }
+[data-theme="regal"] .lm-fight-first { color: #B9C7B4; font-size: 13px; font-weight: 600; }
+/* 06's switches are the lobby kind (frames): 51 × 31, a white thumb; gold when on, a pale track with a gold hairline when off. Settings' dark-thumb switch is 03 only. */
+[data-theme="regal"] .lm-rules .st-switch { width: 51px; height: 31px; border: 0; border-radius: 16px; background: rgba(246,239,217,0.16); box-shadow: inset 0 0 0 1.5px rgba(227,180,60,0.55); }
+[data-theme="regal"] .lm-rules .st-switch[aria-checked="true"] { background: #E3B43C; box-shadow: none; }
+[data-theme="regal"] .lm-rules .st-switch span, [data-theme="regal"] .lm-rules .st-switch[aria-checked="true"] span { width: 27px; height: 27px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }

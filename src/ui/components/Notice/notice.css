@@ -1,0 +1,58 @@
+/* Screen 23 Notice (docs/design/screens/23-notice). Base = Clean/No theme tokens; Retro and Christmas override below. */
+.sp-notice { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 100%; padding: calc(var(--sp-screen-safe-top, 59px)) 20px calc(var(--sp-screen-safe-bottom, 34px)); background: var(--sp-color-background); color: var(--sp-color-text); font-family: var(--sp-font-body); }
+.sp-notice-card { width: 100%; box-sizing: border-box; padding: 26px 22px 22px; border: 1.5px solid var(--sp-color-border); border-radius: 22px; background: var(--sp-color-surface); box-shadow: var(--sp-shadow-modal); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+[data-theme="none"] .sp-notice-card { border-width: 3px; }
+.sp-notice-title { margin: 0; font-size: 26px; font-weight: 900; color: var(--sp-color-text); }
+.sp-notice-text { margin: 0; font-size: 16px; line-height: 22px; color: var(--sp-color-text-muted); }
+.sp-notice-button { margin-top: 10px; width: 100%; height: 56px; border: 0; border-radius: 16px; background: var(--sp-color-accent); color: var(--sp-color-on-accent, #fff); font: 800 18px var(--sp-font-body); cursor: pointer; }
+.sp-notice-button.sp-notice-quiet { margin-top: 6px; height: 52px; border: 1.5px solid var(--sp-color-border); border-radius: 14px; background: var(--sp-color-surface); color: var(--sp-color-text); font-size: 17px; }
+[data-theme="none"] .sp-notice-button.sp-notice-quiet { border-width: 2px; }
+
+/* Spinner: ring (No theme, Clean). */
+.sp-notice-spin-ring { width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--sp-color-surface-2); border-top-color: var(--sp-color-text); animation: sp-notice-spin 0.9s linear infinite; }
+@keyframes sp-notice-spin { to { transform: rotate(360deg); } }
+
+/* Rematch wait rows and countdown. */
+.sp-rw-rows { list-style: none; margin: 2px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.sp-rw-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--sp-color-border); border-radius: 12px; background: var(--sp-color-surface); }
+[data-theme="none"] .sp-rw-row { border-width: 2px; }
+.sp-rw-marble { flex-shrink: 0; display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(17,17,17,0.45); background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.8) 0 12%, rgba(255,255,255,0) 32%), var(--m); box-shadow: inset 0 -2px 4px rgba(0,0,0,0.2); }
+.sp-rw-name { flex: 1; min-width: 0; text-align: left; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-rw-state { display: flex; align-items: center; gap: 4px; }
+.sp-rw-back { font-size: 18px; font-weight: 900; color: var(--sp-color-success, #1F8A4C); }
+.sp-rw-wait { font-size: 14px; font-weight: 600; color: var(--sp-color-text-muted); }
+.sp-rw-bot { font-size: 15px; }
+.sp-rw-timer { margin-top: 4px; font: 900 40px/1 var(--sp-font-body); font-variant-numeric: tabular-nums; color: var(--sp-color-text); }
+
+/* Retro: dark card, yellow edge, hard shadow, pixel font; pixel-block spinner. */
+[data-theme="retro"] .sp-notice { background: transparent; }
+[data-theme="retro"] .sp-notice-card { padding: 24px 18px 20px; gap: 14px; border: 3px solid #FFD23F; border-radius: 10px; background: #140930; box-shadow: 0 0 18px rgba(255,210,63,0.35), 4px 4px 0 #07031A; }
+[data-theme="retro"] .sp-notice-title { font-family: var(--sp-font-display); font-size: 16px; font-weight: 400; line-height: 1.5; color: #F4EEFF; text-shadow: 0 0 10px #FF2BD6; }
+[data-theme="retro"] .sp-notice-text { font-size: 15px; line-height: 21px; color: #B9AEE0; }
+[data-theme="retro"] .sp-notice-button { margin-top: 8px; height: 56px; box-sizing: border-box; border: 3px solid #29E6FF; border-radius: 10px; background: #29E6FF; color: #140930; box-shadow: 0 0 12px #29E6FF88, inset 0 -4px 0 rgba(0,0,0,0.25); font: 400 12px var(--sp-font-display); letter-spacing: 0.5px; }
+[data-theme="retro"] .sp-notice-button.sp-notice-quiet { margin-top: 4px; height: 52px; border: 3px solid #FF2BD6; background: #0B0524; color: #FF2BD6; box-shadow: 0 0 10px #FF2BD666; font-size: 11px; }
+[data-theme="retro"] .sp-notice-spin-retro { display: grid; grid-template-columns: repeat(3, 12px); gap: 4px; }
+[data-theme="retro"] .sp-notice-block { width: 12px; height: 12px; background: #2A1660; animation: sp-notice-pix 0.8s steps(1) infinite; }
+@keyframes sp-notice-pix { 0%, 24% { background: #29E6FF; box-shadow: 0 0 8px #29E6FF; } 25%, 100% { background: #2A1660; box-shadow: none; } }
+[data-theme="retro"] .sp-rw-row { border: 2px solid #4A2A8A; border-radius: 6px; background: #0B0524; }
+[data-theme="retro"] .sp-rw-marble { width: 20px; height: 20px; box-sizing: border-box; border: 2.2px solid var(--m); background: radial-gradient(circle at 35% 30%, #fff 0 10%, color-mix(in srgb, var(--m) 40%, transparent) 30%, color-mix(in srgb, var(--m) 67%, transparent) 100%); box-shadow: 0 0 6px var(--m), 0 0 13px color-mix(in srgb, var(--m) 40%, transparent); }
+[data-theme="retro"] .sp-rw-name { font-size: 15px; font-weight: 800; color: #F4EEFF; }
+[data-theme="retro"] .sp-rw-back { font-family: var(--sp-font-display); font-size: 14px; font-weight: 400; color: #7CE800; text-shadow: 0 0 8px #7CE800; }
+[data-theme="retro"] .sp-rw-wait { font-family: var(--sp-font-display); font-size: 9px; font-weight: 400; color: #FFD23F; animation: sp-notice-blink 1s steps(1) infinite; }
+@keyframes sp-notice-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.35; } }
+[data-theme="retro"] .sp-rw-timer { font: 400 28px/1 var(--sp-font-display); color: #FFD23F; text-shadow: 3px 3px 0 #FF2BD6; }
+[data-theme="retro"] .sp-notice-caps .sp-notice-text { font-family: var(--sp-font-display); font-size: 9px; line-height: 1.8; }
+
+/* Christmas: cream card with a candy-cane border; bauble-ring spinner. */
+[data-theme="christmas"] .sp-notice { background: transparent; }
+[data-theme="christmas"] .sp-notice-card { padding: 24px 20px 20px; border: 6px solid transparent; border-radius: 20px; background: linear-gradient(#FFFDF7, #FFFDF7) padding-box, repeating-linear-gradient(-45deg, #E3263C 0 9px, #FFFFFF 9px 18px) border-box; box-shadow: 0 10px 28px rgba(0,0,0,0.45); color: #1B2B38; }
+[data-theme="christmas"] .sp-notice-title { font-family: var(--sp-font-display); font-weight: 700; font-size: 38px; line-height: 1.05; color: #A8101F; }
+[data-theme="christmas"] .sp-notice-text { font-family: Fredoka, Inter, sans-serif; font-size: 17px; line-height: 23px; color: #3D4F5C; }
+[data-theme="christmas"] .sp-notice-button { height: 58px; border-radius: 14px; background: #E3263C; color: #fff; box-shadow: 0 5px 0 #A8101F, 0 8px 18px rgba(0,0,0,0.3); font: 700 20px Fredoka, Inter, sans-serif; }
+[data-theme="christmas"] .sp-notice-button.sp-notice-quiet { height: 52px; border: 2px solid #0F3D2E; background: #FFFDF7; color: #0F3D2E; box-shadow: 0 4px 0 #0F3D2E; font-size: 19px; }
+[data-theme="christmas"] .sp-notice-spin-xmas { display: inline-flex; width: 52px; height: 52px; animation: sp-notice-spin 1.4s linear infinite; }
+[data-theme="christmas"] .sp-rw-row { border: 1.5px solid #D9CBB0; background: #FFFDF7; }
+[data-theme="christmas"] .sp-rw-name { font-family: Fredoka, Inter, sans-serif; font-weight: 600; color: #1B2B38; }
+[data-theme="christmas"] .sp-rw-back { color: #17603F; }
+[data-theme="christmas"] .sp-rw-wait { color: #3D4F5C; }
+[data-theme="christmas"] .sp-rw-timer { font: 700 40px/1 Fredoka, Inter, sans-serif; color: #0F3D2E; }

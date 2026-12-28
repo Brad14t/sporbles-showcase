@@ -1,0 +1,27 @@
+/* Safe areas (phase-3-ui §2.3): the device's insets, falling back to the iPhone 16 tokens. */
+:root {
+  --sp-safe-top: env(safe-area-inset-top, var(--sp-screen-safe-top));
+  --sp-safe-bottom: env(safe-area-inset-bottom, var(--sp-screen-safe-bottom));
+}
+html, body, #root { margin: 0; height: 100%; }
+body { background: var(--sp-color-background); color: var(--sp-color-text); font-family: var(--sp-font-body); }
+/* Each screen pads itself for the safe areas, so its backdrop can run under the status bar. */
+.app { position: relative; height: 100%; min-height: 100%; box-sizing: border-box; background: var(--sp-color-background); }
+.app > .sp-screen { height: 100%; }
+
+/* Crash screen (ErrorBoundary). */
+.crash { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-space-4); min-height: 100%; padding: calc(var(--sp-safe-top) + var(--sp-space-5)) var(--sp-space-5) calc(var(--sp-safe-bottom) + var(--sp-space-5)); box-sizing: border-box; text-align: center; }
+.crash-title { margin: 0; font: var(--sp-type-weight-bold) var(--sp-type-size-xl) var(--sp-font-body); }
+.crash-text { margin: 0; color: var(--sp-color-text-muted); font-size: var(--sp-type-size-md); }
+.crash-button { min-height: 48px; padding: 0 var(--sp-space-5); border: 0; border-radius: var(--sp-radius-md); background: var(--sp-color-accent); color: var(--sp-color-on-accent); font: var(--sp-type-weight-bold) var(--sp-type-size-lg) var(--sp-font-body); }
+
+/* Always portrait: while the phone is sideways, #root is counter-rotated (portraitGuard.ts). */
+/* Game screens 09–18 never scroll or bounce (Blake, 2026-12-05; noScroll.ts): the document is pinned and
+   iOS overscroll (the rubber-band) is off; taps can't double-tap-zoom. */
+html.sp-fixed, html.sp-fixed body { overflow: hidden; overscroll-behavior: none; height: var(--sp-app-height, 100%); }
+html.sp-fixed body { position: fixed; top: 0; left: 0; right: 0; width: 100%; }
+/* appHeight.ts: the home-screen app's real height (iOS can report the page one status bar short). */
+html.sp-fixed #root { height: var(--sp-app-height, 100%); }
+html.sp-fixed #root { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+html.sp-turned, html.sp-turned body { overflow: hidden; height: 100%; }
+html.sp-turned #root { overflow: auto; }

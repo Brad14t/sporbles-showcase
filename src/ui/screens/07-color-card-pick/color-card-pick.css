@@ -1,0 +1,92 @@
+/* 07 Colour fight (docs/design/screens/07-color-card-pick). A sheet over the dimmed lobby. --m = the fought colour. */
+.cp { height: 100%; display: flex; align-items: center; justify-content: center; }
+.cp .sp-sun { display: none; }
+.cp-scrim { position: absolute; inset: 0; z-index: 1; background: var(--sp-ui-scrim); }
+.cp-sheet {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 40px);
+  box-sizing: border-box;
+  padding: 24px 22px 26px;
+  border: 2px solid var(--sp-color-accent);
+  border-radius: 22px;
+  background: var(--sp-color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.cp-title { align-self: flex-start; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 900; }
+.cp-title-marble.sp-marble { width: 24px; height: 24px; }
+.cp-sub { margin: -6px 0 0; font-weight: 700; }
+
+/* Deck: three backs in the fought colour, slightly offset. */
+.cp-deck { position: relative; width: 100px; height: 132px; margin-top: 4px; }
+/* Blake, 2026-12-07: the deck itself draws; as a button it keeps the picture's look. */
+button.cp-deck { display: block; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.cp-deck:active { transform: scale(0.97); }
+.cp-back { position: absolute; left: 0; top: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
+.cp-back:nth-child(1) { transform: translate(-10px, 8px); filter: brightness(0.9); }
+.cp-back:nth-child(2) { transform: translate(-5px, 4px); filter: brightness(0.95); }
+
+.cp-draws { display: flex; gap: 36px; }
+.cp-draw { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cp-card, .cp-slot { width: 90px; height: 126px; box-sizing: border-box; border-radius: 10px; }
+
+.cp-slot { border: 2.5px dashed var(--sp-ui-cp-slot); display: flex; align-items: center; justify-content: center; padding: 8px; font-size: 15px; font-weight: 700; color: var(--sp-ui-cp-slot-text); }
+.cp-who { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; }
+.cp-who .sp-marble { width: 22px; height: 22px; }
+/* Every theme: the losing card steps back once the fight is settled. */
+.cp button:focus-visible { outline: 3px solid var(--sp-color-text); outline-offset: 2px; }
+.cp-winner { position: absolute; top: -26px; left: -20px; transform: rotate(-6deg); font-size: 14px; font-weight: 900; }
+
+.cp-draw-button { min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--sp-color-accent); color: var(--sp-color-on-accent); font: 800 20px var(--sp-font-body); }
+.cp-footer { margin: 0; font-size: 14px; color: var(--sp-color-text-muted); }
+.cp-keeps { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
+.cp-repick { margin: 0; font-size: 16px; color: var(--sp-color-text-muted); }
+.cp-colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 30px; }
+.cp-color { width: 44px; height: 44px; padding: 0; border: 0; background: none; position: relative; }
+.cp-color .sp-marble { width: 36px; height: 36px; }
+/* DESIGN-SPEC §6.E: taken colours are greyed out and crossed. */
+.cp-color:disabled .sp-marble { opacity: 0.35; }
+.cp-color:disabled::after { content: ''; position: absolute; left: 4px; right: 4px; top: 50%; height: 3px; border-radius: 2px; background: var(--sp-ui-cp-cross); transform: rotate(-45deg); }
+
+/* Retro: neon sheet, pixel type, neon card outlines. */
+[data-theme="retro"] .cp-sheet { border: 3px solid var(--sp-ui-error); border-radius: 18px; background: var(--sp-ui-panel); box-shadow: 0 0 18px var(--sp-ui-error); }
+[data-theme="retro"] .cp-title { align-self: center; font: 18px var(--sp-font-display); color: var(--sp-ui-error); }
+[data-theme="retro"] .cp-sub { font: 12px var(--sp-font-display); color: var(--sp-color-yellow); }
+[data-theme="retro"] .cp-slot { border: 3px dashed var(--sp-ui-retro-tile); color: var(--sp-color-text-muted); font: 11px/1.5 var(--sp-font-display); }
+[data-theme="retro"] .cp-winner { font: 14px var(--sp-font-display); color: var(--sp-color-yellow); text-shadow: 2px 2px 0 var(--sp-color-magenta); }
+/* Frame: full-width cyan arcade button, one line. */
+[data-theme="retro"] .cp-draw-button { align-self: stretch; min-height: 0; height: 52px; padding: 0 8px; border: 3px solid var(--sp-color-cyan); border-radius: 10px; background: var(--sp-color-cyan); color: var(--sp-color-on-accent); box-shadow: var(--sp-ui-glow-cyan); font: 11px var(--sp-font-display); letter-spacing: 0.5px; white-space: nowrap; }
+[data-theme="retro"] .cp-keeps { font: 16px var(--sp-font-display); color: var(--sp-color-yellow); }
+[data-theme="retro"] .cp-color:disabled .sp-marble { opacity: 0.3; filter: grayscale(0.6); }
+
+/* Christmas: cream card with a candy-cane top, gingerbread deck. */
+[data-theme="christmas"] .cp-sheet { overflow: hidden; padding-top: 38px; border: 0; background: var(--sp-color-surface); color: var(--sp-color-text-on-surface); }
+[data-theme="christmas"] .cp-sheet::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--sp-ui-candy); }
+[data-theme="christmas"] .cp-title { align-self: center; font: var(--sp-type-weight-bold) 34px var(--sp-font-display); color: var(--sp-color-accent); }
+[data-theme="christmas"] .cp-sub { font: var(--sp-type-weight-bold) 17px var(--sp-font-ui); color: var(--sp-ui-lw-tag-ink); }
+[data-theme="christmas"] .cp-slot { font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .cp-who { font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .cp-winner { font: var(--sp-type-weight-bold) 18px var(--sp-font-display); color: var(--sp-color-accent); }
+[data-theme="christmas"] .cp-draw-button { background: var(--sp-ui-gift-green); box-shadow: var(--sp-ui-gift-lip); color: var(--sp-color-text); font: var(--sp-type-weight-bold) 20px var(--sp-font-ui); }
+[data-theme="christmas"] .cp-keeps { font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .cp-repick, [data-theme="christmas"] .cp-footer { color: var(--sp-ui-cp-muted); }
+/* Christmas frames tilt the top card of the deck. */
+[data-theme="christmas"] .cp-back:nth-child(3) { transform: rotate(3deg); }
+/* Christmas result (07 result frame): the deck bursts snowflakes, stars and presents; each losing card gets a bobbing lump of coal. */
+.cp-burst { position: absolute; left: 50%; top: 30%; z-index: 3; line-height: 1; opacity: 0; pointer-events: none; animation: cp-burst 2s ease-out infinite; }
+@keyframes cp-burst {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; }
+}
+.cp-coal { position: absolute; right: -14px; bottom: 22px; width: 20px; height: 16px; border-radius: 45% 55% 40% 50%; background: var(--sp-ui-cp-coal); animation: cp-bob 1.4s ease-in-out infinite; }
+@keyframes cp-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .cp-burst { display: none; } }
+
+/* Live: the auto-draw / auto-pick countdown (C-188, C-189). */
+.cp-clock { margin: 0; font-size: 15px; font-weight: 800; color: var(--sp-color-text-muted); }
+.cp-draw-button:disabled { opacity: 0.5; }

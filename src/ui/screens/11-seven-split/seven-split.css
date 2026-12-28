@@ -1,0 +1,79 @@
+/* 11 Seven split panel (11 seven-split frames; the same layout in every theme). */
+.sv-panel {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  /* 212 pt from the bottom of the frame, which includes the 34 pt home-indicator inset, less the 09 shift. */
+  bottom: calc(178px - var(--gb-shift, 0px) + var(--sp-safe-bottom));
+  z-index: 6;
+  box-sizing: border-box;
+  padding: 14px 14px 16px;
+  border: var(--sp-ui-sv-edge);
+  border-radius: 20px;
+  background: var(--sp-ui-sv-bg);
+  color: var(--sp-ui-sv-text);
+  box-shadow: 0 12px 30px var(--sp-ui-shade-25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: Inter, system-ui, sans-serif;
+}
+.sv-head { display: flex; align-items: baseline; justify-content: space-between; }
+.sv-title { font-size: 18px; font-weight: 900; }
+.sv-left { font-size: 13px; font-weight: 700; color: var(--sp-ui-sv-muted); }
+.sv-row { display: flex; flex-direction: column; gap: 6px; }
+.sv-row-label { font-size: 12px; font-weight: 800; color: var(--sp-ui-sv-muted); }
+.sv-chips { display: flex; justify-content: space-between; }
+.sv-chip {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sp-ui-sv-bg);
+  box-shadow: inset 0 0 0 3.5px var(--sp-ui-sv-coin), inset 0 0 0 5px var(--sp-ui-sv-coin-edge), 0 1px 3px var(--sp-ui-shade-20);
+  font: 900 17px Inter, sans-serif;
+  color: var(--sp-ui-sv-text);
+  cursor: pointer;
+}
+.sv-chip[data-kill] {
+  border: 3px solid var(--sp-color-kill);
+  border-radius: 10px;
+  background: var(--sp-ui-sv-kill-bg);
+  box-shadow: none;
+  color: var(--sp-ui-sv-kill-text);
+}
+/* C-181: the first tap on a kill chip marks it. */
+.sv-chip[data-kill][data-marked] { background: var(--sp-color-kill); color: var(--sp-ui-pl-label-text); box-shadow: var(--sp-ui-pl-kill-shadow); }
+/* 44 pt hit areas round the 40 px chips. */
+.sv-chip::before, .sv-house::before { content: ''; position: absolute; inset: -2px; }
+.sv-houses { display: flex; gap: 12px; }
+.sv-house { position: relative; width: 42px; height: 42px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sv-house svg { position: absolute; inset: 0; }
+.sv-house span { position: relative; display: block; padding-top: 12px; font: 900 16px Inter, sans-serif; color: var(--sp-ui-sv-house-text); }
+.sv-legend { display: flex; gap: 14px; font-size: 12px; color: var(--sp-ui-sv-muted); }
+.sv-legend-kill { color: var(--sp-ui-sv-kill-text); font-weight: 700; }
+
+/* Step numbers on the board: every space the picked marble passes or lands on, a small number beside the
+   spot (Blake, 2026-12-05; §14.4). Spots it only passes get a faint ring; marbles it kills on the way, the kill halo. */
+.pl-path { display: contents; }
+.gb-board .pl-path > span { position: absolute; box-sizing: border-box; pointer-events: none; }
+.gb-board .pl-path > .pl-ring { z-index: 4; border-radius: 50%; border: 2px dashed var(--sp-ui-sv-step); opacity: 0.55; }
+/* With the "how far?" panel open, landing spots aren't lit targets: a solid ring in the lit-spot colours, at full
+   strength, so they stand out from spaces the marble only passes (R3, Blake 2026-12-05). */
+.gb-board .pl-path[data-ring="land"] > .pl-ring { border: var(--sp-ui-pl-target); background: var(--sp-ui-pl-target-fill); border-radius: var(--sp-ui-pl-target-radius); opacity: 1; }
+.gb-board .pl-path > .pl-step {
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sp-ui-sv-step);
+  font: var(--sp-ui-sv-step-font);
+  text-shadow: var(--sp-ui-sv-step-shadow);
+  background: var(--sp-ui-sv-step-bg);
+  border-radius: 50%;
+  box-shadow: var(--sp-ui-sv-step-ring);
+}
+.gb-board .pl-path[data-kill] > .pl-step { color: var(--sp-color-kill); }
+.gb-board .pl-path[data-ring="pass"] > .pl-step { opacity: 0.8; }

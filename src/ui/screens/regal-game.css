@@ -1,0 +1,28 @@
+/* Regal (plan Task 7c): the in-game overlays 11–19. Colours come from the Regal --sp-ui-* tokens (screen-tokens.css); this file holds the type. */
+[data-theme="regal"] .sh-title { font-weight: 900; color: #13241D; }
+[data-theme="regal"] .sh-close { border: 0; background: #0B3A2C; font: 900 18px Inter, system-ui, sans-serif; letter-spacing: 0.5px; }
+[data-theme="regal"] .cv-passed { background: #C8102E; border: 1.5px solid #E3B43C; color: #FFFFFF; }
+[data-theme="regal"] .cv-passed::after { background: #C8102E; border-color: #E3B43C; }
+[data-theme="regal"] .cv-passed-title { font-family: var(--sp-font-display); letter-spacing: 1px; }
+/* Checkpoint B review: the interim ink rule (screen-tokens.css) is more specific than these, and Regal's Close colour is a gradient, not a colour. */
+[data-theme="regal"] .lba-btn[data-primary] { color: var(--sp-ui-sh-close-text); }
+[data-theme="regal"] .cn-card[data-error] { border: 3px solid #E3B43C; }
+
+/* Task 11 batch 2 (09 --regal frames): malachite behind the board; the Leave card is gold-edged with an Inter title and a white Stay. */
+[data-theme="regal"] .gb { background: #062419 url('../assets/regal/malachite-bg.svg') center / cover no-repeat; }
+[data-theme="regal"] .gb .sp-confirm { border: 3px solid #E3B43C; box-shadow: none; }
+[data-theme="regal"] .gb .sp-confirm h2 { font: 900 24px var(--sp-font-body); letter-spacing: 0; color: #13241D; }
+[data-theme="regal"] .gb .sp-confirm-safe { background: #FFFFFF; border: 2px solid #111111; color: #111111; }
+/* Batch 3: Cancel on the collusion sheet keeps its pill look (the solid Close above is for Close only); the vote strip's title reads on the dark tray. */
+[data-theme="regal"] .cv-call .sh-close { border: var(--sp-ui-sh-pill-edge); background: var(--sp-ui-sh-pill-bg); color: var(--sp-ui-sh-pill-text); }
+[data-theme="regal"] .cv-banner-title { color: #FF5A6E; }
+
+/* 19 Connection (--regal frames): a 300 px card with smaller type than Clean's. */
+[data-theme="regal"] .cn-card { padding: 22px; border-radius: 22px; gap: 10px; }
+[data-theme="regal"] .cn-card[data-error] { gap: 10px; }
+[data-theme="regal"] .cn-icon { font-size: 44px; }
+[data-theme="regal"] .cn-title { margin: 0; font: 900 20px var(--sp-font-display); color: #0B3A2C; }
+[data-theme="regal"] .cn-text { font-size: 14px; line-height: normal; color: #4C5E53; }
+[data-theme="regal"] .cn-primary, [data-theme="regal"] .cn-secondary { border-radius: 14px; }
+[data-theme="regal"] .cn-primary { min-height: 50px; margin-top: 0; font: 900 17px var(--sp-font-body); background: #0B3A2C; color: #F8C42E; }
+[data-theme="regal"] .cn-secondary { min-height: 44px; border: 2px solid #0B3A2C; background: #F2ECDD; color: #13241D; font: 800 15px var(--sp-font-body); }

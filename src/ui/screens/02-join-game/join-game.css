@@ -1,0 +1,100 @@
+/* 02 Join modal (DESIGN-SPEC §6.B.1). Colours: tokens only. */
+.jg { position: absolute; inset: 0; z-index: 10; }
+.jg-scrim { position: absolute; inset: 0; background: var(--sp-ui-scrim); }
+.jg-dialog {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 250px;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 2px solid var(--sp-color-accent);
+  border-radius: 22px;
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--sp-shadow-modal);
+}
+.jg-head { display: flex; align-items: center; justify-content: space-between; }
+.jg-head h2 { margin: 0; font: 800 24px var(--sp-font-body); }
+.jg-close {
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--sp-color-text);
+  font-size: 20px;
+  cursor: pointer;
+}
+.jg-field { display: flex; flex-direction: column; gap: 6px; }
+.jg-field label { font-size: 14px; font-weight: var(--sp-type-weight-semibold); }
+.jg-code {
+  height: 60px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 2px solid var(--sp-color-border);
+  border-radius: 12px;
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  font: 800 28px var(--sp-font-body);
+  letter-spacing: 10px;
+  text-align: center;
+  text-transform: uppercase;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.jg-code:focus-visible { outline: 3px solid var(--sp-color-text); outline-offset: 2px; }
+[data-error] .jg-code { border: 3px solid var(--sp-ui-error); background: var(--sp-ui-error-bg); }
+.jg-error { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: var(--sp-type-weight-semibold); color: var(--sp-ui-error); }
+/* Phase 3 "online is coming": plain text colour, not error red. */
+.jg-join {
+  height: 56px;
+  border: 2px solid var(--sp-color-accent);
+  border-radius: 14px;
+  background: var(--sp-color-accent);
+  color: var(--sp-color-on-accent);
+  font: 800 20px var(--sp-font-body);
+  cursor: pointer;
+}
+.jg-join:disabled { border-color: var(--sp-color-border); background: var(--sp-ui-disabled-bg); color: var(--sp-ui-disabled-text); cursor: default; }
+.jg-cancel {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--sp-color-text-muted);
+  font: var(--sp-type-weight-semibold) 15px var(--sp-font-body);
+  cursor: pointer;
+}
+.jg button:focus-visible { outline: 3px solid var(--sp-color-text); outline-offset: 2px; }
+[data-theme="christmas"] .jg button:focus-visible, [data-theme="christmas"] .jg-code:focus-visible { outline-color: var(--sp-color-text-on-surface); }
+
+/* Retro */
+[data-theme="retro"] .jg-dialog { border: 3px solid var(--sp-color-cyan); border-radius: 10px; background: var(--sp-color-surface-2); box-shadow: 0 0 18px var(--sp-color-cyan); }
+[data-theme="retro"] .jg-head h2 { font: 14px var(--sp-font-display); color: var(--sp-color-cyan); }
+[data-theme="retro"] .jg-dialog[data-error] .jg-code { border-color: var(--sp-color-danger); box-shadow: 0 0 12px var(--sp-color-danger); }
+[data-theme="retro"] .jg-error { color: var(--sp-color-danger); }
+[data-theme="retro"] .jg-field label { font: 10px var(--sp-font-display); letter-spacing: 1px; color: var(--sp-color-cyan); }
+[data-theme="retro"] .jg-code { border: 3px solid var(--sp-color-cyan); border-radius: 10px; background: var(--sp-color-background); font: 22px var(--sp-font-display); }
+[data-theme="retro"] .jg-join { border: 3px solid var(--sp-color-magenta); border-radius: 10px; background: var(--sp-color-magenta); color: var(--sp-color-on-accent); font: 14px var(--sp-font-display); box-shadow: var(--sp-ui-glow-magenta); }
+[data-theme="retro"] .jg-join:disabled { border-color: var(--sp-ui-disabled-text); background: var(--sp-ui-disabled-bg); color: var(--sp-ui-disabled-text); box-shadow: none; }
+[data-theme="retro"] .jg-cancel { font: 10px var(--sp-font-display); }
+
+/* Christmas */
+[data-theme="christmas"] .jg-dialog { border: 3px solid var(--sp-color-gold); border-radius: 20px; background: var(--sp-color-surface); color: var(--sp-color-text-on-surface); }
+[data-theme="christmas"] .jg-head h2 { font: var(--sp-type-weight-bold) 26px var(--sp-font-ui); color: var(--sp-color-accent); }
+[data-theme="christmas"] .jg-close { color: var(--sp-color-text-on-surface); }
+[data-theme="christmas"] .jg-field label { font: var(--sp-type-weight-semibold) 15px var(--sp-font-ui); }
+[data-theme="christmas"] .jg-code { border-color: var(--sp-color-border); background: var(--sp-color-parchment); color: var(--sp-color-text-on-surface); font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .jg-dialog[data-error] .jg-code { background: var(--sp-color-parchment); border-color: var(--sp-color-accent); }
+[data-theme="christmas"] .jg-error { color: var(--sp-color-accent-dark); }
+[data-theme="christmas"] .jg-join { border: 0; background: var(--sp-ui-gift-red); color: var(--sp-color-on-accent); font: var(--sp-type-weight-bold) 20px var(--sp-font-ui); box-shadow: var(--sp-ui-gift-lip); }
+[data-theme="christmas"] .jg-join:disabled { filter: saturate(0.3) brightness(0.85); opacity: 0.55; box-shadow: none; }
+[data-theme="christmas"] .jg-cancel { color: var(--sp-color-text-on-surface); font-family: var(--sp-font-ui); }
+
+/* Phase 3 "online is coming" (Blake, 2026-12-03): news, so plain text colour, not error red. Last, so it wins over the theme error colours. */
+[data-theme] .jg-error.jg-info { color: var(--sp-color-text); font-weight: var(--sp-type-weight-medium); }
+[data-theme="christmas"] .jg-error.jg-info { color: var(--sp-color-text-on-surface); }

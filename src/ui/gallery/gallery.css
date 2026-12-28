@@ -1,0 +1,22 @@
+.gallery { padding: var(--sp-space-4); }
+.gallery-title { font-size: var(--sp-type-size-lg); margin: 0 0 var(--sp-space-4); }
+.gallery-grid { display: flex; flex-wrap: wrap; gap: var(--sp-space-5); }
+.gallery-item { margin: 0; }
+/* An iPhone 16 frame; safe areas use the iPhone 16 tokens, since a desktop browser reports none. */
+.gallery-frame {
+  --sp-safe-top: var(--sp-screen-safe-top);
+  --sp-safe-bottom: var(--sp-screen-safe-bottom);
+  position: relative;
+  overflow: hidden;
+  width: var(--sp-screen-width);
+  height: var(--sp-screen-height);
+  border-radius: 55px;
+  outline: 10px solid #111;
+  background: var(--sp-color-background);
+  color: var(--sp-color-text);
+  font-family: var(--sp-font-body);
+}
+.gallery-frame > .sp-screen { height: 100%; }
+/* One frame alone, edge to edge, for screenshots. */
+.gallery-solo { border-radius: 0; outline: 0; }
+.gallery-item figcaption { margin-top: var(--sp-space-3); font-size: var(--sp-type-size-sm); color: var(--sp-color-text-muted); }

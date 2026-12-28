@@ -1,0 +1,118 @@
+@import './screen-tokens.css';
+
+/* A screen fills its frame: the phone in the app, a 393×852 frame in the gallery. */
+.sp-screen {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--sp-color-background);
+  color: var(--sp-color-text);
+  font-family: var(--sp-font-body);
+}
+
+/* Marbles: the colour is locked (--m); only the finish follows the theme. */
+.sp-marble {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: var(--sp-ui-marble-border);
+  background: var(--sp-ui-marble-gloss), var(--m);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25), inset 0 -3px 5px rgba(0,0,0,0.18);
+}
+.sp-marble-row { display: flex; justify-content: center; height: 42px; }
+.sp-marble-row .sp-marble + .sp-marble { margin-left: -10px; }
+[data-theme="none"] .sp-marble { box-shadow: none; }
+[data-theme="retro"] .sp-marble-row { gap: 6px; height: auto; }
+[data-theme="retro"] .sp-marble-row .sp-marble { width: 30px; height: 30px; margin-left: 0; box-shadow: 0 0 8px var(--m), 0 0 18px var(--m); }
+/* Christmas: the marbles hang as baubles on gold strings. */
+[data-theme="christmas"] .sp-marble-row { justify-content: space-between; height: 120px; padding: 0 6px; align-items: flex-start; }
+[data-theme="christmas"] .sp-marble-row .sp-marble {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  margin-top: calc(26px + var(--drop, 0px));
+  box-shadow: 0 0 8px var(--m);
+  transform-origin: 50% calc(-26px - var(--drop, 0px));
+  animation: sp-swing 3s ease-in-out infinite;
+}
+[data-theme="christmas"] .sp-marble-row .sp-marble::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  bottom: 100%;
+  width: 1.5px;
+  height: calc(26px + var(--drop, 0px));
+  background: var(--sp-color-gold);
+}
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(2) { --drop: 18px; animation-delay: 0.3s; }
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(3) { --drop: 8px; animation-delay: 0.6s; }
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(4) { --drop: 26px; animation-delay: 0.9s; }
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(5) { --drop: 4px; animation-delay: 1.2s; }
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(6) { --drop: 20px; animation-delay: 1.5s; }
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(7) { --drop: 12px; animation-delay: 1.8s; }
+[data-theme="christmas"] .sp-marble-row .sp-marble:nth-child(8) { --drop: 0px; animation-delay: 2.1s; }
+@keyframes sp-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* Backdrops: only Retro and Christmas draw one. */
+.sp-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; display: none; }
+[data-theme="retro"] .sp-backdrop, [data-theme="christmas"] .sp-backdrop { display: block; }
+[data-theme="retro"] .sp-backdrop { background: var(--sp-ui-retro-sky); }
+[data-theme="christmas"] .sp-backdrop { background: var(--sp-ui-xmas-sky); }
+.sp-backdrop > * { position: absolute; }
+.sp-stars { inset: 0; }
+.sp-stars span { position: absolute; border-radius: 50%; background: var(--sp-color-text); animation: sp-twinkle 3s ease-in-out infinite; }
+@keyframes sp-twinkle { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
+.sp-sun, .sp-grid-wrap, .sp-horizon, .sp-moon, .sp-snow, .sp-hills { display: none; }
+
+[data-theme="retro"] .sp-sun {
+  display: block;
+  left: 50%;
+  bottom: 42px;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  border-radius: 50%;
+  background: var(--sp-ui-retro-sun);
+  box-shadow: 0 0 60px rgba(255,46,136,0.45);
+  -webkit-mask: linear-gradient(180deg, #000 0 55%, transparent 55% 57%, #000 57% 63%, transparent 63% 66%, #000 66% 70%, transparent 70% 74%, #000 74% 77%, transparent 77% 81%, #000 81% 83%, transparent 83% 88%, #000 88% 89%, transparent 89%);
+  mask: linear-gradient(180deg, #000 0 55%, transparent 55% 57%, #000 57% 63%, transparent 63% 66%, #000 66% 70%, transparent 70% 74%, #000 74% 77%, transparent 77% 81%, #000 81% 83%, transparent 83% 88%, #000 88% 89%, transparent 89%);
+}
+[data-theme="retro"] .sp-grid-wrap { display: block; left: -60px; right: -60px; bottom: -40px; height: 150px; perspective: 180px; perspective-origin: 50% 0%; }
+[data-theme="retro"] .sp-grid {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(58deg);
+  transform-origin: 50% 0%;
+  background-image: linear-gradient(var(--sp-ui-retro-grid-line) 2px, transparent 2px), linear-gradient(90deg, var(--sp-ui-retro-grid-line) 2px, transparent 2px);
+  background-size: 34px 28px;
+  animation: sp-gridmove 1.6s linear infinite;
+  opacity: 0.9;
+}
+@keyframes sp-gridmove { from { background-position: 0 0; } to { background-position: 0 28px; } }
+[data-theme="retro"] .sp-horizon { display: block; left: 0; right: 0; bottom: 108px; height: 3px; background: var(--sp-ui-retro-grid-line); box-shadow: 0 0 12px var(--sp-ui-retro-grid-line), 0 0 28px var(--sp-ui-retro-grid-line); }
+
+[data-theme="christmas"] .sp-moon { display: block; right: 10px; top: 96px; width: 54px; height: 54px; border-radius: 50%; background: var(--sp-ui-xmas-moon); box-shadow: 0 0 40px rgba(255,248,220,0.55), 0 0 90px rgba(255,248,220,0.25); }
+[data-theme="christmas"] .sp-snow { display: block; inset: 0; }
+[data-theme="christmas"] .sp-snow span { position: absolute; top: -20px; border-radius: 50%; background: var(--sp-ui-xmas-snow); opacity: 0.85; animation: sp-snowfall 10s linear infinite; }
+@keyframes sp-snowfall { 0% { transform: translate(0, 0); } 50% { transform: translate(-6px, 440px); } 100% { transform: translate(6px, 900px); } }
+[data-theme="christmas"] .sp-hills {
+  display: block;
+  left: -40px;
+  right: -40px;
+  bottom: -60px;
+  height: 200px;
+  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
+  background: var(--sp-ui-xmas-snow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-screen *, .sp-screen *::before, .sp-screen *::after { animation: none !important; transition: none !important; }
+}
+
+/* Read by VoiceOver, not shown. */
+.sp-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

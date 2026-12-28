@@ -1,0 +1,48 @@
+/* 09 new-round banners (Retro / Christmas frames). Frame positions are from the top of the 852 pt screen,
+   which includes the 59 pt status-bar inset. */
+.nr-retro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(295px + var(--sp-safe-top));
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  animation: nr-crton 1.6s ease-out both;
+}
+.nr-retro-title { font: 400 30px/1.25 'Press Start 2P', monospace; color: var(--sp-ui-nr-retro-title); text-shadow: 3px 3px 0 var(--sp-ui-nr-retro-ink), 0 0 12px var(--sp-ui-nr-retro-title); }
+.nr-retro-sub { font: 400 10px/1.25 'Press Start 2P', monospace; color: var(--sp-ui-nr-retro-sub); text-shadow: 3px 3px 0 var(--sp-ui-nr-retro-ink), 0 0 12px var(--sp-ui-nr-retro-sub); animation: nr-blink 0.9s steps(1) infinite; }
+.nr-xmas { position: absolute; left: 50%; top: calc(336px + var(--sp-safe-top)); z-index: 9; pointer-events: none; animation: nr-cardin 1.6s ease-out both; }
+.nr-xmas-tag {
+  position: relative;
+  padding: 16px 26px 16px 44px;
+  background: var(--sp-ui-nr-xmas-tag);
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%);
+  filter: drop-shadow(0 8px 14px var(--sp-ui-shade-45));
+  text-align: center;
+}
+.nr-xmas-hole { position: absolute; left: 14px; top: 50%; margin-top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--sp-ui-nr-xmas-hole); box-shadow: inset 0 0 0 3px var(--sp-ui-nr-xmas-hole-ring); }
+.nr-xmas-title { font: 700 44px/1 'Mountains of Christmas', cursive; color: var(--sp-ui-nr-xmas-title); white-space: nowrap; }
+.nr-xmas-sub { margin-top: 4px; font: 600 16px 'Fredoka', 'Inter', sans-serif; color: var(--sp-ui-nr-xmas-sub); white-space: nowrap; }
+@keyframes nr-crton { 0% { transform: scale(0, 0.006); filter: brightness(5); opacity: 1; } 12% { transform: scale(1, 0.006); filter: brightness(5); } 22% { transform: scale(1, 1); filter: brightness(1.6); } 35% { filter: brightness(1); } 85% { opacity: 1; } 100% { transform: scale(1, 1); opacity: 0; } }
+@keyframes nr-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes nr-cardin { 0% { transform: translate(-50%, calc(-50% - 40px)) rotate(-8deg); opacity: 0; } 18% { transform: translate(-50%, -50%) rotate(3deg); opacity: 1; } 28% { transform: translate(-50%, -50%) rotate(-2deg); } 36%, 85% { transform: translate(-50%, -50%) rotate(0); opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .nr-retro, .nr-xmas { animation: nr-fade 1.6s ease-out both; }
+  .nr-xmas { transform: translate(-50%, -50%); }
+  .nr-retro-sub { animation: none; }
+}
+@keyframes nr-fade { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Regal (handoff §8): an ivory card "Round 2 · By royal decree". The app shows the round strip for STRIP_MS (shared timing), so the card plays inside that. */
+.nr-regal { position: absolute; left: 50%; top: calc(336px + var(--sp-safe-top)); z-index: 9; pointer-events: none; animation: nr-regal-in 1.6s ease-out both; }
+.nr-regal-card { padding: 16px 26px; border-radius: 14px; background: #F2ECDD; border: 3px solid #E3B43C; box-shadow: 0 0 0 1.5px #9A7420, 0 14px 30px rgba(0,0,0,0.5); text-align: center; }
+.nr-regal-title { font: 900 34px var(--sp-font-display); color: #0B3A2C; white-space: nowrap; }
+.nr-regal-sub { margin-top: 4px; font: 700 15px var(--sp-font-display); color: #9A7420; white-space: nowrap; }
+@keyframes nr-regal-in { 0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; } 12%, 85% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .nr-regal { animation: nr-fade 1.6s ease-out both; transform: translate(-50%, -50%); }
+}

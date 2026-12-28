@@ -1,0 +1,17 @@
+/* 19 Connection (gallery only). Colours: tokens and --sp-ui-* only. */
+.cn-note { position: absolute; z-index: 5; top: 166px; right: 16px; margin: 0; box-sizing: border-box; padding: 9px 14px; border: 2px dashed var(--sp-color-text-muted); border-radius: 999px; background: var(--sp-color-surface); color: var(--sp-color-text); font-size: 14px; font-weight: 800; }
+.cn-scrim { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 0 46px; background: var(--sp-ui-cn-wash); }
+.cn-card { box-sizing: border-box; width: 100%; padding: 26px 20px 24px; border: var(--sp-ui-tile-border); border-radius: 28px; background: var(--sp-color-surface); color: var(--sp-color-text); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 18px 40px var(--sp-ui-card-shadow-30); }
+.cn-card[data-error] { border: 3px solid var(--sp-ui-sh-close-bg); gap: 12px; }
+.cn-icon { font-size: 60px; line-height: 1; }
+.cn-spin { width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; border: 5px solid var(--sp-ui-meter-off); border-top-color: var(--sp-color-accent); animation: cn-spin 1s linear infinite; }
+@keyframes cn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cn-spin { animation: none; } }
+.cn-title { margin: 6px 0 0; font: var(--sp-type-weight-black) 24px var(--sp-font-display); }
+.cn-text { margin: 0; font-size: 17px; line-height: 1.35; color: var(--sp-color-text-muted); }
+.cn-primary, .cn-secondary { box-sizing: border-box; width: 100%; min-height: 52px; border-radius: 26px; font: 800 19px var(--sp-font-body); cursor: pointer; }
+.cn-primary { margin-top: 6px; border: 0; background: var(--sp-ui-sh-close-bg); color: var(--sp-ui-sh-close-text); }
+.cn-secondary { border: var(--sp-ui-tile-border); background: var(--sp-color-surface); color: var(--sp-color-text); }
+[data-theme="retro"] .cn-title { font: 17px var(--sp-font-display); color: var(--sp-color-cyan); }
+[data-theme="retro"] .cn-card { background: var(--sp-ui-sh-rank-bg); border: 3px solid var(--sp-ui-lm-lane); }
+[data-theme="retro"] .cn-primary { font-family: var(--sp-font-display); font-size: 15px; }

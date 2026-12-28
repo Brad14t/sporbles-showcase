@@ -1,0 +1,165 @@
+/* Card (Task 3.1). Two looks (Blake, 2026-12-04):
+   - data-look="hand" (≤ 72 px): the board frames' values: 09 card-selected, 13 discard (cards at 58 px).
+   - data-look="large": the deck sheets' "Hand states" / "In your hand" values (Retro 90 px, Christmas 150 px).
+   States the frames don't draw at hand size (can't play, received) use the sheet's values in both looks.
+   --k scales a value drawn at one card width to the card's real width (see Card.tsx). Literal colours are
+   card art, like the faces themselves: the same in every theme. Each pulsing state also has a static base
+   (the animation's first frame), so Reduce Motion keeps the state and only loses the pulse. */
+.card {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: top;
+  transition: transform 0.15s ease;
+}
+.card-art,
+.card-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+}
+.card-overlay { pointer-events: none; }
+
+/* ── Selected ───────────────────────────────────────────────────────── */
+/* No theme / Clean, both looks: 09 frame. */
+.card[data-deck='none-clean'][data-state='selected'] {
+  z-index: 2;
+  transform: scale(1.16);
+  border-radius: calc(8px * var(--k));
+  box-shadow:
+    0 0 0 calc(3px * var(--k)) var(--sp-ui-card-ring),
+    0 0 0 calc(6px * var(--k)) var(--sp-color-selected),
+    0 calc(8px * var(--k)) calc(18px * var(--k)) var(--sp-ui-card-shadow-30);
+}
+/* Retro hand: 09 frame (enlarged, white glow). The glow sits on the face, after its own glow, not on the card
+   (device test 2026-12-15: iPhone Safari misdrew the hand; see Card.tsx). The face is drawn 90 px wide and
+   scaled, so the frame's 10 px and 4 px at 58 px are written in the face's own px. */
+.card[data-deck='retro'][data-look='hand'][data-state='selected'] {
+  z-index: 2;
+  transform: scale(1.16) translateY(calc(-6px * var(--k)));
+  border-radius: calc(8px * var(--k));
+}
+.card[data-deck='retro'][data-look='hand'][data-state='selected'] .card-art > div {
+  filter: var(--face-filter) drop-shadow(0 0 calc(10px * 90 / 58) var(--sp-ui-card-ring)) drop-shadow(0 0 calc(4px * 90 / 58) var(--sp-ui-card-ring)) !important;
+}
+/* Retro large: sheet (lifted, doubled colour glow). The face's own root carries its glow; values are in the
+   face's own px, since the art is scaled. */
+.card[data-deck='retro'][data-look='large'][data-state='selected'] .card-art > div {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 0 9px var(--card-glow)) drop-shadow(0 0 18px var(--card-glow)) !important;
+}
+.card[data-deck='retro'][data-look='large'][data-state='selected'] { z-index: 2; }
+/* Christmas hand: 09 frame. */
+.card[data-deck='christmas'][data-look='hand'][data-state='selected'] {
+  z-index: 2;
+  transform: scale(1.16) translateY(calc(-6px * var(--k)));
+  border-radius: calc(6px * var(--k));
+  box-shadow:
+    0 0 0 calc(2px * var(--k)) var(--sp-ui-card-ring),
+    0 0 0 calc(4px * var(--k)) var(--sp-ui-card-gold),
+    0 calc(8px * var(--k)) calc(16px * var(--k)) var(--sp-ui-card-shadow-45);
+}
+/* Christmas large: sheet. */
+.card[data-deck='christmas'][data-look='large'][data-state='selected'] {
+  z-index: 2;
+  transform: translateY(calc(-12px * var(--k))) scale(1.06);
+  border-radius: calc(10px * var(--k));
+  box-shadow:
+    0 0 0 calc(2px * var(--k)) var(--sp-ui-card-ring),
+    0 0 0 calc(5px * var(--k)) var(--sp-ui-card-gold),
+    0 calc(12px * var(--k)) calc(18px * var(--k)) var(--sp-ui-card-shadow-40);
+}
+
+/* ── Burn ───────────────────────────────────────────────────────────── */
+/* Ember edge + sparks: No theme / Clean (both looks) and Retro hand (13 frames). */
+.card[data-deck='none-clean'][data-state='burn'],
+.card[data-deck='retro'][data-look='hand'][data-state='burn'] {
+  border-radius: calc(8px * var(--k));
+  box-shadow: 0 0 0 2px var(--sp-ui-card-ember), 0 0 7px 2px var(--sp-ui-card-ember-glow);
+  animation: card-emberedge 1.6s ease-in-out infinite;
+}
+/* Retro large: sheet (flame tongues and fire glow are overlay art; the face loses its colour glow). */
+.card[data-deck='retro'][data-look='large'][data-state='burn'] .card-art > div { filter: none !important; }
+/* Christmas: hearth glow (13 frame at hand size + sparks; sheet at large size + flames). */
+.card[data-deck='christmas'][data-state='burn'] {
+  border-radius: calc(8px * var(--k));
+  box-shadow: 0 0 14px var(--sp-ui-card-hearth), 0 0 34px var(--sp-ui-card-hearth-glow), inset 0 0 10px var(--sp-ui-card-hearth-inner);
+  animation: card-hearth 1.4s ease-in-out infinite;
+}
+.card[data-deck='christmas'][data-look='large'][data-state='burn'] { border-radius: calc(10px * var(--k)); }
+
+/* ── Can't play ─────────────────────────────────────────────────────── */
+/* Hand size: each theme's 09 frame look, set inline from HAND_CANT_PLAY (render.ts; Blake, 2026-12-04).
+   Bigger cards keep the sheet looks below. Retro's goes on the face, after its own glow (device test 2026-12-15). */
+.card[data-deck='retro'][data-look='hand'][data-state='cantPlay'] .card-art > div {
+  opacity: var(--cant-opacity);
+  filter: var(--face-filter) var(--cant-filter) !important;
+}
+.card[data-deck='none-clean'][data-look='large'][data-state='cantPlay'] { opacity: 0.4; filter: grayscale(1); }
+.card[data-deck='retro'][data-look='large'][data-state='cantPlay'] .card-art > div { filter: grayscale(0.6) brightness(0.7) !important; }
+/* Christmas: the sheet's frost, kept off the two corner indices so the rank stays readable (Blake, 2026-12-04). */
+.card[data-deck='christmas'][data-look='large'][data-state='cantPlay'] .card-overlay {
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 21%, #000 29%, #000 71%, transparent 79%);
+  mask-image: linear-gradient(to bottom right, transparent 21%, #000 29%, #000 71%, transparent 79%);
+}
+
+/* ── Received: flashes once when the card arrives (Blake, 2026-12-04) ── */
+/* No theme / Clean: the sender's colour is the whole effect (14 pass-received frames). */
+.card[data-deck='retro'][data-state='received'] .card-art > div { animation: card-retro-received 1.8s ease-out 1; }
+@keyframes card-retro-received {
+  0%, 35% { filter: drop-shadow(0 0 11px var(--sp-ui-card-ring)) brightness(1.5); }
+  100% { filter: drop-shadow(0 0 5px var(--card-glow)) brightness(1); }
+}
+.card[data-deck='christmas'][data-state='received'] .card-overlay * {
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+/* ── Regal (regal.md §1; deck--regal sheet = 09/13 --regal frames scaled): every state is drawn on the face itself, in
+   the face's own px (104 px wide), as border, face colour and ink opacity. No filter or glow on the scaled card
+   (iPhone Safari misdraws those, device test 2026-12-15). The face is .card-art > div; its card body the div inside. */
+.card[data-deck='regal'][data-state='selected'] { z-index: 2; transform: translateY(calc(-8px * var(--k))); }
+.card[data-deck='regal'][data-look='large'][data-state='selected'] { transform: none; }
+.card[data-deck='regal'][data-state='selected'] .card-art > div > div { border: 3.5px solid #F8C42E !important; box-shadow: 0 0 0 1px #9A7420, 0 6px 9px rgba(0,0,0,0.45) !important; }
+.card[data-deck='regal'][data-state='selected'] .card-art > div::before {
+  content: 'Chosen';
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  z-index: 7;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #F8C42E;
+  color: #062419;
+  font: 700 8px 'Cinzel', Georgia, serif;
+}
+.card[data-deck='regal'][data-state='cantPlay'] .card-art > div > div { border: 1.7px solid #9E988A !important; background: #CFCBC0 !important; }
+.card[data-deck='regal'][data-state='cantPlay'] .card-art > div > div > div { opacity: 0.45 !important; }
+.card[data-deck='regal'][data-state='burn'] .card-art > div > div { border: 2.3px solid #E2571C !important; background: #F8E8D2 !important; }
+.card[data-deck='regal'][data-look='large'][data-state='burn'] .card-art > div > div { background: #F6E2CC !important; }
+.card[data-deck='regal'][data-look='large'][data-state='burn'] .card-art > div::before {
+  content: 'Burned';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 44%;
+  z-index: 7;
+  padding: 2px 0;
+  background: #C8102E;
+  color: #FFF2DA;
+  text-align: center;
+  font: 700 10px 'Cinzel', Georgia, serif;
+  letter-spacing: 1px;
+  transform: rotate(-12deg);
+  box-shadow: 0 1px 0 #780A1C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card *, .card-art > div { animation: none !important; transition: none !important; }
+  /* Frozen sparks and snowflakes read as stray dots: drop them, keep the static edge or glow. */
+  .card[data-state='received'] .card-overlay,
+  .card[data-deck='none-clean'][data-state='burn'] .card-overlay,
+  .card[data-look='hand'][data-state='burn'] .card-overlay { display: none; }
+}

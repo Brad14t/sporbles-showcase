@@ -1,0 +1,7 @@
+// Task 0.1 (Q2): temporary bench Worker, Free plan. Deploy with --var BENCH_KEY:<random>; delete after measuring.
+{
+  "name": "bench-worker",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true
+}

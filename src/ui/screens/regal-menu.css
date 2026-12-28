@@ -1,0 +1,134 @@
+/* Regal (plan Task 7a): the shared chrome (malachite backdrop, filigree corners, gem marbles) and the Main Menu.
+   Ground truth: docs/design/screens/01-main-menu/*--regal.html and their PNGs. Layout stays Clean's (regal.md §1). */
+.sp-corner { display: none; }
+[data-theme="regal"] .sp-backdrop { display: block; background: #062419 url('../assets/regal/malachite-bg.svg') center / cover no-repeat; }
+[data-theme="regal"] .sp-backdrop > :not(.sp-corner) { display: none; }
+[data-theme="regal"] .mm .sp-corner { display: block; position: absolute; width: 44px; height: 44px; background: url('../assets/regal/filigree-corner.svg') center / contain no-repeat; }
+[data-theme="regal"] .mm .sp-corner[data-pos="tl"] { left: 9px; top: calc(var(--sp-safe-top) + 4px); }
+[data-theme="regal"] .mm .sp-corner[data-pos="tr"] { right: 9px; top: calc(var(--sp-safe-top) + 4px); transform: scaleX(-1); }
+[data-theme="regal"] .mm .sp-corner[data-pos="bl"] { left: 9px; bottom: calc(var(--sp-safe-bottom) + 4px); transform: scaleY(-1); }
+[data-theme="regal"] .mm .sp-corner[data-pos="br"] { right: 9px; bottom: calc(var(--sp-safe-bottom) + 4px); transform: scale(-1, -1); }
+
+/* Marbles are gems in a gold setting (handoff §6). */
+[data-theme="regal"] .sp-marble {
+  border: 0;
+  background: radial-gradient(circle at 34% 28%, #FFFFFF 0 10%, color-mix(in srgb, var(--m) 65%, #FFFFFF) 22%, var(--m) 52%, color-mix(in srgb, var(--m) 55%, #000000) 100%);
+  box-shadow: 0 0 0 1.5px #E3B43C, 0 0 0 2.2px #9A7420, 0 1.2px 2.2px rgba(0, 0, 0, 0.45);
+}
+[data-theme="regal"] .sp-marble-row { height: 24px; }
+[data-theme="regal"] .sp-marble-row .sp-marble { width: 24px; height: 24px; box-shadow: 0 0 0 2.6px #E3B43C, 0 0 0 3.8px #9A7420, 0 2.4px 4.3px rgba(0, 0, 0, 0.45); }
+[data-theme="regal"] .sp-marble-row .sp-marble + .sp-marble { margin-left: -6px; }
+
+/* 01 Main Menu. The crown, the title, then the marble row (Clean puts the row first). */
+[data-theme="regal"] .mm-body { padding-top: calc(var(--sp-safe-top) + 33px); }
+[data-theme="regal"] .mm-title {
+  order: -2;
+  margin: 0;
+  font: 900 54px/1 var(--sp-font-display);
+  letter-spacing: 1px;
+  text-transform: none;
+  background: linear-gradient(100deg, #C8952A 0%, #F8C42E 30%, #FFF1B8 62%, #E3B43C 85%, #9A7420 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 0 #062419);
+  animation: rg-shimmer 6s ease-in-out infinite;
+}
+[data-theme="regal"] .mm-title::before { content: ''; display: block; width: 52px; height: 32px; margin: 0 auto 2px; background: url('../assets/regal/crown.svg') center / contain no-repeat; }
+@keyframes rg-shimmer { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+[data-theme="regal"] .sp-marble-row { order: -1; margin-top: 23px; }
+[data-theme="regal"] .mm-name { margin-top: 13px; }
+[data-theme="regal"] .mm-name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-theme="regal"] .mm-input {
+  height: 56px;
+  border: 3px solid #E3B43C;
+  border-radius: 14px;
+  background: #F2ECDD;
+  color: #13241D;
+  font: 700 20px/1 var(--sp-font-display);
+ 
+  box-shadow: 0 0 0 1px #9A7420, 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+[data-theme="regal"] .mm-input::placeholder { color: #4C5E53; text-transform: none; }
+[data-theme="regal"] .mm-input:focus-visible { outline: 3px solid #F8C42E; outline-offset: 2px; }
+[data-theme="regal"] :is(.mm-fire, .mm-drips, .mm-emoji, .mm-badge) { display: none; }
+[data-theme="regal"] .mm-name[data-flair="fire"] .mm-input, [data-theme="regal"] .mm-name[data-flair="poop"] .mm-input { border: 3px solid #E3B43C; box-shadow: 0 0 0 1px #9A7420, 0 0 16px rgba(248, 196, 46, 0.55); }
+[data-theme="regal"] .mm-name[data-flair="poop"] { margin-bottom: 0; }
+/* Crown for 1st place, jester cap for last, on the Main Menu only (decided 2026-12-15). */
+[data-theme="regal"] .mm-name[data-flair="fire"]::before, [data-theme="regal"] .mm-name[data-flair="poop"]::before { content: ''; position: absolute; z-index: 2; right: 16px; top: -22px; width: 38px; height: 24px; background: url('../assets/regal/crown.svg') center bottom / contain no-repeat; }
+[data-theme="regal"] .mm-name[data-flair="poop"]::before { top: -26px; width: 36px; height: 28px; background-image: url('../assets/regal/jester-cap.svg'); }
+
+[data-theme="regal"] .mm-rejoin { margin-top: 16px; min-height: 64px; padding: 0 16px; border: 2px dashed #E3B43C; border-radius: 14px; background: var(--sp-ui-rejoin-bg); color: #F6EFD9; }
+[data-theme="regal"] .mm-rejoin-title { font: 700 18px var(--sp-font-display); color: #F8C42E; }
+[data-theme="regal"] .mm-rejoin-mark::after { content: ''; display: block; width: 36px; height: 22px; font-size: 0; background: url('../assets/regal/crown.svg') center / contain no-repeat; }
+
+/* Buttons: Create is gold leaf; the rest are emerald under a double gold edge with a diamond at each end. */
+[data-theme="regal"] .mm-create {
+  height: 60px;
+  padding: 0 40px 0 0;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FBE08A, #E3B43C 45%, #C8952A);
+  color: #13241D;
+  font: 700 19px var(--sp-font-display);
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 0 #9A7420, 0 10px 18px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+[data-theme="regal"] .mm-create-icon { top: 12px; right: 28px; font-size: 20px; }
+[data-theme="regal"] .mm-create:disabled { opacity: 0.45; }
+[data-theme="regal"] .mm-primary { margin-top: 18px; gap: 14px; }
+[data-theme="regal"] .mm-rejoin + .mm-primary, [data-theme="regal"] .mm-notice + .mm-primary { margin-top: 18px; }
+[data-theme="regal"] .mm-join,
+[data-theme="regal"] .mm-tile {
+  position: relative;
+  align-self: stretch;
+  justify-content: center;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 2px solid #E3B43C;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #17664F, #145A45 60%, #0F4A39);
+  color: #F6EFD9;
+  font: 700 19px var(--sp-font-display);
+  letter-spacing: 0.5px;
+  gap: 10px;
+  box-shadow: inset 0 0 0 3px #0B3A2C, inset 0 0 0 4.5px rgba(227, 180, 60, 0.55), 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+[data-theme="regal"] .mm-join-label { text-decoration: none; }
+[data-theme="regal"] .mm-join:disabled { opacity: 0.45; }
+[data-theme="regal"] :is(.mm-join, .mm-tile)::before, [data-theme="regal"] :is(.mm-join, .mm-tile)::after { content: ''; position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; background: #E3B43C; }
+[data-theme="regal"] :is(.mm-join, .mm-tile)::before { left: -8px; transform: rotate(45deg); }
+[data-theme="regal"] :is(.mm-join, .mm-tile)::after { right: -8px; transform: rotate(45deg); }
+[data-theme="regal"] .mm-board { background: linear-gradient(180deg, #17664F, #145A45 60%, #0F4A39); border: 2px solid #E3B43C; }
+[data-theme="regal"] .mm-board-icon::after { content: '🏆'; font: 18px var(--sp-font-body); }
+[data-theme="regal"] .mm-secondary { flex: 1; gap: 14px; margin-top: 14px; padding-bottom: 0; }
+[data-theme="regal"] .mm-settings { width: auto; height: 44px; padding: 0 16px; border: 0; background: none; color: #F8C42E; font: 700 16px var(--sp-font-display); box-shadow: none; margin-top: auto; margin-bottom: -11px; }
+[data-theme="regal"] .mm-hint { color: #F8C42E; font-size: 14px; }
+
+/* 22 Crash and 23 Notice: Clean's words in Regal styling (ivory card, gold edge, Cinzel; emerald buttons on ivory with a gold label). */
+[data-theme="regal"] .sp-notice { background: #062419 url('../assets/regal/malachite-bg.svg') center / cover no-repeat; }
+[data-theme="regal"] .sp-notice-card { border: 2px solid #E3B43C; box-shadow: inset 0 0 0 4px #F2ECDD, inset 0 0 0 5px rgba(154,116,32,0.55), 0 18px 40px rgba(0,0,0,0.45); }
+[data-theme="regal"] .sp-notice-title { font: 900 22px var(--sp-font-display); letter-spacing: 0.5px; color: #0B3A2C; }
+[data-theme="regal"] .sp-notice-button { height: 56px; border: 1.5px solid #E3B43C; border-radius: 16px; background: linear-gradient(180deg, #145A45, #0B3A2C); color: #F8C42E; font: 800 18px var(--sp-font-body); box-shadow: none; }
+[data-theme="regal"] .sp-notice-button.sp-notice-quiet { border: 1.5px solid #E3B43C; background: #F2ECDD; color: #13241D; font: 800 18px var(--sp-font-body); text-transform: none; box-shadow: none; }
+[data-theme="regal"] .sp-notice-spin-ring { border-color: rgba(11, 58, 44, 0.18); border-top-color: #E3B43C; animation-duration: 0.9s; }
+[data-theme="regal"] .crash-title { font: 900 24px var(--sp-font-display); letter-spacing: 0.5px; color: #F8C42E; white-space: nowrap; }
+[data-theme="regal"] .crash-button { min-width: 300px; min-height: 60px; border: 1.5px solid #9A7420; border-radius: 16px; background: linear-gradient(180deg, #FBE08A, #E3B43C 45%, #C8952A); color: #13241D; font: 800 20px var(--sp-font-body); text-transform: none; }
+
+[data-theme="regal"] .cn-spin { border-color: rgba(227, 180, 60, 0.25); border-top-color: #F8C42E; animation-duration: 0.9s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="regal"] .mm-title { animation: none; background-position: 0% 0; }
+  [data-theme="regal"] .sp-notice-spin-ring, [data-theme="regal"] .cn-spin { animation: none; }
+}
+
+/* 02 Join modal (join-game--*--regal frames): Cinzel title; the error is crimson on ivory (the pink is for dark surfaces); Join is emerald with a gold label. */
+[data-theme="regal"] .jg-head h2 { font: 800 24px var(--sp-font-display); letter-spacing: 0.5px; color: #0B3A2C; }
+[data-theme="regal"] .jg-dialog { --sp-ui-error: #B00020; --sp-ui-error-bg: #F2ECDD; border: 2px solid #E3B43C; }
+[data-theme="regal"] .jg-join { border: 1.5px solid #E3B43C; background: linear-gradient(180deg, #145A45 0%, #0B3A2C 100%); color: #F8C42E; font: 800 20px var(--sp-font-body); }
+[data-theme="regal"] .jg-join:disabled { border-color: rgba(227, 180, 60, 0.45); background: #D9D2BF; color: #4C5E53; }
+[data-theme="regal"] .jg-code:focus-visible { outline: 3px solid #0B3A2C; outline-offset: 2px; }

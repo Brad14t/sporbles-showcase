@@ -1,0 +1,37 @@
+/* "Link family names" (leaderboard spec §11.1): inside the 15–17 bottom sheet. Tokens only; touch targets ≥ 44 pt. */
+.lba-group { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 10px; }
+.lba-group + .lba-group { border-top: 1.5px dashed var(--sp-ui-lm-dash); padding-top: 12px; }
+.lba-head { margin: 0 0 2px; font-size: 13px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--sp-ui-sh-muted); }
+.lba-line { margin: 0; font-size: 15px; font-weight: 700; }
+.lba-row { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "who acts" "linked acts"; align-items: center; column-gap: 10px; min-height: 52px; padding: 4px 0; }
+.lba-who { grid-area: who; display: flex; align-items: baseline; gap: 8px; }
+.lba-name { font-size: 17px; font-weight: 800; }
+.lba-sub { font-size: 13px; color: var(--sp-ui-sh-muted); }
+.lba-linked { grid-area: linked; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.lba-acts { grid-area: acts; justify-self: end; display: flex; gap: 6px; }
+.lba-relink { grid-area: who / who / linked / linked; font-size: 15px; }
+.lba-btn { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1.5px solid var(--sp-ui-sh-muted); border-radius: 12px; background: var(--sp-color-surface); color: var(--sp-ui-sh-text); font: 800 14px var(--sp-font-body); cursor: pointer; }
+.lba-btn[data-primary] { align-self: flex-start; background: var(--sp-ui-sh-close-bg); color: var(--sp-ui-sh-close-text); border-color: transparent; }
+.lba-btn[data-wide] { align-self: stretch; }
+.lba-btn:disabled { opacity: 0.5; cursor: default; }
+.lba-error { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--sp-color-danger); }
+.lba-search { min-height: 44px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid var(--sp-ui-sh-muted); border-radius: 12px; background: var(--sp-color-surface); color: var(--sp-ui-sh-text); font: 600 16px var(--sp-font-body); }
+.lba-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--sp-ui-sh-text); font: 700 16px var(--sp-font-body); text-align: left; cursor: pointer; }
+.lba-pick + .lba-pick { border-top: 1.5px dashed var(--sp-ui-lm-dash); border-radius: 0; }
+.lba-pick:disabled { opacity: 0.45; cursor: default; }
+.lba-pick-note { font-size: 13px; font-weight: 600; color: var(--sp-ui-sh-muted); }
+.lba-note { margin: 0; font-size: 14px; color: var(--sp-ui-sh-muted); }
+.lbd-admin { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--sp-color-text-muted); font: 700 14px var(--sp-font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* The dimmed screen behind the sheet: under the sheet (z 12), unlike the confirm card's scrim (z 20) which covers it. */
+.lba-scrim { position: absolute; inset: 0; z-index: 11; background: var(--sp-ui-gb-scrim); }
+
+/* v1.1 §4.2: Recent games. The button sits in a fixed-width slot so a row doesn't shift when Remove becomes Restore. */
+.lba-game { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 0; }
+.lba-game + .lba-game { border-top: 1.5px dashed var(--sp-ui-lm-dash); }
+.lba-game-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lba-game-when { font-size: 13px; font-weight: 700; color: var(--sp-ui-sh-muted); }
+.lba-game-who { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+.lba-tag { align-self: flex-start; padding: 1px 8px; border: 1.5px solid var(--sp-ui-sh-muted); border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--sp-ui-sh-muted); }
+.lba-game[data-dim] .lba-game-who, .lba-game[data-dim] .lba-game-when { opacity: 0.55; }
+.lba-slot { flex: none; width: 96px; display: flex; }
+.lba-slot .lba-btn { width: 100%; min-height: 44px; padding: 0 8px; }

@@ -1,0 +1,4 @@
+/* 18 Eliminations: the effect layer sits over the board's marbles and effects (DESIGN-SPEC §6.F). */
+.gb-board > .el-layer { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+/* An elimination draws its own attacker and victim; the board's own are hidden meanwhile. */
+.gb-marble[data-hidden] { opacity: 0; }

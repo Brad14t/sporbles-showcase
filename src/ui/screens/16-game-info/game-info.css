@@ -1,0 +1,47 @@
+/* 16 Game info (16 frames). Colours: --sp-ui-sh-* tokens (screen-tokens.css). */
+.gi-tabs { flex-shrink: 0; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--sp-ui-sh-tabs); }
+.gi-tab { flex: 1; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--sp-ui-sh-tab-off-text); font: 800 15px Inter, sans-serif; cursor: pointer; }
+.gi-tab[data-on] { background: var(--sp-ui-sh-tab-on-bg); color: var(--sp-ui-sh-tab-on-text); }
+.sh-scroll:has(> .gi-rank) { gap: 10px; }
+.gi-rank { flex-shrink: 0; height: 56px; box-sizing: border-box; padding: 0 14px 0 8px; border: var(--sp-ui-sh-rank-edge); border-radius: 14px; background: var(--sp-ui-sh-rank-bg); display: flex; align-items: center; gap: 12px; }
+.gi-rank[data-leader] { border: var(--sp-ui-sh-lead-edge); background: var(--sp-ui-sh-lead-bg); }
+.gi-coin { width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 13px/1 Inter, sans-serif; color: var(--sp-ui-sh-coin-text); }
+.gi-coin[data-medal="gold"] { background: var(--sp-ui-sh-gold); box-shadow: inset 0 0 0 2px var(--sp-ui-sh-gold-ring); }
+.gi-coin[data-medal="silver"] { background: var(--sp-ui-sh-silver); box-shadow: inset 0 0 0 2px var(--sp-ui-sh-silver-ring); }
+.gi-coin[data-medal="bronze"] { background: var(--sp-ui-sh-bronze); box-shadow: inset 0 0 0 2px var(--sp-ui-sh-bronze-ring); }
+.gi-coin[data-medal="none"] { border: 2px solid var(--sp-ui-sh-coin4-edge); font-weight: 800; color: var(--sp-ui-sh-muted); }
+.gi-rank-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 800; }
+.gi-rank-count { display: flex; align-items: center; gap: 4px; font-size: 22px; font-weight: 900; }
+.gi-rank-count > span[aria-hidden] { font-size: 18px; }
+.gi-rank-elim { margin-left: 6px; font-size: 15px; font-weight: 700; color: var(--sp-ui-sh-muted); }
+.gi-rank-count > .gi-rank-bolt { font-size: 15px; }
+.gi-note { flex-shrink: 0; margin: 0; font-size: 12px; color: var(--sp-ui-sh-muted); }
+.gi-empty { margin: 6px 0 10px; font-size: 16px; color: var(--sp-ui-sh-muted); }
+.gi-play { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 14px; border-radius: 12px; background: var(--sp-ui-sh-row); box-shadow: inset 4px 0 0 var(--m); }
+.gi-play[data-alt] { background: var(--sp-ui-sh-row-alt); }
+.gi-play-card { width: 28.8px; height: 40.3px; flex-shrink: 0; display: flex; }
+.gi-play-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.gi-play-who { display: flex; align-items: center; gap: 6px; }
+.gi-play-name { font-size: 15px; font-weight: 800; }
+.gi-play-what { font-size: 13px; color: var(--sp-ui-sh-line-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gi-tag { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; }
+.gi-tag[data-tag="KILL"] { background: var(--sp-ui-sh-tag-kill); color: var(--sp-ui-sh-close-text); letter-spacing: 0.5px; }
+[data-theme="retro"] .gi-tag[data-tag="KILL"] { color: var(--sp-ui-gb-white); }
+.gi-tag[data-tag="HOME"] { background: var(--sp-ui-sh-tag-home-bg); color: var(--sp-ui-sh-tag-home-text); }
+.gi-tag[data-tag="BURN"] { background: var(--sp-ui-sh-tag-burn-bg); color: var(--sp-ui-sh-tag-burn-text); }
+.gi-tag[data-tag="ELIMINATION"] { background: var(--sp-ui-sh-tag-elim-bg); border: var(--sp-ui-sh-tag-elim-edge); color: var(--sp-ui-gb-white); letter-spacing: 0.5px; }
+.gi-hand { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 8px 14px; border-radius: 12px; background: var(--sp-ui-sh-row-alt); box-shadow: inset 4px 0 0 var(--m); }
+.gi-hand-who { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; }
+.gi-hand-count { font-size: 12px; font-weight: 600; color: var(--sp-ui-sh-muted); }
+.gi-hand-cards { display: flex; gap: 6px; }
+.gi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Blake's iPhone check (2026-12-05): every colour's mini card reads on the rows — a thin edge in the player's own
+   card colour (miniCardEdge: the deck tone with 3:1 on both row shades). */
+.gi-play-card > .card, .gi-hand-cards > .card { box-shadow: 0 0 0 1.5px var(--edge); border-radius: 3px; }
+/* Blake, 2026-12-05: a header per round in Recent plays — small muted label with a hairline, all 4 themes. */
+.gi-round { flex-shrink: 0; margin: 8px 0 2px; display: flex; align-items: center; gap: 8px; font: 800 12px Inter, sans-serif; letter-spacing: 0.6px; text-transform: uppercase; color: var(--sp-ui-sh-muted); }
+.gi-round:first-child { margin-top: 0; }
+.gi-round::after { content: ''; flex: 1; border-top: var(--sp-ui-sh-pill-edge); opacity: 0.8; }
+
+/* online-bots §6.D: one muted line at the top of the sheet. */
+.gi-bots { margin: 0 0 8px; text-align: center; font-size: 13px; font-weight: 600; color: var(--sp-color-text-muted); }

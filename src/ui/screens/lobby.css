@@ -1,0 +1,23 @@
+/* Shared by the lobby screens 05 and 06 (docs/design/screens/05–06). Colours: tokens and --sp-ui-* only. */
+.lb { height: 100%; }
+.lb .sp-sun, .lb .sp-hills { display: none; }
+.lb-body {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(var(--sp-safe-top) + 4px) 20px var(--sp-safe-bottom);
+  display: flex;
+  flex-direction: column;
+}
+.lb-body > * { flex-shrink: 0; }
+.lb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 0 8px; }
+.lb-head .lb-section { margin: 0; }
+.lb-section { margin: 20px 0 8px; font-size: 15px; font-weight: 800; }
+.lb-foot { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.lb button:focus-visible { outline: 3px solid var(--sp-color-text); outline-offset: 2px; }
+
+[data-theme="retro"] .lb-section { font: 12px var(--sp-font-display); letter-spacing: 1px; color: var(--sp-color-cyan); }
+[data-theme="christmas"] .lb-section { font: var(--sp-type-weight-bold) 18px var(--sp-font-ui); color: var(--sp-color-gold); }

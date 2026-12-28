@@ -1,0 +1,23 @@
+/* Dev gallery card sheet: laid out like the deck PNGs (docs/design/assets/cards/). */
+.cs {
+  display: inline-block;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 30px 20px 40px;
+  background: var(--sp-color-background);
+  color: var(--sp-color-text);
+  font-family: var(--sp-font-body);
+}
+.cs-title { margin: 0 0 18px; font-size: 22px; }
+.cs-rows { display: flex; flex-direction: column; gap: 16px; }
+.cs-row { display: flex; align-items: center; gap: 16px; }
+.cs-label { width: 90px; flex-shrink: 0; font: 700 15px var(--sp-font-body); }
+.cs-bottom { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 40px; align-items: flex-start; }
+.cs-h2 { margin: 0 0 24px; font-size: 18px; }
+.cs-states { display: flex; gap: 32px; align-items: flex-end; padding-top: 16px; }
+.cs-state { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.cs-state figcaption { font-size: 13px; font-weight: 600; color: var(--sp-color-text-muted); }
+.cs-phone { padding: 80px 16px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px; }
+.cs-hand { display: flex; flex-direction: column; gap: 14px; }
+.cs-hand-name { font-size: 15px; font-weight: 800; }
+.cs-hand-cards { display: flex; gap: 8px; justify-content: center; }

@@ -1,0 +1,216 @@
+/* 09 turn bar and round strip (09 frames: default, first-turn, timer, new-round). */
+.gb-turnbar { display: flex; gap: 6px; align-items: center; min-height: 40px; }
+.gb-pill {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 8px 0 10px;
+  border-radius: var(--sp-radius-pill);
+  border: var(--sp-ui-gb-line);
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gb-pill-empty { visibility: hidden; }
+.gb-pill-previous { color: var(--sp-color-text-muted); }
+.gb-pill-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-pill-now {
+  padding: 0 6px 0 10px;
+  border: 0;
+  background: var(--sp-color-accent);
+  color: var(--sp-color-on-accent);
+  box-shadow: 0 3px 10px var(--sp-ui-shade-25);
+}
+.gb-pill-now .gb-pill-name { font-weight: 800; }
+.gb-1up, .gb-snowcap, .gb-now-arrow, .gb-now-bell, .gb-dealer-word { display: none; }
+.gb-now-mark { display: flex; flex-shrink: 0; }
+.gb-now-play {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sp-ui-gb-now-btn);
+}
+.gb-now-play::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 7px;
+  border-left: 8px solid var(--sp-color-on-accent);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.gb-dealer {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sp-ui-gb-coin);
+  box-shadow: var(--sp-ui-gb-coin-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 900 11px/1 var(--sp-font-body);
+  color: var(--sp-ui-gb-coin-text);
+}
+.gb-timer {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: conic-gradient(var(--sp-color-warn) var(--left), var(--sp-ui-gb-now-btn) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gb-timer > span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sp-color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 9px/1 var(--sp-font-body);
+  color: var(--sp-color-on-accent);
+}
+
+.gb-strip {
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: var(--sp-radius-pill);
+  border: var(--sp-ui-gb-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.gb-strip-sep { color: var(--sp-ui-gb-sep); }
+
+/* Retro: neon cabinet pills; the current player gets a blinking 1UP. */
+[data-theme="retro"] .gb-turnbar { padding: 6px 2px 0; }
+[data-theme="retro"] .gb-pill {
+  height: 38px;
+  padding: 0 8px;
+  border: 2px solid color-mix(in srgb, var(--m) 53%, transparent);
+  border-radius: 8px;
+  background: var(--sp-ui-gb-pill-bg);
+  color: var(--sp-color-text-muted);
+}
+[data-theme="retro"] .gb-pill-name { font-size: 13px; }
+[data-theme="retro"] .gb-pill-now {
+  border: 2px solid var(--m);
+  background: var(--sp-ui-gb-now-bg);
+  color: var(--sp-color-text);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--m) 67%, transparent), inset 0 0 8px color-mix(in srgb, var(--m) 33%, transparent);
+}
+[data-theme="retro"] .gb-pill-now .gb-pill-name { font-size: 14px; }
+[data-theme="retro"] .gb-1up {
+  display: block;
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 4px;
+  background: var(--sp-ui-gb-badge-bg);
+  font: 7px var(--sp-font-display);
+  color: var(--sp-color-yellow);
+  animation: gb-blink 1s steps(1) infinite;
+}
+[data-theme="retro"] .gb-now-play { display: none; }
+[data-theme="retro"] .gb-now-arrow { display: block; color: var(--sp-color-yellow); font: 9px var(--sp-font-display); }
+[data-theme="retro"] .gb-dealer {
+  width: auto;
+  height: auto;
+  padding: 2px 3px;
+  border-radius: 3px;
+  background: var(--sp-color-yellow);
+  box-shadow: none;
+  color: var(--sp-color-surface-2);
+  font: 7px var(--sp-font-display);
+}
+[data-theme="retro"] .gb-timer { width: auto; height: auto; background: none; }
+[data-theme="retro"] .gb-timer > span { width: auto; height: auto; background: none; font: 9px var(--sp-font-display); color: var(--sp-color-yellow); }
+[data-theme="retro"] .gb-strip { border-width: 2px; }
+
+/* Christmas: pine pills with snow; the current player is a candy-cane pill with a jingling bell. */
+[data-theme="christmas"] .gb-turnbar { padding-top: 4px; }
+[data-theme="christmas"] .gb-pill {
+  padding: 0 8px 0 9px;
+  border: 0;
+  background: var(--sp-ui-gb-pill-bg);
+  box-shadow: var(--sp-ui-gb-pill-shadow);
+  color: var(--sp-color-text);
+  font-family: var(--sp-font-ui);
+}
+[data-theme="christmas"] .gb-pill-name { font-weight: 600; }
+[data-theme="christmas"] .gb-snowcap { display: block; position: absolute; left: 12px; right: 12px; top: -3px; height: 9px; }
+[data-theme="christmas"] .gb-pill-now {
+  height: 42px;
+  padding: 0 6px 0 9px;
+  border: 4px solid transparent;
+  background: linear-gradient(var(--sp-ui-gb-now-bg), var(--sp-ui-gb-now-bg)) padding-box, var(--sp-ui-gb-candy) border-box;
+  box-shadow: var(--sp-ui-gb-now-glow);
+  color: var(--sp-ui-gb-now-text);
+}
+[data-theme="christmas"] .gb-pill-now .gb-pill-name { font-size: 15px; font-weight: 700; }
+[data-theme="christmas"] .gb-now-play { display: none; }
+[data-theme="christmas"] .gb-now-bell { display: block; font-size: 15px; animation: gb-jingle 1.6s ease-in-out infinite; }
+[data-theme="christmas"] .gb-dealer { width: auto; height: auto; padding: 1px 6px; border-radius: var(--sp-radius-pill); background: var(--sp-ui-gb-dealer); box-shadow: none; color: var(--sp-ui-gb-dealer-text); font: 700 10px var(--sp-font-ui); }
+[data-theme="christmas"] .gb-dealer-d { display: none; }
+[data-theme="christmas"] .gb-dealer-word { display: inline; }
+[data-theme="christmas"] .gb-timer { background: conic-gradient(var(--sp-ui-gb-ring-fill) var(--left), var(--sp-ui-gb-ring-track) 0); }
+[data-theme="christmas"] .gb-timer > span { width: 22px; height: 22px; background: var(--sp-ui-gb-ring-face); color: var(--sp-ui-gb-ring-text); font: 700 9px/1 var(--sp-font-ui); }
+[data-theme="christmas"] .gb-strip { border-width: 2px; }
+
+@keyframes gb-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes gb-jingle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="retro"] .gb-1up, [data-theme="christmas"] .gb-now-bell { animation: none; }
+}
+
+/* 14 pass phase: the strip's timer ring (pass-timeout frame). */
+.gb-strip-text { display: inline-flex; align-items: center; gap: 8px; }
+.gb-strip[data-timer] { justify-content: space-between; padding-right: 6px; }
+.gb-strip-ring { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(var(--sp-color-kill) var(--f), var(--sp-ui-ps-ring-track) 0); display: flex; align-items: center; justify-content: center; }
+.gb-strip-ring > span { width: 22px; height: 22px; border-radius: 50%; background: var(--sp-ui-ps-ring-face); display: flex; align-items: center; justify-content: center; font: 900 8px/1 Inter, sans-serif; color: var(--sp-color-kill); }
+
+/* 19 Connection (gallery only): an offline player's pill is dashed with a ⌛ (C-164, C-165). */
+.gb-hourglass { flex-shrink: 0; font-size: 15px; }
+.gb-pill[data-offline]:not(.gb-pill-now) { border: 2px dashed var(--sp-color-text-muted); background: var(--sp-color-surface-2); color: var(--sp-color-text-muted); }
+.gb-pill-now[data-offline] .gb-hourglass { margin-left: -2px; }
+
+/* Regal: emerald pills with a gold edge; the current player is a gold-leaf pill under a mini crown; the D is a gold coin. */
+.gb-crown { display: none; }
+[data-theme="regal"] .gb-pill {
+  height: 38px;
+  padding: 0 8px 0 9px;
+  border: 1.5px solid #E3B43C;
+  background: linear-gradient(180deg, #17664F, #145A45 50%, #0E4636);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+  color: #F6EFD9;
+}
+[data-theme="regal"] .gb-pill-name { font-weight: 600; }
+[data-theme="regal"] .gb-pill-now {
+  flex: 1.15;
+  height: 42px;
+  padding: 0 6px 0 9px;
+  border: 2px solid #9A7420;
+  background: linear-gradient(180deg, #FFE48A, #F8C42E 45%, #E3B43C);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 0 14px rgba(248,196,46,0.45), 0 4px 10px rgba(0,0,0,0.35);
+  color: #062419;
+}
+[data-theme="regal"] .gb-pill-now .gb-pill-name { font: 700 15px var(--sp-font-display); }
+[data-theme="regal"] .gb-crown { display: block; position: absolute; left: 50%; top: -11px; transform: translateX(-50%); line-height: 0; }
+[data-theme="regal"] .gb-now-play { background: #062419; }
+[data-theme="regal"] .gb-now-play::after { border-left-color: #F8C42E; }
+[data-theme="regal"] .gb-dealer { background: radial-gradient(circle at 35% 30%, #FFF1B8 0 18%, #F8C42E 45%, #9A7420 100%); box-shadow: inset 0 0 0 1.5px #9A7420; color: #3A2A00; font-family: var(--sp-font-display); }
+[data-theme="regal"] .gb-strip { border: 1.5px solid #E3B43C; background: rgba(6,36,25,0.75); color: #F6EFD9; }

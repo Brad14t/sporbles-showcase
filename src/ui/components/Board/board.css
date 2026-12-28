@@ -1,0 +1,93 @@
+/* 09 board: 385 × 385, spaces sized by player count (--h). Theme finishes from the 09 frames. */
+.gb-board { position: relative; flex-shrink: 0; margin: 0 -6px; }
+.gb-art, .gb-art > svg { position: absolute; inset: 0; pointer-events: none; }
+.gb-board > span { position: absolute; box-sizing: border-box; width: var(--h); height: var(--h); border-radius: 50%; }
+
+.gb-hole {
+  border: var(--sp-ui-gb-hole-edge);
+  background: var(--sp-color-track-hole);
+  box-shadow: inset 0 1.5px 2px var(--sp-ui-shade-25);
+}
+/* Starter Spots, home slots and base slots: a ring in the seat's colour. */
+.gb-ring {
+  border: calc(var(--h) * 0.157) solid color-mix(in srgb, var(--m) 65%, var(--sp-ui-gb-home-dark));
+  background: color-mix(in srgb, var(--m) 18%, var(--sp-ui-gb-white));
+}
+.gb-board > .gb-base {
+  border-radius: calc(var(--h) * 0.43);
+  border: var(--sp-ui-gb-base-edge);
+  background: var(--sp-ui-gb-base-bg);
+}
+/* "Highlight last move": the spaces the move passed, dimmed in the mover's colour. */
+.gb-board > .gb-trail {
+  z-index: 2;
+  background: color-mix(in srgb, var(--m) 42%, var(--sp-ui-gb-trail-base));
+  box-shadow: 0 0 calc(var(--h) * 0.18) color-mix(in srgb, var(--m) 60%, var(--sp-ui-gb-white));
+}
+.gb-centre { position: absolute; z-index: 1; }
+
+[data-theme="retro"] .gb-hole { background: var(--sp-color-track-hole); box-shadow: var(--sp-ui-gb-hole-glow); }
+[data-theme="retro"] .gb-ring {
+  border: calc(var(--h) * 0.157) solid var(--m);
+  background: var(--sp-ui-gb-home-bg);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--m) 67%, transparent);
+}
+[data-theme="retro"] .gb-board > .gb-trail {
+  border: 1.5px solid var(--m);
+  background: color-mix(in srgb, var(--m) 40%, transparent);
+}
+[data-theme="retro"] .gb-board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 22px;
+  background-image: var(--sp-ui-gb-scan);
+  animation: gb-scan 0.6s linear infinite;
+}
+
+[data-theme="christmas"] .gb-hole { border: var(--sp-ui-gb-hole-edge); background: var(--sp-ui-gb-hole-bg); box-shadow: var(--sp-ui-gb-hole-glow); }
+[data-theme="christmas"] .gb-ring {
+  border: 0;
+  background: radial-gradient(circle, var(--sp-ui-gb-white) 0 46%, transparent 49%), repeating-conic-gradient(var(--m) 0 30deg, var(--sp-ui-gb-white) 30deg 60deg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--m) 80%, var(--sp-ui-gb-black)), 0 1px 2px var(--sp-ui-shade-30);
+}
+[data-theme="christmas"] .gb-board > .gb-base {
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent 44%, var(--sp-ui-gb-xmas-ribbon) 44%, var(--sp-ui-gb-xmas-ribbon) 56%, transparent 56%),
+    linear-gradient(180deg, transparent 44%, var(--sp-ui-gb-xmas-ribbon) 44%, var(--sp-ui-gb-xmas-ribbon) 56%, transparent 56%),
+    color-mix(in srgb, var(--m) 45%, var(--sp-ui-gb-white));
+  box-shadow: 0 2px 4px var(--sp-ui-shade-25), inset 0 0 0 2px color-mix(in srgb, var(--m) 75%, var(--sp-ui-gb-white));
+}
+[data-theme="christmas"] .gb-board > .gb-trail {
+  background: radial-gradient(circle, var(--sp-ui-gb-white) 0 18%, var(--m) 45%, transparent 72%);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--m) 67%, transparent);
+  animation: gb-bulb 1.4s ease-in-out infinite;
+}
+
+@keyframes gb-scan { from { background-position: 0 0; } to { background-position: 0 4px; } }
+@keyframes gb-bulb { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: 0.35; filter: brightness(0.7); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="retro"] .gb-board::after, [data-theme="christmas"] .gb-board > .gb-trail { animation: none; }
+}
+
+/* Regal: ivory marble board (art.ts), carved holes, gold-ring spots with a marble-colour band, gold trays (09 --regal frames). */
+[data-theme="regal"] .gb-hole { border: 1px solid #C9B98F; background: radial-gradient(circle at 50% 40%, #CDBF9E, #E4D9BF 75%); box-shadow: inset 0 2px 3px rgba(80,60,20,0.35); }
+[data-theme="regal"] .gb-ring {
+  border: 0;
+  background: radial-gradient(circle, #E4D9BF 0 42%, var(--m) 46% 70%, #E3B43C 74%);
+  box-shadow: 0 0 0 1px #9A7420, 0 1px 2px rgba(0,0,0,0.35);
+}
+[data-theme="regal"] .gb-board > .gb-base {
+  border: 2px solid #E3B43C;
+  border-radius: 6px;
+  background: #EFE6D0;
+  box-shadow: 0 0 0 1.5px #9A7420, inset 0 0 0 3px color-mix(in srgb, var(--m) 50%, #FFFFFF), 0 2px 4px rgba(0,0,0,0.3);
+}
+/* Trail: a gold-centred glow in the mover's colour. */
+[data-theme="regal"] .gb-board > .gb-trail {
+  background: radial-gradient(circle, #F8C42E 0 22%, color-mix(in srgb, var(--m) 80%, transparent) 50%, transparent 75%);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--m) 60%, transparent), 0 0 2.5px color-mix(in srgb, var(--m) 60%, #FFFFFF);
+}

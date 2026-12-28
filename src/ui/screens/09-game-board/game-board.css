@@ -1,0 +1,243 @@
+/* 09 Game board (docs/design/screens/09-game-board). Colours: tokens and --sp-ui-* only. */
+.gb {
+  height: 100%;
+  box-sizing: border-box;
+  /* Blake (2026-12-05): the space that sat under the hand box now goes to the chat zone; the board and
+     everything below it moved down by it. A small spacer under the hand box (::after) gives way first. */
+  padding: var(--sp-safe-top) 10px var(--sp-safe-bottom);
+  /* How far the board and everything below it moved down; overlays pinned from the bottom (7 panel, Pass
+     button) move with it. */
+  --gb-shift: 15px;
+  background: var(--sp-ui-gb-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.gb > * { flex-shrink: 0; }
+/* iPhone bug (2026-12-04): with justify-content: flex-end, any overflow went up under the status bar.
+   The header's auto margin keeps the frames' bottom-aligned look but can never push it above the top
+   safe area. When space is short the spacer under the hand box gives way first, then the board scales down
+   (2026-12-05: the bubble row no longer shrinks — that let bubbles ride up over the turn bar on the iPhone). */
+.gb > .gb-head { margin-top: auto; }
+.gb::after { content: ''; flex: 0 1000 4px; min-height: 0; margin-top: -8px; }
+.gb-art-layer { display: contents; }
+.gb-head { position: relative; z-index: 6; height: 32px; display: flex; align-items: center; justify-content: space-between; }
+.gb-menu {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 17px var(--sp-font-body);
+  cursor: pointer;
+}
+.gb-menu-chev { width: 9px; height: 9px; margin: 0 6px 0 5px; border-left: 2.8px solid currentColor; border-bottom: 2.8px solid currentColor; transform: rotate(45deg); }
+.gb-code { min-width: 1px; }
+/* The wordmark sits in the middle of the row, as in the frames (where the right side holds the code). */
+.gb-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+.gb-bubbles { position: relative; z-index: 6; height: 74px; display: flex; justify-content: flex-end; align-items: flex-end; gap: 6px; }
+.gb-board-wrap { position: relative; z-index: 1; display: flex; justify-content: center; }
+/* Blake, 2026-12-05: the message row never gives up its height; on a short screen the board's row shrinks
+   (after the spacer under the hand box) and the board scales to fit it (--gb-k, GameBoardView). */
+.gb > .gb-board-wrap { flex: 0 1 385px; min-height: 270px; }
+.gb-board-wrap > .gb-board { transform: scale(var(--gb-k, 1)); transform-origin: top center; }
+
+.gb-row { position: relative; z-index: 2; display: flex; gap: 8px; align-items: center; }
+.gb-round {
+  position: relative;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0;
+  border: var(--sp-ui-gb-line);
+  border-radius: 12px;
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  cursor: pointer;
+}
+.gb-round-face { display: flex; align-items: center; justify-content: center; gap: 4px; height: 100%; font: 700 14px var(--sp-font-body); }
+.gb-round-cap { display: none; }
+/* DESIGN.md Thumb Rule: the 40–42 pt buttons of the frames get a 44 pt hit area. */
+.gb-round::after { content: ''; position: absolute; inset: -2px; }
+.gb-kills { width: 40px; border-radius: 50%; font-size: 19px; }
+.gb-kills .gb-round-face { font-size: 19px; }
+.gb-chat, .gb-moves { width: 78px; }
+.gb-moves-icon { display: flex; }
+.gb-next {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-radius: var(--sp-radius-pill);
+  border: var(--sp-ui-gb-line);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.gb-next-label { color: var(--sp-color-text-muted); font-weight: 600; white-space: nowrap; }
+.gb-next-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-next-cap { display: none; }
+
+/* Step 6 placeholders open over the running board. */
+.gb-placeholder { position: absolute; inset: 0; z-index: 30; background: var(--sp-color-background); }
+.gb-placeholder .crash { height: 100%; }
+
+/* ---------- Retro ---------- */
+/* Blake, 2026-12-05: nothing under the status bar (the frames start Retro's header 4 pt higher). */
+[data-theme="retro"] .gb { padding: var(--sp-safe-top) 10px var(--sp-safe-bottom); }
+[data-theme="retro"] .gb-head { height: 40px; padding: 0 8px; }
+[data-theme="retro"] .gb-menu {
+  min-height: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 2px solid var(--sp-color-cyan);
+  border-radius: 6px;
+  gap: 6px;
+  color: var(--sp-color-cyan);
+  font: 8px/1 var(--sp-font-display);
+}
+/* A 44 pt hit area round the 30 px button. */
+[data-theme="retro"] .gb-menu, [data-theme="christmas"] .gb-menu, [data-theme="regal"] .gb-menu { position: relative; }
+[data-theme="retro"] .gb-menu::before, [data-theme="christmas"] .gb-menu::before, [data-theme="regal"] .gb-menu::before { content: ''; position: absolute; inset: -7px -2px; }
+[data-theme="retro"] .gb-menu-chev { width: 0; height: 0; margin: 0; border: 0; border-right: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transform: none; }
+[data-theme="retro"] .gb-menu-text { text-transform: uppercase; }
+[data-theme="retro"] .gb-logo-retro { padding: 9px 14px; display: flex; align-items: center; }
+[data-theme="retro"] .gb-logo-retro > span:first-child { position: absolute; inset: 0; }
+[data-theme="retro"] .gb-logo-text {
+  position: relative;
+  font: 15px var(--sp-font-display);
+  background: var(--sp-ui-gb-logo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(1px 1px 0 var(--sp-color-yellow));
+}
+[data-theme="retro"] .gb { --gb-shift: 6px; }
+[data-theme="retro"] .gb::after { flex-basis: 0; }
+[data-theme="retro"] .gb-bubbles { height: 52px; padding-right: 2px; }
+[data-theme="retro"] .gb-row { margin-top: 6px; gap: 6px; }
+[data-theme="retro"] .gb-round {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  background: var(--fill);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--fill) 60%, transparent);
+  --glow: var(--fill);
+  animation: gb-arcadeflash 2.4s ease-in-out infinite;
+}
+[data-theme="retro"] .gb-round-face { font-size: 18px; }
+[data-theme="retro"] .gb-kills { --fill: var(--sp-ui-gb-kills); --edge: var(--sp-ui-gb-kills-edge); }
+[data-theme="retro"] .gb-chat { --fill: var(--sp-ui-gb-chat); --edge: var(--sp-ui-gb-chat-edge); }
+[data-theme="retro"] .gb-moves { --fill: var(--sp-ui-gb-moves); --edge: var(--sp-ui-gb-moves-edge); }
+[data-theme="retro"] .gb-word { display: none; }
+[data-theme="retro"] .gb-next {
+  height: 42px;
+  border: var(--sp-ui-gb-next-edge);
+  border-radius: 6px;
+  background: var(--sp-ui-gb-next-bg);
+  box-shadow: inset 0 0 8px var(--sp-ui-gb-black);
+  gap: 8px;
+}
+[data-theme="retro"] .gb-next-label { font: 9px var(--sp-font-display); text-transform: uppercase; color: var(--sp-ui-gb-next-label); text-shadow: 0 0 5px var(--sp-ui-gb-next-label); }
+[data-theme="retro"] .gb-next-name { font-size: 16px; color: var(--sp-color-text); }
+
+/* ---------- Christmas ---------- */
+/* Blake, 2026-12-05: nothing under the status bar (the frames start Christmas's header 9 pt higher); gaps 9 → 8. */
+[data-theme="christmas"] .gb { padding: var(--sp-safe-top) 10px var(--sp-safe-bottom); gap: 8px; color: var(--sp-color-text); }
+[data-theme="christmas"] .gb-head { height: 40px; }
+[data-theme="christmas"] .gb-menu {
+  min-height: 0;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-ui-gb-menu-bg);
+  box-shadow: 0 3px 8px var(--sp-ui-shade-35);
+  gap: 2px;
+  color: var(--sp-ui-gb-menu-text);
+  font: 700 14px var(--sp-font-ui);
+}
+[data-theme="christmas"] .gb-menu-chev { width: 7px; height: 7px; margin: 0 4px 0 5px; border-width: 3.2px; border-radius: 1px; }
+[data-theme="christmas"] .gb-logo-xmas { font: 700 32px/1 var(--sp-font-display); color: var(--sp-ui-gb-white); text-shadow: 0 2px 0 var(--sp-ui-gb-logo-shadow); }
+[data-theme="christmas"] .gb { --gb-shift: 6px; }
+[data-theme="christmas"] .gb::after { flex-basis: 0; margin-top: -8px; }
+[data-theme="christmas"] .gb-bubbles { z-index: 7; height: 53px; padding-right: 2px; }
+[data-theme="christmas"] .gb-board-wrap { z-index: 2; }
+[data-theme="christmas"] .gb-row { margin-top: 4px; gap: 7px; }
+[data-theme="christmas"] .gb-round { width: 44px; height: 46px; border: 0; background: none; }
+[data-theme="christmas"] .gb-round-face {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--sp-ui-gb-white) 0 9%, color-mix(in srgb, var(--fill) 55%, var(--sp-ui-gb-white)) 20%, var(--fill) 55%, color-mix(in srgb, var(--fill) 65%, var(--sp-ui-gb-black)) 100%);
+  box-shadow: inset -3.5px -4.4px 6.6px var(--sp-ui-shade-25), 0 3.5px 6.6px var(--sp-ui-shade-35);
+  font-size: 19px;
+  animation: gb-ornglow 2.4s ease-in-out infinite;
+}
+[data-theme="christmas"] .gb-round-cap { display: block; position: absolute; left: 15px; top: -3px; width: 14px; height: 8px; border-radius: 2px; background: var(--sp-ui-gb-gold); }
+[data-theme="christmas"] .gb-kills { --fill: var(--sp-ui-gb-kills); }
+[data-theme="christmas"] .gb-chat { --fill: var(--sp-ui-gb-chat); }
+[data-theme="christmas"] .gb-moves { --fill: var(--sp-ui-gb-moves); }
+[data-theme="christmas"] .gb-word { display: none; }
+[data-theme="christmas"] .gb-next {
+  height: 42px;
+  border-radius: 8px;
+  border: var(--sp-ui-gb-wood-edge);
+  background: var(--sp-ui-gb-wood);
+  box-shadow: 0 4px 8px var(--sp-ui-shade-35);
+  gap: 8px;
+  color: var(--sp-ui-gb-wood-text);
+  font-family: var(--sp-font-ui);
+}
+[data-theme="christmas"] .gb-next-cap { display: block; position: absolute; left: -4px; right: -4px; top: -7px; height: 10px; }
+[data-theme="christmas"] .gb-next-label { font-size: 13px; color: var(--sp-ui-gb-wood-label); }
+[data-theme="christmas"] .gb-next-name { font-size: 16px; font-weight: 700; }
+[data-theme="christmas"] .gb-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+[data-theme="christmas"] .gb-snow > span { position: absolute; top: -20px; border-radius: 50%; background: var(--sp-ui-gb-white); opacity: 0.86; animation: snowfall linear infinite; }
+
+/* Keyframe names used inside the frames' own art (art.ts): kept exactly. */
+@keyframes bulb { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: 0.35; filter: brightness(0.7); } }
+@keyframes goldbulbs { to { stroke-dashoffset: -18; } }
+@keyframes snowfall { 0% { transform: translate(0, -20px); } 25% { transform: translate(8px, 25vh); } 50% { transform: translate(-6px, 50vh); } 75% { transform: translate(7px, 75vh); } 100% { transform: translate(0, 105vh); } }
+@keyframes gb-arcadeflash { 0%, 100% { filter: brightness(0.92) saturate(0.9); box-shadow: 0 0 7px var(--glow); } 50% { filter: brightness(1.08) saturate(1.15); box-shadow: 0 0 12px 1px var(--glow); } }
+@keyframes gb-ornglow { 0%, 100% { filter: brightness(0.95) saturate(0.95); } 50% { filter: brightness(1.1) saturate(1.12); } }
+
+/* Reduce Motion: no looping decoration (§6). */
+@media (prefers-reduced-motion: reduce) {
+  .gb *, .gb *::before, .gb *::after { animation: none !important; }
+}
+
+/* Regal: medallion buttons in the middle row, a gold-edged "Starting next" plaque, the gold-leaf wordmark (09 --regal frames). */
+[data-theme="regal"] .gb-round {
+  border: 2px solid #E3B43C;
+  background: radial-gradient(circle at 40% 32%, #1E7A5E, #145A45 55%, #0A3428);
+  box-shadow: inset 0 0 0 2px #062419, inset 0 0 0 3px rgba(227,180,60,0.5), 0 4px 8px rgba(0,0,0,0.4);
+  color: #F8C42E;
+}
+[data-theme="regal"] .gb-word { display: none; }
+[data-theme="regal"] .gb-row { gap: 7px; }
+[data-theme="regal"] .gb-round, [data-theme="regal"] .gb-chat, [data-theme="regal"] .gb-moves { width: 44px; height: 44px; border-radius: 50%; }
+[data-theme="regal"] .gb-round-face { font-size: 19px; }
+[data-theme="regal"] .gb-next { height: 42px; }
+[data-theme="regal"] .gb-next {
+  border: 1.5px solid #E3B43C;
+  border-radius: 10px;
+  background: rgba(6,36,25,0.75);
+  box-shadow: inset 0 0 0 3px rgba(6,36,25,0.9), inset 0 0 0 4px rgba(227,180,60,0.35);
+  color: #F6EFD9;
+}
+[data-theme="regal"] .gb-next-label { color: #B9C7B4; }
+[data-theme="regal"] .gb-next-name { font: 700 16px var(--sp-font-display); color: #F8C42E; }
+[data-theme="regal"] .gb-menu { min-height: 0; height: 34px; padding: 0 12px 0 8px; border: 1.5px solid #E3B43C; border-radius: 999px; background: rgba(6,36,25,0.75); color: #F8C42E; font: 700 14px var(--sp-font-display); gap: 2px; }
+[data-theme="regal"] .gb-menu-chev { width: 7px; height: 7px; margin: 0 3px 0 6px; border-width: 2.4px; }
+/* Gold-leaf wordmark (the shimmer is plan Task 8). */
+[data-theme="regal"] .gb-logo-regal { font: 900 26px/1 var(--sp-font-display); background: linear-gradient(100deg, #9A7420, #E3B43C 30%, #FFF1B8 45%, #F8C42E 55%, #E3B43C 70%, #9A7420); background-size: 220% 100%; background-position: 50% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }

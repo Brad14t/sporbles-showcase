@@ -1,0 +1,102 @@
+// Copies the 09 board screen's static ornaments out of the design frames (Task 4.5):
+// `node scripts/gen-board-art.ts`. Board backdrops are the same for every player count, so the 4-player
+// "default" frame of each theme is the source. test/ui-board-art.test.ts checks the output still matches.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const frame = (theme: string, state = 'default') =>
+  readFileSync(join(root, 'docs', 'design', 'screens', '09-game-board', `game-board--${state}--${theme}.html`), 'utf8');
+
+/** The whole element that starts with the first `open` tag found after `anchor` (balanced on its tag name). */
+export function elementAfter(html: string, anchor: string, open: string, from = 0): string {
+  const a = html.indexOf(anchor, from);
+  if (a < 0) throw new Error(`anchor not found: ${anchor}`);
+  const s = html.indexOf(open, a);
+  if (s < 0) throw new Error(`no ${open} after ${anchor}`);
+  const tag = /^<(\w+)/.exec(open)![1]!;
+  const re = new RegExp(`<${tag}\\b|</${tag}>`, 'g');
+  re.lastIndex = s;
+  let depth = 0;
+  for (let m = re.exec(html); m; m = re.exec(html)) {
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return html.slice(s, m.index + m[0].length);
+  }
+  throw new Error(`unbalanced ${tag} after ${anchor}`);
+}
+
+const BOARD = 'aria-label="Board, 4 players"';
+
+/** Moves width/height="calc(…)" on each tag into that tag's style, merged with any style it has. */
+export function calcToStyle(svg: string): string {
+  return svg.replace(/<\w+\b[^>]*>/g, (tag) => {
+    const calcs: string[] = [];
+    let out = tag.replace(/ (width|height)="(calc\([^"]*\))"/g, (_m, k: string, v: string) => {
+      calcs.push(`${k}: ${v}`);
+      return '';
+    });
+    if (calcs.length === 0) return tag;
+    if (/ style="/.test(out)) out = out.replace(/ style="/, ` style="${calcs.join('; ')}; `);
+    else out = out.replace(/(\/?>)$/, ` style="${calcs.join('; ')}"$1`);
+    return out;
+  });
+}
+
+export function extractArt() {
+  const clean = frame('clean');
+  const none = frame('none');
+  const retro = frame('retro');
+  const xmas = frame('christmas');
+  const regal = frame('regal');
+  return {
+    backdrop: {
+      none: elementAfter(none, BOARD, '<svg'),
+      clean: elementAfter(clean, BOARD, '<svg'),
+      retro: elementAfter(retro, BOARD, '<svg'),
+      christmas: elementAfter(xmas, BOARD, '<svg'),
+      regal: elementAfter(regal, BOARD, '<svg'),
+    },
+    /** Regal: the emerald medallion with a gold ring behind the centre card (only drawn while a card is there). */
+    regalMedallion: elementAfter(regal, '</svg>', '<svg', regal.indexOf(BOARD)),
+    /** Regal: the mini crown over the current player's pill. */
+    regalCrown: elementAfter(regal, 'aria-label="Now playing:', '<svg'),
+    /** Regal: the red wax seal on the collusion button. */
+    regalSeal: elementAfter(regal, 'aria-label="Call a collusion vote"', '<svg'),
+    /** Christmas: the gold star behind the centre card (only drawn while a card is there). */
+    xmasStar: elementAfter(xmas, '</svg>', '<svg', xmas.indexOf(BOARD)),
+    /** Christmas: lights along the top edge, and the four trees along the bottom. */
+    xmasLights: elementAfter(xmas, 'justify-content: flex-end; gap: 9px">', '<svg'),
+    xmasTrees: [0, 1, 2, 3].map((k) => {
+      let from = xmas.indexOf('width="393" height="120"');
+      for (let i = 0; i < k; i++) from = xmas.indexOf('width="393" height="120"', from + 1);
+      return elementAfter(xmas, '', '<svg', from - 40);
+    }),
+    /** Christmas: the Santa hat on the wordmark, the snow cap on pills, the garland over the hand box, the bell. */
+    xmasHat: elementAfter(xmas, "'Mountains of Christmas', cursive", '<svg'),
+    xmasSnowCap: elementAfter(xmas, 'aria-label="Previous: Max"', '<svg'),
+    xmasGarland: elementAfter(xmas, 'aria-label="Your hand"', '<div aria-hidden="true"'),
+    xmasBell: elementAfter(xmas, 'aria-label="Call a collusion vote"', '<svg'),
+    xmasMoves: elementAfter(xmas, 'aria-label="Recent plays"', '<svg'),
+    /** Retro: the marquee frame round the wordmark, and the Moves icon. */
+    // WebKit rejects calc() in SVG attributes (console errors); the same sizes as CSS properties draw the same.
+    retroMarquee: calcToStyle(elementAfter(retro, 'MENU</a>', '<svg')),
+    retroMoves: elementAfter(retro, 'aria-label="Recent plays"', '<svg'),
+    /** No theme / Clean: the Moves icon. */
+    cleanMoves: elementAfter(clean, '>Moves ', '<svg'),
+    noneMoves: elementAfter(none, '>Moves ', '<svg'),
+  };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+  const art = extractArt();
+  const out = join(root, 'src', 'ui', 'components', 'Board', 'art.ts');
+  writeFileSync(
+    out,
+    `// Generated by scripts/gen-board-art.ts from docs/design/screens/09-game-board — do not edit.\n` +
+      `// Our own static design art (no user data), drawn with dangerouslySetInnerHTML.\n` +
+      `export const BOARD_ART = ${JSON.stringify(art, null, 2)} as const;\n`,
+  );
+  console.log(`wrote ${out}`);
+}

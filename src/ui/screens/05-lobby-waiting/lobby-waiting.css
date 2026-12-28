@@ -1,0 +1,218 @@
+/* 05 Lobby · waiting (docs/design/screens/05-lobby-waiting). */
+.lw-invite {
+  flex-shrink: 0;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sp-color-accent);
+  color: var(--sp-color-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 800 18px var(--sp-font-body);
+}
+/* Speech bubble (Messages), drawn with borders. */
+.lw-invite-icon { width: 16px; height: 14px; border: 2.5px solid currentColor; border-radius: 50% 50% 50% 4px; }
+.lw-invite-arrow { display: none; font-size: 22px; }
+.lw-code {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: var(--sp-ui-tile-border);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lw-code-label { font-size: 14px; font-weight: 600; }
+.lw-code-value { font-size: 32px; font-weight: 900; letter-spacing: 6px; }
+
+.lw-guest { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.lw-guest-text { font-size: 15px; font-weight: 700; text-align: center; }
+.lw-track { position: relative; height: 28px; box-sizing: border-box; border: var(--sp-ui-tile-border); border-radius: 14px; overflow: hidden; background: var(--sp-color-surface-2); }
+.lw-train { position: absolute; top: 1px; left: -103px; display: flex; animation: lw-train 3.6s ease-in-out infinite; }
+.lw-train .sp-marble { width: 22px; height: 22px; box-shadow: none; }
+.lw-train .sp-marble + .sp-marble { margin-left: -7px; }
+@keyframes lw-train { 0% { left: -103px; } 100% { left: calc(100% - 26px); } }
+@media (prefers-reduced-motion: reduce) { .lw .lw-train { left: 4px; } }
+
+.lw-count { font-size: 15px; font-weight: 800; }
+.lw-players { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lw-chip {
+  position: relative;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: var(--sp-ui-tile-border);
+  border-radius: 12px;
+  background: var(--sp-color-surface);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lw-chip[data-swap] { background: var(--sp-ui-lw-swap); box-shadow: 0 0 0 2px var(--sp-color-accent); }
+.lw-slot, .lw-sock { display: none; }
+.lw-chip .lw-marble { width: 24px; height: 24px; }
+.lw-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lw-tag { flex-shrink: 0; white-space: nowrap; padding: 2px 6px; border-radius: 6px; background: var(--sp-color-accent); color: var(--sp-color-on-accent); font-size: 11px; font-weight: 800; }
+.lw-swap-tag { border-radius: 999px; padding: 3px 8px; }
+.lw-swap-icon { font-size: 18px; font-weight: 800; color: var(--sp-color-text-muted); }
+/* Leaderboard flair (DESIGN-SPEC §6.E): fire behind the top player's chip, drips under the bottom one. */
+.lw-fire, .lw-poop { position: absolute; left: 0; right: 0; display: flex; justify-content: space-around; pointer-events: none; font-size: 14px; }
+.lw-fire { top: -12px; }
+.lw-fire span { animation: lw-rise 1.6s ease-in infinite; }
+.lw-fire span:nth-child(2) { animation-delay: 0.5s; }
+.lw-fire span:nth-child(3) { animation-delay: 1s; }
+.lw-chip:has(.lw-fire) { box-shadow: 0 0 0 2px var(--sp-ui-fire-ring), 0 -4px 14px var(--sp-ui-fire-ring); }
+.lw-poop { bottom: -14px; padding: 0 30%; }
+.lw-poop span { animation: lw-drop 1.8s ease-in infinite; }
+.lw-poop span:nth-child(2) { animation-delay: 0.9s; }
+.lw-chip:has(.lw-poop) { border-bottom: 4px solid var(--sp-ui-poop); }
+@keyframes lw-rise { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes lw-drop { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+
+.lw-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lw-dim { margin-top: 10px; }
+.lw-dim-head + .lw-dim { margin-top: 0; }
+.lw-dim-head { margin-top: 16px; color: var(--sp-ui-lw-dim-text); }
+.lw-mode {
+  height: 64px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 2px solid var(--sp-color-accent);
+  border-radius: 14px;
+  background: var(--sp-color-surface);
+  color: var(--sp-color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font-family: var(--sp-font-body);
+}
+.lw-mode:disabled { opacity: 1; background: transparent; }
+.lw-mode[aria-checked="true"] { background: var(--sp-color-accent); color: var(--sp-color-on-accent); }
+.lw-mode[data-dim] { border: 2px dashed var(--sp-ui-lw-dim-border); background: var(--sp-color-surface-2); color: var(--sp-ui-lw-dim-text); }
+.lw-mode-text { display: flex; flex-direction: column; }
+.lw-mode-title { font-size: 18px; font-weight: 800; }
+.lw-mode-sub { font-size: 13px; color: var(--sp-color-text-muted); }
+.lw-mode[aria-checked="true"] .lw-mode-sub { color: inherit; opacity: 0.8; }
+.lw-mode[data-dim] .lw-mode-sub { color: inherit; }
+.lw-ring { width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: var(--sp-ui-tile-border); }
+.lw-mode[aria-checked="true"] .lw-ring { border: 0; background: var(--sp-color-on-accent); position: relative; }
+.lw-mode[aria-checked="true"] .lw-ring::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--sp-color-accent); font-size: 14px; font-weight: 900; }
+.lw-next { height: 52px; border: 0; border-radius: 14px; background: var(--sp-color-accent); color: var(--sp-color-on-accent); font: 800 18px var(--sp-font-body); }
+.lw-leave { align-self: center; min-height: 44px; padding: 0 20px; border: var(--sp-ui-tile-border); border-radius: 12px; background: var(--sp-color-surface); color: var(--sp-color-text); font: 700 16px var(--sp-font-body); }
+
+/* Retro: neon invite, marquee code, 8 player slots (P1–P8), modes in neon frames. */
+[data-theme="retro"] .lw-invite { height: 60px; border: 4px solid var(--sp-color-cyan); border-radius: 12px; background: var(--sp-ui-board-bg); color: var(--sp-color-text); box-shadow: var(--sp-ui-glow-cyan); font: 16px var(--sp-font-display); }
+[data-theme="retro"] .lw-invite-icon { display: none; }
+[data-theme="retro"] .lw-invite-arrow { display: inline; }
+[data-theme="retro"] .lw-code { margin-top: 16px; padding: 18px 16px; border: 3px solid var(--sp-color-magenta); border-radius: 10px; background: var(--sp-ui-board-bg); box-shadow: 0 0 0 9px var(--sp-ui-panel), 0 0 0 11px var(--sp-color-yellow); }
+[data-theme="retro"] .lw-code-label { font: 12px var(--sp-font-display); color: var(--sp-color-text-muted); }
+[data-theme="retro"] .lw-code-value { font: 30px var(--sp-font-display); letter-spacing: 2px; color: var(--sp-color-yellow); text-shadow: 0 0 10px var(--sp-color-yellow); }
+[data-theme="retro"] .lb-head { margin-top: 26px; }
+[data-theme="retro"] .lw-count { font: 12px var(--sp-font-display); color: var(--sp-color-text-muted); }
+[data-theme="retro"] .lw-chip { padding: 0 8px; gap: 7px; border: 3px solid var(--m, var(--sp-ui-retro-tile)); border-radius: 10px; background: var(--sp-ui-board-bg); }
+[data-theme="retro"] .lw-chip[data-empty] { border: 3px dashed var(--sp-ui-retro-tile); background: none; }
+[data-theme="retro"] .lw-chip[data-swap] { border-color: var(--sp-color-yellow); background: var(--sp-ui-retro-swap); box-shadow: 0 0 12px var(--sp-color-yellow); }
+[data-theme="retro"] .lw-slot { display: inline; font: 11px var(--sp-font-display); color: var(--sp-color-text-muted); }
+[data-theme="retro"] .lw-chip[data-empty] .lw-name { font: 11px var(--sp-font-display); color: var(--sp-color-text-muted); }
+[data-theme="retro"] .lw-chip .lw-marble { width: 20px; height: 20px; box-shadow: 0 0 6px var(--m); }
+[data-theme="retro"] .lw-name { flex: 1 1 auto; font-size: 16px; text-overflow: clip; }
+[data-theme="retro"] .lw-tag { background: var(--sp-color-yellow); color: var(--sp-ui-panel); font: 11px var(--sp-font-display); padding: 2px 3px; border-radius: 3px; }
+[data-theme="retro"] .lw-swap-icon { color: var(--sp-color-cyan); }
+[data-theme="retro"] .lw-swap-tag > span { display: none; }
+[data-theme="retro"] .lw-mode { height: 60px; border: 3px solid var(--sp-color-cyan); border-radius: 10px; background: var(--sp-ui-board-bg); box-shadow: 0 0 10px var(--sp-color-cyan); }
+[data-theme="retro"] .lw-mode[aria-checked="true"] { border-color: var(--sp-color-magenta); background: var(--sp-ui-retro-mode-on); color: var(--sp-color-text); box-shadow: 0 0 12px var(--sp-color-magenta); }
+[data-theme="retro"] .lw-mode[data-dim] { border: 3px dashed var(--sp-ui-retro-tile); background: none; box-shadow: none; color: var(--sp-ui-disabled-text); }
+[data-theme="retro"] .lw-mode-title { font: 13px var(--sp-font-display); }
+[data-theme="retro"] .lw-ring { display: none; }
+[data-theme="retro"] .lw-next { border: 3px solid var(--sp-color-magenta); border-radius: 10px; background: var(--sp-color-magenta); color: var(--sp-color-on-accent); box-shadow: var(--sp-ui-glow-magenta); font: 14px var(--sp-font-display); }
+[data-theme="retro"] .lw-leave { border: 0; background: none; color: var(--sp-color-text-muted); font: 12px var(--sp-font-display); }
+[data-theme="retro"] .lw-guest-text { font: 11px/1.6 var(--sp-font-display); color: var(--sp-color-cyan); }
+[data-theme="retro"] .lw-track { border: 3px solid var(--sp-ui-retro-tile); border-radius: 6px; background: var(--sp-ui-board-bg); }
+
+/* Christmas: gift invite, gift-tag code, players as stockings on two mantels of four. */
+[data-theme="christmas"] .lw-invite { height: 58px; border-radius: 16px; background: var(--sp-ui-gift-blue); box-shadow: var(--sp-ui-gift-lip); font: var(--sp-type-weight-bold) 20px var(--sp-font-ui); color: var(--sp-color-text); text-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+[data-theme="christmas"] .lw-invite-icon { display: none; }
+[data-theme="christmas"] .lw-invite-arrow { display: inline; }
+[data-theme="christmas"] .lw-code { align-self: center; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 70%; border: 0; border-radius: 4px; background: var(--sp-color-surface); color: var(--sp-color-accent); clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%); padding-left: 22%; }
+[data-theme="christmas"] .lw-code-label { font: var(--sp-type-weight-semibold) 14px var(--sp-font-ui); color: var(--sp-ui-lw-tag-ink); }
+[data-theme="christmas"] .lw-code-value { font: var(--sp-type-weight-bold) 40px var(--sp-font-ui); letter-spacing: 8px; }
+[data-theme="christmas"] .lw-count { font: var(--sp-type-weight-bold) 16px var(--sp-font-ui); color: var(--sp-color-text-muted); }
+[data-theme="christmas"] .lw-players { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; row-gap: 10px; padding: 0 4px; }
+[data-theme="christmas"] .lw-chip { height: auto; padding: 16px 0 0; border: 0; background: none; flex-direction: column; gap: 0; }
+/* Each row of four hangs from a wooden mantel. */
+[data-theme="christmas"] .lw-chip::before { content: ''; position: absolute; top: 0; left: -10px; right: -10px; height: 10px; border-radius: 3px; background: var(--sp-ui-lw-mantel); }
+[data-theme="christmas"] .lw-chip .lw-marble { display: none; }
+[data-theme="christmas"] .lw-name { order: 0; width: 100%; padding: 3px 0; border-radius: 8px; background: var(--sp-color-surface); color: var(--sp-color-text-on-surface); text-align: center; font: var(--sp-type-weight-bold) 14px var(--sp-font-ui); }
+[data-theme="christmas"] .lw-chip[data-empty] .lw-name { background: var(--sp-ui-lw-empty-tag); color: var(--sp-ui-lw-empty-text); }
+[data-theme="christmas"] .lw-sock { display: block; order: 1; position: relative; width: 44px; height: 70px; margin-right: 12px; }
+[data-theme="christmas"] .lw-sock::before { content: ''; position: absolute; left: 0; top: 0; width: 26px; height: 52px; border-radius: 0 0 0 8px; background: var(--m, var(--sp-ui-lw-empty-sock)); }
+[data-theme="christmas"] .lw-sock::after { content: ''; position: absolute; left: 0; top: 34px; width: 46px; height: 28px; border-radius: 6px 16px 18px 14px; background: var(--m, var(--sp-ui-lw-empty-sock)); box-shadow: inset 6px -6px 0 rgba(255,255,255,0.75); }
+[data-theme="christmas"] .lw-chip[data-empty] .lw-sock::after { box-shadow: none; }
+[data-theme="christmas"] .lw-chip[data-swap] { box-shadow: none; }
+[data-theme="christmas"] .lw-chip[data-swap] .lw-name { outline: 3px solid var(--sp-color-gold); }
+[data-theme="christmas"] .lw-tag { position: absolute; right: -6px; top: -12px; padding: 0; background: none; font-size: 18px; }
+[data-theme="christmas"] .lw-swap-tag { top: auto; bottom: 0; right: 0; padding: 2px 6px; background: var(--sp-color-gold); color: var(--sp-color-text-on-surface); font-size: 11px; border-radius: 999px; }
+[data-theme="christmas"] .lw-swap-icon { position: absolute; right: 2px; bottom: 6px; color: var(--sp-color-gold); }
+[data-theme="christmas"] .lw-mode { border: 3px solid var(--sp-ui-xmas-tile); background: var(--sp-color-surface-dark); }
+[data-theme="christmas"] .lw-mode[aria-checked="true"] { border-color: var(--sp-color-gold); background: var(--sp-ui-gift-red); color: var(--sp-color-text); }
+[data-theme="christmas"] .lw-mode[data-dim] { border: 3px solid var(--sp-ui-lw-dim-border); background: var(--sp-color-surface-dark); color: var(--sp-ui-disabled-text); }
+[data-theme="christmas"] .lw-mode-title { font: var(--sp-type-weight-bold) 20px var(--sp-font-ui); }
+[data-theme="christmas"] .lw-ring { display: none; }
+[data-theme="christmas"] .lw-next { border-radius: 14px; background: var(--sp-ui-gift-red); box-shadow: var(--sp-ui-gift-lip); color: var(--sp-color-text); font: var(--sp-type-weight-bold) 20px var(--sp-font-ui); }
+[data-theme="christmas"] .lw-leave { border: 0; background: none; color: var(--sp-ui-xmas-pine); font: var(--sp-type-weight-bold) 20px var(--sp-font-ui); }
+[data-theme="christmas"] .lw-guest-text { font: var(--sp-type-weight-semibold) 16px var(--sp-font-ui); }
+[data-theme="christmas"] .lb .sp-hills { display: block; }
+
+/* Live: the host taps a player to swap seats (C-169). */
+.lw-chip[data-tappable] { cursor: pointer; }
+
+/* online-bots §6.E: the host's Add a bot button, the 🤖 after a bot's name and the ✕ that removes it. */
+.lw-addbot { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: var(--sp-ui-tile-border); border-radius: 12px; background: var(--sp-color-surface); color: var(--sp-color-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.lw-addbot-level { font-size: 12px; font-weight: 600; color: var(--sp-color-text-muted); }
+.lw-remove { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--sp-color-text-muted); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+[data-theme="retro"] .lw-addbot { min-height: 44px; border: 3px solid var(--sp-color-cyan); border-radius: 10px; background: var(--sp-ui-board-bg); font: 13px var(--sp-font-display); }
+[data-theme="retro"] .lw-addbot-level { font: 10px var(--sp-font-display); }
+[data-theme="retro"] .lw-remove { color: var(--sp-color-magenta, var(--sp-color-text)); text-shadow: 0 0 6px currentColor; }
+[data-theme="christmas"] .lw-addbot { border: 0; border-radius: 16px; background: var(--sp-ui-gift-blue); box-shadow: var(--sp-ui-gift-lip); font-weight: var(--sp-type-weight-bold); font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .lw-addbot-level { color: var(--sp-color-text); opacity: 0.8; }
+[data-theme="christmas"] .lw-chip[data-bot-host] { padding-right: 0; }
+[data-theme="christmas"] .lw-remove { right: auto; left: 50%; top: 40px; transform: translateX(-50%); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.7); font-size: 18px; }
+/* The 🤖 never shrinks or clips: only the name's text truncates. */
+.lw-name[data-bot] { display: flex; align-items: center; gap: 3px; }
+.lw-name[data-bot] .lw-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lw-bot { flex-shrink: 0; font-size: 13px; }
+.lw-chip[data-bot-host] { padding-right: 30px; }
+[data-theme="retro"] .lw-chip[data-bot-host] { padding-right: 22px; }
+
+/* bot-levels §5 (CHANGES-patch-2 §7): the level chip (host) / plain text (guests) on a bot row.
+   One row per player when a bot is seated (No theme, Clean, Retro); Christmas keeps the stockings with a gold gift tag. */
+.lw-players[data-bots] { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.lw-players[data-bots] .lw-chip[data-bot-host] { padding-right: 0; }
+.lw-players[data-bots] .lw-remove { position: static; transform: none; flex-shrink: 0; width: 44px; height: 44px; }
+.lw-level { flex-shrink: 0; min-height: 44px; padding: 0 2px; border: 0; background: none; display: flex; align-items: center; cursor: pointer; color: inherit; font: inherit; }
+.lw-level-pill { height: 30px; box-sizing: border-box; padding: 0 11px 0 9px; border: 1.5px solid currentColor; border-radius: 15px; background: var(--sp-color-surface); color: var(--sp-color-text); display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.lw-meter { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
+.lw-meter span { width: 3px; border-radius: 1px; background: var(--sp-ui-meter-off); }
+.lw-meter span:nth-child(1) { height: 4px; }
+.lw-meter span:nth-child(2) { height: 6px; }
+.lw-meter span:nth-child(3) { height: 8px; }
+.lw-meter span:nth-child(4) { height: 10px; }
+.lw-meter span[data-on] { background: currentColor; }
+.lw-level-text { flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--sp-color-text-muted); white-space: nowrap; }
+[data-theme="retro"] .lw-level-pill { border: 2px solid var(--sp-color-yellow); border-radius: 8px; background: var(--sp-ui-board-bg); color: var(--sp-color-yellow); font: 8px var(--sp-font-display); }
+[data-theme="retro"] .lw-level-text { font: 8px var(--sp-font-display); color: var(--sp-color-yellow); }
+[data-theme="christmas"] .lw-players[data-bots] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+[data-theme="christmas"] .lw-players[data-bots] .lw-chip[data-bot-host] { padding-right: 0; }
+[data-theme="christmas"] .lw-players[data-bots] .lw-remove { position: absolute; right: -12px; left: auto; top: -16px; transform: none; font-size: 10px; }
+[data-theme="christmas"] .lw-level { position: absolute; z-index: 3; left: 0; right: 0; top: 46px; height: 44px; padding: 0; justify-content: center; }
+[data-theme="christmas"] .lw-level-pill { height: 22px; padding: 0 8px 0 12px; gap: 0; border: 0; border-radius: 4px 11px 11px 4px; background: var(--sp-color-gold); color: var(--sp-ui-lw-tag-ink); box-shadow: 0 2px 0 rgba(0,0,0,0.3); font: var(--sp-type-weight-bold) 12px var(--sp-font-ui); }
+[data-theme="christmas"] .lw-meter { display: none; }
+[data-theme="christmas"] .lw-players[data-bots] .lw-remove span { width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--sp-color-text); background: var(--sp-ui-xmas-cap, #0F3D2E); display: grid; place-items: center; font: 700 10px/1 var(--sp-font-ui); text-shadow: none; }
+[data-theme="christmas"] .lw-level-text { position: absolute; z-index: 3; left: 0; right: 0; top: 50px; text-align: center; font: var(--sp-type-weight-bold) 12px var(--sp-font-ui); color: var(--sp-color-gold); }
+/* CHANGES-patch-2 §7: with a bot seated the list is just the players (Retro drops its WAITING… rows) and Add a bot sits 10 pt below it. */
+[data-theme="retro"] .lw-players[data-bots] .lw-chip[data-empty] { display: none; }
+.lw-players[data-bots] + .lw-addbot { margin-top: 10px; }
+[data-theme="christmas"] .lw-players[data-bots] + .lw-addbot { margin-top: 0; }

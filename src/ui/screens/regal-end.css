@@ -1,0 +1,38 @@
+/* Regal (plan Task 7d): 20 Game over and 21 Hall of Fame (docs/design/screens/20–21/*--regal.html): dark emerald rows and cards under a gold edge. */
+[data-theme="regal"] .go-title { font: 900 31px/1.1 var(--sp-font-display); letter-spacing: 0.5px; color: #E3B43C; text-shadow: 0 3px 0 rgba(6,36,25,0.6); }
+[data-theme="regal"] .go-sub, [data-theme="regal"] .go-winsline, [data-theme="regal"] .go-amp { color: #B9C7B4; }
+[data-theme="regal"] .go-standings { margin: 14px 0 8px; font: 800 15px var(--sp-font-display); letter-spacing: 0.5px; color: #E3B43C; }
+[data-theme="regal"] .go-row { background: #11483A; border: 1.5px solid rgba(227,180,60,0.45); color: #F6EFD9; --sp-color-text: #F6EFD9; box-shadow: none; }
+[data-theme="regal"] .go-row[data-win] { background: #0F4231; border: 3px solid #E3B43C; }
+[data-theme="regal"] .go-row[data-you] { border: 3px solid #E3B43C; background: #0F4231; }
+[data-theme="regal"] .go-name, [data-theme="regal"] .go-mname, [data-theme="regal"] .go-place { color: #F6EFD9; }
+[data-theme="regal"] .go-saved, [data-theme="regal"] .go-hint { color: #F6EFD9; }
+[data-theme="regal"] .go-primary { border: 0; background: linear-gradient(180deg, #FBE08A, #E3B43C 45%, #C8952A); color: #13241D; font: 700 21px var(--sp-font-display); letter-spacing: 0.5px; box-shadow: 0 4px 0 #9A7420, 0 8px 14px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.55); }
+[data-theme="regal"] .go-secondary { background: #11483A; border: 1.5px solid rgba(227,180,60,0.7); color: #F6EFD9; }
+
+[data-theme="regal"] .lbd-title { font: 900 30px var(--sp-font-display); color: #E3B43C; }
+[data-theme="regal"] .lbd-summary { color: #B9C7B4; }
+[data-theme="regal"] .lbd-card { background: #11483A; border: 1.5px solid rgba(227,180,60,0.45); color: #F6EFD9; --sp-ui-sh-text: #F6EFD9; --sp-ui-sh-muted: #B9C7B4; --sp-color-text: #F6EFD9; --sp-color-text-muted: #B9C7B4; }
+[data-theme="regal"] .lbd-card-title { font-family: var(--sp-font-display); font-weight: 800; color: #E3B43C; }
+[data-theme="regal"] .lbd-tile { background: #11483A; border: 1.5px solid rgba(227,180,60,0.45); color: #F6EFD9; --sp-color-text: #F6EFD9; --sp-color-text-muted: #B9C7B4; }
+[data-theme="regal"] .lbd-chip { background: #11483A; border: 1.5px solid rgba(227,180,60,0.45); color: #F6EFD9; }
+[data-theme="regal"] .lbd-chip[data-on] { background: linear-gradient(180deg, #FBE08A, #E3B43C 45%, #C8952A); border-color: #9A7420; color: #13241D; }
+[data-theme="regal"] .go-pip { background: rgba(6,36,25,0.55); }
+
+/* Task 11 batch 3 (20 --regal frames): the frames' sizes: 64 px trophy, 15 px lines, 54 px rows with 17 px names and 12 px pips, 60 px Rematch. */
+[data-theme="regal"] .go-icon { font-size: 64px; }
+[data-theme="regal"] .go-sub, [data-theme="regal"] .go-winsline { font-size: 15px; }
+[data-theme="regal"] .go-list { gap: 8px; }
+[data-theme="regal"] .go-row { min-height: 54px; border-radius: 14px; }
+[data-theme="regal"] .go-name, [data-theme="regal"] .go-mname { font-size: 17px; }
+[data-theme="regal"] .go-place { font-size: 22px; }
+[data-theme="regal"] .go-you { padding: 2px 7px; font-size: 11px; }
+[data-theme="regal"] .go-dots { gap: 4px; }
+[data-theme="regal"] .go-pip { width: 12px; height: 12px; border-width: 1.5px; }
+[data-theme="regal"] .go-saved, [data-theme="regal"] .go-hint { font-size: 13px; color: #B9C7B4; }
+[data-theme="regal"] .go-primary { min-height: 60px; border-radius: 16px; }
+[data-theme="regal"] .go-secondary { min-height: 48px; border-radius: 14px; font: 800 16px var(--sp-font-body); }
+[data-theme="regal"] .go-tlabel, [data-theme="regal"] .go-mhome, [data-theme="regal"] .go-total { color: #B9C7B4; }
+/* Task 11 batch 3 (21 --regal frames): the admin sheet's title is Cinzel (Chat, Game info and Collusion stay Inter); a player with no colour reads as a pale grey dot on the dark cards. */
+[data-theme="regal"] .sh[aria-label="Link family names"] .sh-title { font-family: var(--sp-font-display); letter-spacing: 0.5px; color: #0B3A2C; }
+[data-theme="regal"] .lbd-nodot { background: #6E8A7E; border-color: #B9C7B4; }

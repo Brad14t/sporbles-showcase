@@ -1,0 +1,24 @@
+Copyright (c) 2026 Brad14t. All rights reserved.
+
+This repository is published for PORTFOLIO VIEWING ONLY.
+
+You may view and read the source code, tests, documentation and images in this
+repository for the purpose of evaluating the author's work (for example, as part
+of a job application or interview).
+
+You may NOT, without the author's prior written permission:
+  - copy, modify, merge, publish, distribute, sublicense or sell any part of it;
+  - run, deploy or host it, or any derivative of it, as a service;
+  - use it, in whole or in part, to train or fine-tune machine-learning models.
+
+No licence or other right is granted by implication, estoppel or otherwise.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIAL.
+
+Third-party components keep their own licences:
+  - Fonts in src/app/fonts/ are under the SIL Open Font License 1.1 (or the
+    licence stated in their file); see src/app/fonts/LICENSES/.
+  - npm dependencies listed in package.json / package-lock.json are under their
+    own licences.

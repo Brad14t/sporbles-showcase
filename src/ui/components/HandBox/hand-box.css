@@ -1,0 +1,294 @@
+/* 09 hand box (09 frames). */
+.gb-hand {
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px 12px 14px;
+  border: var(--sp-ui-gb-line);
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gb-hand-title { min-height: 30px; padding-right: 44px; display: flex; flex-direction: column; justify-content: center; font-size: 15px; font-weight: 800; }
+.gb-cards { display: flex; gap: 8px; justify-content: center; min-height: 81px; transition: opacity 250ms; }
+/* Step 3 F14: on others' turns the hand waits, dimmed as one (the 09 after-move frame). */
+.gb-hand[data-waiting] .gb-cards { opacity: 0.6; }
+.gb-garland, .gb-screw, .gb-hazard, .gb-alarm-bell { display: none; }
+.gb-alarm {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: var(--sp-ui-gb-line);
+  border-radius: 50%;
+  background: var(--sp-color-surface);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+/* A 44 pt hit area round the 30 px button. */
+.gb-alarm::before { content: ''; position: absolute; inset: -8px; }
+.gb-bar { position: absolute; left: 12px; right: 12px; top: 6px; height: 4px; border-radius: 2px; background: var(--sp-ui-gb-bar-track); }
+.gb-bar > span { display: block; height: 100%; border-radius: 2px; background: var(--sp-ui-gb-timer); transition: width 250ms linear; }
+
+[data-theme="retro"] .gb-hand {
+  border: var(--sp-ui-gb-hand-edge);
+  border-radius: 14px;
+  background: var(--sp-ui-gb-hand-bg);
+  box-shadow: var(--sp-ui-gb-hand-glow);
+  color: var(--sp-color-text);
+}
+[data-theme="retro"] .gb-screw { display: block; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--sp-ui-gb-screw); box-shadow: inset 0 0 0 1px var(--sp-ui-gb-screw-edge); }
+[data-theme="retro"] .gb-screw:nth-of-type(1) { top: 5px; left: 5px; }
+[data-theme="retro"] .gb-screw:nth-of-type(2) { top: 5px; right: 5px; }
+[data-theme="retro"] .gb-screw:nth-of-type(3) { bottom: 5px; left: 5px; }
+[data-theme="retro"] .gb-screw:nth-of-type(4) { bottom: 5px; right: 5px; }
+[data-theme="retro"] .gb-alarm {
+  right: 12px;
+  top: 12px;
+  border: 2px solid var(--sp-ui-gb-alarm-edge);
+  background: var(--sp-ui-gb-alarm-bg);
+  box-shadow: 0 0 8px var(--sp-ui-hb-alarm-glow);
+  font-size: 13px;
+}
+[data-theme="retro"] .gb-hazard {
+  display: block;
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sp-ui-gb-hazard);
+  -webkit-mask: radial-gradient(circle, transparent 15px, #000 15.5px);
+  mask: radial-gradient(circle, transparent 15px, #000 15.5px);
+  pointer-events: none;
+}
+
+[data-theme="christmas"] .gb-hand {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sp-ui-gb-mantel);
+  box-shadow: var(--sp-ui-gb-mantel-shadow);
+  color: var(--sp-ui-gb-wood-text);
+  font-family: var(--sp-font-ui);
+}
+/* The frame's garland div carries its own position (art.ts). */
+[data-theme="christmas"] .gb-garland { display: contents; }
+[data-theme="christmas"] .gb-alarm {
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: radial-gradient(circle at 34% 30%, var(--sp-ui-gb-white) 0 9%, color-mix(in srgb, var(--sp-ui-gb-kills) 55%, var(--sp-ui-gb-white)) 20%, var(--sp-ui-gb-kills) 55%, color-mix(in srgb, var(--sp-ui-gb-kills) 65%, var(--sp-ui-gb-black)) 100%);
+  box-shadow: inset -2.6px -3.2px 4.8px var(--sp-ui-shade-25), 0 2.6px 4.8px var(--sp-ui-shade-35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme="christmas"] .gb-alarm-emoji { display: none; }
+[data-theme="christmas"] .gb-alarm-bell { display: flex; }
+[data-theme="christmas"] .gb-bar { background: var(--sp-ui-gb-bar-track); }
+[data-theme="christmas"] .gb-bar > span { background: var(--sp-ui-gb-bar-fill); }
+
+/* 10 Card choices: subtitle, tappable cards, ⓧ and Do nothing (09 marble-selected, 10 joker-do-nothing). */
+.gb-hand-sub { font-size: 12px; font-weight: 600; color: var(--sp-ui-pl-sub); }
+.gb-card-btn { position: relative; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
+.gb-card-btn:has(.card[data-state="selected"]) { z-index: 2; }
+.gb-cancel {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: var(--sp-ui-pl-cancel-edge);
+  border-radius: 50%;
+  background: var(--sp-ui-pl-cancel-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.gb-cancel svg { stroke: var(--sp-ui-pl-cancel-x); }
+.gb-cancel::before { content: ''; position: absolute; inset: -8px; }
+.gb-alarm[data-shift] { right: 48px; }
+.gb-alarm[hidden] { display: none; }
+.gb-nothing {
+  position: absolute;
+  right: 48px;
+  top: 8px;
+  z-index: 2;
+  height: 34px;
+  padding: 0 14px;
+  border: var(--sp-ui-pl-pill-edge);
+  border-radius: var(--sp-ui-pl-pill-radius);
+  background: var(--sp-ui-pl-pill-bg);
+  color: var(--sp-ui-pl-pill-text);
+  font: var(--sp-ui-pl-pill);
+  cursor: pointer;
+}
+/* A 44 pt hit area round the 34 px pill. */
+.gb-nothing::before { content: ''; position: absolute; inset: -5px 0; }
+[data-theme="retro"] .gb-cancel, [data-theme="christmas"] .gb-cancel { right: 12px; top: 12px; }
+[data-theme="retro"] .gb-cancel svg { stroke-width: 4; stroke-linecap: square; }
+[data-theme="christmas"] .gb-cancel { box-shadow: 0 2px 4px var(--sp-ui-shade-35); }
+[data-theme="christmas"] .gb-cancel svg { stroke-width: 4; }
+[data-theme="retro"] .gb-alarm[data-shift] { right: 50px; }
+[data-theme="retro"] .gb-nothing { padding: 0 12px; box-shadow: 0 0 8px var(--sp-ui-hb-nothing-glow); }
+[data-theme="retro"] .gb-hazard { display: none; }
+[data-theme="retro"] .gb-hand:not(:has(.gb-cancel)) .gb-hazard { display: block; }
+/* The title clears ⓧ and 🚨 (84 px), or ⓧ and Do nothing (180 px) (09 marble-selected, 10 joker-do-nothing). */
+.gb-hand:has(.gb-cancel) .gb-hand-title { padding-right: 84px; }
+.gb-hand:has(.gb-nothing) .gb-hand-title { padding-right: 180px; }
+
+/* 13 Discard & fold: centred titles (13 frames); Retro's brick "BLOCKED!" sign and Christmas "❄️ SNOWED IN! ❄️". */
+.gb-hand-title[data-kind="burn"], .gb-hand-title[data-kind="blocked"], .gb-hand-title[data-kind="fold"] { padding: 0 44px; align-items: center; text-align: center; }
+.gb-hand-title[data-kind="burn"] > .gb-hand-title-text, .gb-hand-title[data-kind="blocked"] > .gb-hand-title-text, .gb-hand-title[data-kind="fold"] > .gb-hand-title-text { font-size: 17px; font-weight: 900; }
+[data-theme="retro"] .gb-hand-title[data-kind="blocked"] > .gb-hand-title-text {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 2px solid var(--sp-ui-hb-brick-mortar);
+  background-color: var(--sp-ui-hb-brick);
+  background-image: linear-gradient(var(--sp-ui-hb-brick-mortar) 2px, transparent 2px), linear-gradient(90deg, var(--sp-ui-hb-brick-mortar) 2px, transparent 2px), linear-gradient(90deg, var(--sp-ui-hb-brick-mortar) 2px, transparent 2px);
+  background-size: 100% 12px, 24px 12px, 24px 12px;
+  background-position: 0 0, 0 0, 12px 6px;
+  box-shadow: 0 0 12px var(--sp-ui-hb-brick-glow);
+  font: 400 15px/1.25 'Press Start 2P', monospace;
+  color: var(--sp-ui-hb-sign-text);
+  text-shadow: var(--sp-ui-hb-sign-shadow);
+}
+[data-theme="christmas"] .gb-hand-title[data-kind="blocked"] > .gb-hand-title-text {
+  font: 700 30px/1 'Mountains of Christmas', cursive;
+  color: var(--sp-ui-hb-snow-text);
+  white-space: nowrap;
+  -webkit-text-stroke: 2px var(--sp-ui-hb-snow-stroke);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--sp-ui-shade-30), 0 0 18px var(--sp-ui-hb-snow-glow);
+}
+[data-theme="christmas"] .gb-hand-title[data-kind="blocked"] > .gb-hand-title-text::before,
+[data-theme="christmas"] .gb-hand-title[data-kind="blocked"] > .gb-hand-title-text::after { content: '❄️'; margin: 0 8px; -webkit-text-stroke: 0; font-size: 17px; }
+[data-theme="retro"] .gb-hand-title[data-kind="fold"] > .gb-hand-title-text { font: 400 10px/1.25 'Press Start 2P', monospace; color: var(--sp-ui-hb-sign-text); text-shadow: var(--sp-ui-hb-sign-shadow); }
+[data-theme="christmas"] .gb-hand-title[data-kind="fold"] > .gb-hand-title-text { font: 700 17px 'Fredoka', 'Inter', sans-serif; }
+.gb-hand:has(.gb-hand-title[data-kind="fold"]) .gb-alarm { display: none; }
+
+/* §14.3 fold: each card flips face-down (first to last over 2 s), then the hand dissolves over 1 s. */
+.gb-folding { animation: gb-dissolve 1s ease-in 2.4s both; }
+.gb-flip { position: relative; width: 58px; height: 81.1px; transform-style: preserve-3d; animation: gb-flip 0.4s ease-in-out both; }
+.gb-flip-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.gb-flip-back { transform: rotateY(180deg); }
+@keyframes gb-flip { from { transform: perspective(400px) rotateY(0); } to { transform: perspective(400px) rotateY(180deg); } }
+@keyframes gb-dissolve { from { opacity: 1; filter: blur(0); transform: scale(1); } to { opacity: 0; filter: blur(6px); transform: scale(0.92); } }
+@media (prefers-reduced-motion: reduce) {
+  .gb-flip { animation: none; transform: rotateY(180deg); }
+  .gb-folding { animation: gb-dissolve 0.3s ease-in 0.3s both; }
+}
+[data-theme="retro"] .gb-hand:has(.gb-hand-title[data-kind="fold"]) .gb-hazard { display: none; }
+
+/* 14 pass-timeout: the timed-out pick stays, greyed, tagged "Passed". */
+.gb-card-slot { position: relative; display: flex; }
+.gb-passed-tag { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); z-index: 3; padding: 1px 6px; border-radius: 999px; background: var(--sp-ui-ps-tag); color: var(--sp-ui-ps-btn-text); font: 800 10px Inter, system-ui, sans-serif; white-space: nowrap; }
+[data-theme="retro"] .gb-passed-tag { color: var(--sp-ui-hb-passed-text); }
+[data-theme="none"] .gb-passed-tag, [data-theme="clean"] .gb-passed-tag, [data-theme="regal"] .gb-passed-tag { opacity: 0.4; }
+
+/* R-5.4 OPEN_HANDS: the 🃏 Hands pill, top right (16 open-hands-button); 🚨 moves to its left. */
+.gb-hands {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  height: 30px;
+  padding: 0 10px;
+  border: var(--sp-ui-sh-pill-edge);
+  border-radius: 999px;
+  background: var(--sp-ui-sh-pill-bg);
+  color: var(--sp-ui-sh-pill-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 800 13px Inter, sans-serif;
+  cursor: pointer;
+}
+/* A 44 pt hit area round the 30 px pill. */
+.gb-hands::before { content: ''; position: absolute; inset: -7px -2px; }
+.gb-hands[data-shift] { right: 48px; }
+.gb-alarm[data-hands] { right: 112px; }
+.gb-alarm[data-hands][data-shift] { right: 150px; }
+/* C-182: used this round. */
+.gb-alarm[data-used] { opacity: 0.35; cursor: default; }
+/* §14.7 voting: ✓ ✗ and the countdown top right, the greyed 🚨 at the end of the row (17 vote frame). */
+.gb-vote { position: absolute; right: 48px; top: 8px; z-index: 2; display: flex; align-items: center; gap: 6px; }
+.gb-alarm[data-vote] { top: 10px; }
+/* Retro's hazard ring wraps the 🚨 wherever it sits (critique F1): left of the 🃏 Hands pill too; it goes when the
+   🚨 is used or a vote is on (17 vote frame: a plain dimmed 🚨, critique F3). */
+[data-theme="retro"] .gb-hand:has(.gb-hands) .gb-hazard { right: 109px; }
+[data-theme="retro"] .gb-hand:has(.gb-alarm[data-used]) .gb-hazard { display: none; }
+
+/* 14 pass heading (Blake, 2026-12-15, spec pass-heading.md): "Pass a card to [Name]" flashes gently until a card is
+   picked. Colours are --sp-ui-ps-head-* tokens. No theme and Clean flash the words only, with no oval or other
+   background behind them (Blake, 2026-12-15). The flash never changes the heading's size or position. Reduce Motion keeps the highlight and drops
+   the flash. */
+.gb-hand-title[data-flash] > .gb-hand-title-text {
+  color: var(--sp-ui-ps-head);
+  border-radius: 6px;
+  align-self: flex-start;
+  text-shadow: var(--sp-ui-ps-head-glow);
+}
+/* Clean and No theme: a soft fade. */
+[data-theme="none"] .gb-hand-title[data-flash] > .gb-hand-title-text,
+[data-theme="clean"] .gb-hand-title[data-flash] > .gb-hand-title-text { animation: gb-headfade 1.6s ease-in-out infinite; }
+/* Retro: an arcade blink (the text drops to 30%, never off). */
+[data-theme="retro"] .gb-hand-title[data-flash] > .gb-hand-title-text { animation: gb-headblink 1s steps(1) infinite; }
+/* Christmas: gold text with a light band sweeping across. */
+[data-theme="christmas"] .gb-hand-title[data-flash] > .gb-hand-title-text {
+  background: var(--sp-ui-ps-head-grad) 0 0 / 300% 100%;
+  box-shadow: none;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gb-headshimmer 2.4s linear infinite;
+}
+@keyframes gb-headfade { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes gb-headblink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.3; } }
+@keyframes gb-headshimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gb-hand-title[data-flash] > .gb-hand-title-text { animation: none; }
+  [data-theme="christmas"] .gb-hand-title[data-flash] > .gb-hand-title-text { background-position: 50% 0; }
+}
+
+/* Regal: an emerald velvet hand tray with a gold edge (09 --regal frames). */
+[data-theme="regal"] .gb-hand {
+  border: 2px solid #E3B43C;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 0%, #17604B, #0B3A2C 60%, #082C21);
+  box-shadow: inset 0 0 0 3px #062419, inset 0 0 0 4px rgba(227,180,60,0.4), 0 8px 18px rgba(0,0,0,0.45);
+  color: #F6EFD9;
+}
+[data-theme="regal"] .gb-hand-title-text { font-family: var(--sp-font-display); }
+.gb-alarm-seal { display: none; }
+/* Regal: the collusion button is a red wax seal in a gold ring. */
+[data-theme="regal"] .gb-alarm { right: 10px; top: 10px; z-index: 3; width: 32px; height: 32px; padding: 0; border: 1.5px solid #E3B43C; border-radius: 50%; background: #062419; display: flex; align-items: center; justify-content: center; }
+[data-theme="regal"] .gb-alarm-emoji { display: none; }
+[data-theme="regal"] .gb-alarm-seal { display: flex; }
+
+/* Regal (handoff §8): the pass heading flashes cream ↔ bright gold with a soft glow, 1.6 s, until a card is picked. Reduce Motion: steady bright gold. */
+[data-theme="regal"] .gb-hand-title[data-flash] > .gb-hand-title-text { animation: gb-regal-passflash 1.6s ease-in-out infinite; }
+@keyframes gb-regal-passflash {
+  0%, 100% { color: #F6EFD9; text-shadow: 0 0 0 rgba(248,196,46,0); }
+  50% { color: #F8C42E; text-shadow: 0 0 12px rgba(248,196,46,0.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="regal"] .gb-hand-title[data-flash] > .gb-hand-title-text { animation: none; color: #F8C42E; text-shadow: 0 0 12px rgba(248,196,46,0.75); }
+}
+/* Regal (10 joker-do-nothing --regal frame): an emerald pill with a gold edge. */
+[data-theme="regal"] .gb-nothing { border: 1.5px solid #E3B43C; border-radius: 999px; background: #062419; color: #F8C42E; font: 700 14px var(--sp-font-display); }

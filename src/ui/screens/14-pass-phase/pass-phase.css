@@ -1,0 +1,33 @@
+/* 14 Pass phase (14 frames). */
+.ps-button {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  /* 212 pt from the bottom of the frame, which includes the 34 pt home-indicator inset, less the 09 shift. */
+  bottom: calc(178px - var(--gb-shift, 0px) + var(--sp-safe-bottom));
+  z-index: 5;
+  height: 50px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sp-ui-ps-btn);
+  color: var(--sp-ui-ps-btn-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 900 18px Inter, system-ui, sans-serif;
+  box-shadow: 0 8px 20px var(--sp-ui-shade-25);
+  cursor: pointer;
+}
+.ps-note {
+  align-self: flex-end;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: var(--sp-ui-ps-note-edge);
+  border-radius: 14px;
+  background: var(--sp-ui-ps-note-bg);
+  color: var(--sp-ui-ps-note-text);
+  font-size: 13px;
+  font-weight: 700;
+  animation: bb-pop 4.5s ease-out both;
+}

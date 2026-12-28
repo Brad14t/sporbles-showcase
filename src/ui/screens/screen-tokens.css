@@ -1,0 +1,989 @@
+/*
+ * Screen-level theme values taken from the design frames (docs/design/screens/).
+ * tokens.css (copied from docs/design/tokens) has no names for these. Components read them as var(--sp-ui-…),
+ * so every colour still lives in a theme file, never in a component (DESIGN-SPEC §6.A).
+ */
+:root {
+  --sp-ui-gloss: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.8) 0 12%, rgba(255,255,255,0) 32%);
+  --sp-ui-retro-grid-line: #FF2BD6;
+  --sp-ui-retro-sun: linear-gradient(180deg, #FFD23F 0%, #FF8A3D 45%, #FF2E88 80%);
+  --sp-ui-retro-sky: linear-gradient(180deg, #0B0524 0%, #24104F 87%, #3A1468 88%);
+  --sp-ui-xmas-sky: linear-gradient(180deg, #081A2E 0%, #123A5A 70%, #2E5E80 100%);
+  --sp-ui-xmas-moon: radial-gradient(circle at 40% 38%, #FFFDF2 0 40%, #F4ECCD 75%, #E8DDB4 100%);
+  --sp-ui-xmas-snow: #F2F6FA;
+  --sp-ui-candy: repeating-linear-gradient(-45deg, #E3263C 0 10px, #FFFFFF 10px 20px);
+  --sp-ui-fire: radial-gradient(ellipse at 50% 100%, #FFD23F 0%, #FF8A00 35%, rgba(255,80,0,0.55) 60%, rgba(255,80,0,0) 75%);
+  --sp-ui-fire-ring: #FF8A00;
+  --sp-ui-poop: #6B3F1F;
+}
+
+[data-theme="none"] {
+  --sp-ui-cp-slot: #8A8A8A;
+  --sp-ui-cp-slot-text: #595959;
+  --sp-ui-cp-cross: #8A8A8A;
+  --sp-ui-lm-track: #111111;
+  --sp-ui-lm-lane: #8A8A8A;
+  --sp-ui-lm-banner: #F2F2F2;
+  --sp-ui-lm-dash: #BDBDBD;
+  --sp-ui-lw-swap: #FFF4C7;
+  --sp-ui-lw-dim-text: #595959;
+  --sp-ui-lw-dim-border: #8A8A8A;
+  --sp-ui-gs-wash: rgba(255,255,255,0.78);
+  --sp-ui-gs-joiner: #595959;
+  --sp-ui-gs-dial-edge: #111111;
+  --sp-ui-gs-pixel-shadow: #111111;
+  --sp-ui-meter-off: #D0D0D0;
+  --sp-ui-label: #111111;
+  --sp-ui-marble-border: 2px solid #111111;
+  --sp-ui-marble-gloss: none;
+  --sp-ui-input-border: 2px solid #111111;
+  --sp-ui-rejoin-bg: #FFE8A8;
+  --sp-ui-rejoin-border: 3px solid #8A5A00;
+  --sp-ui-rejoin-sub: #5A3D00;
+  --sp-ui-board-bg: #E3E9F3;
+  --sp-ui-board-border: 2px solid #111111;
+  --sp-ui-tile-border: 2px solid #111111;
+  --sp-ui-disabled-bg: #F2F2F2;
+  --sp-ui-disabled-text: #595959;
+  --sp-ui-toggle-off: #BDBDBD;
+  --sp-ui-error: #B00020;
+  --sp-ui-error-bg: #FFF5F6;
+  --sp-ui-scrim: rgba(17,17,17,0.55);
+  --sp-ui-panel: #F2F2F2;
+  --sp-ui-row-selected: #F2F2F2;
+}
+
+[data-theme="clean"] {
+  --sp-ui-cp-slot: #8A92A0;
+  --sp-ui-cp-slot-text: #5B6474;
+  --sp-ui-cp-cross: #A8A8A8;
+  --sp-ui-lm-track: #1B2333;
+  --sp-ui-lm-lane: #9AA6C8;
+  --sp-ui-lm-banner: #ECEAE5;
+  --sp-ui-lm-dash: #D9D6CE;
+  --sp-ui-lw-swap: #FFF4C7;
+  --sp-ui-lw-dim-text: #5E5E5E;
+  --sp-ui-lw-dim-border: #A8A8A8;
+  --sp-ui-gs-wash: rgba(255,255,255,0.78);
+  --sp-ui-gs-joiner: #5B6474;
+  --sp-ui-gs-dial-edge: #1B2333;
+  --sp-ui-gs-pixel-shadow: #1B2333;
+  --sp-ui-meter-off: #DAD6CE;
+  --sp-ui-label: #3A4559;
+  --sp-ui-marble-border: 1.5px solid rgba(27,35,51,0.35);
+  --sp-ui-marble-gloss: var(--sp-ui-gloss);
+  --sp-ui-input-border: 1.5px solid #D9D6CE;
+  --sp-ui-rejoin-bg: #FDEBC2;
+  --sp-ui-rejoin-border: 1.5px solid #E2B456;
+  --sp-ui-rejoin-sub: #5A3D00;
+  --sp-ui-board-bg: #E4EAF4;
+  --sp-ui-board-border: 1.5px solid #C5D0E2;
+  --sp-ui-tile-border: 1.5px solid #D9D6CE;
+  --sp-ui-disabled-bg: #ECEAE5;
+  --sp-ui-disabled-text: #6B7280;
+  --sp-ui-toggle-off: #CFCBC2;
+  --sp-ui-error: #B00020;
+  --sp-ui-error-bg: #FFF5F6;
+  --sp-ui-scrim: rgba(17,17,17,0.55);
+  --sp-ui-panel: #EFEDE8;
+  --sp-ui-row-selected: #ECEAE5;
+}
+
+[data-theme="retro"] {
+  /* 07 Colour fight (frames) */
+  --sp-ui-cp-slot: #4A2A8A;
+  --sp-ui-cp-slot-text: #B9AEE0;
+  --sp-ui-cp-cross: #FF2D55;
+  /* 06 Lobby · mode (frames) */
+  --sp-ui-lm-track: #29E6FF;
+  --sp-ui-lm-lane: #8C5CFF;
+  --sp-ui-lm-banner: rgba(255,45,85,0.12);
+  --sp-ui-lm-dash: #4A2A8A;
+  /* 05 Lobby · waiting (frames) */
+  --sp-ui-lw-swap: rgba(255,210,63,0.12);
+  --sp-ui-lw-dim-text: #6E6496;
+  --sp-ui-lw-dim-border: #3A2A6A;
+  --sp-ui-retro-swap: #2A1A08;
+  /* 08 Game starting (frames) */
+  --sp-ui-gs-wash: rgba(7,3,26,0.5);
+  --sp-ui-gs-joiner: #B9AEE0;
+  --sp-ui-gs-dial-edge: #29E6FF;
+  --sp-ui-gs-pixel-shadow: #07031A;
+  /* 04 Play vs AI (frames) */
+  --sp-ui-meter-off: #3A2A6A;
+  --sp-ui-retro-tile: #4A2A8A;
+  --sp-ui-retro-mode-on: rgba(255,43,214,0.18);
+  --sp-ui-retro-diff-on: rgba(255,210,63,0.14);
+  --sp-ui-retro-ring: #FFFFFF;
+  --sp-ui-retro-stripe: repeating-linear-gradient(-45deg, #FF2020 0 11px, #FFFFFF 11px 22px);
+  --sp-ui-retro-start: radial-gradient(ellipse 80% 70% at 50% 28%, #FF9A9A 0%, #FF2A2A 42%, #C00000 78%, #8A0000 100%);
+  --sp-ui-retro-start-edge: #6E0000;
+  --sp-ui-retro-start-shadow: #5A0000;
+  --sp-ui-retro-start-glow: rgba(255,32,32,0.55);
+  --sp-ui-retro-start-text: #FFFFFF;
+  --sp-ui-label: #29E6FF;
+  --sp-ui-marble-border: 3px solid var(--m);
+  --sp-ui-marble-gloss: radial-gradient(circle at 35% 30%, #FFFFFF 0 10%, rgba(255,255,255,0.75) 30%, rgba(255,255,255,0.5) 100%);
+  --sp-ui-input-border: 3px solid #29E6FF;
+  --sp-ui-rejoin-bg: rgba(41,230,255,0.08);
+  --sp-ui-rejoin-border: 3px dashed #29E6FF;
+  --sp-ui-rejoin-sub: #B9AEE0;
+  --sp-ui-board-bg: rgba(20,9,48,0.86);
+  --sp-ui-board-border: 3px solid #FFD23F;
+  --sp-ui-tile-border: 3px solid #8C5CFF;
+  --sp-ui-disabled-bg: rgba(20,9,48,0.86);
+  --sp-ui-disabled-text: #6E6496;
+  --sp-ui-toggle-off: #3A2A6B;
+  --sp-ui-error: #FF2D55;
+  --sp-ui-error-bg: rgba(255,45,85,0.12);
+  --sp-ui-scrim: rgba(5,2,18,0.72);
+  --sp-ui-panel: #140930;
+  --sp-ui-glow-cyan: 0 0 12px rgba(41,230,255,0.53), inset 0 -4px 0 rgba(0,0,0,0.25);
+  --sp-ui-glow-magenta: 0 0 12px rgba(255,43,214,0.53), inset 0 -4px 0 rgba(0,0,0,0.25);
+  --sp-ui-glow-purple: 0 0 12px rgba(140,92,255,0.53), inset 0 -4px 0 rgba(0,0,0,0.25);
+  --sp-ui-glow-yellow: 0 0 12px rgba(255,210,63,0.53), inset 0 -4px 0 rgba(0,0,0,0.25);
+  --sp-ui-row-selected: #3F1450;
+  --sp-ui-slot: #2A0F45;
+  --sp-ui-slot-slit: #050212;
+  --sp-ui-coin-edge: #B86B00;
+  --sp-ui-coin-shine: #FFF6C8;
+}
+
+[data-theme="christmas"] {
+  --sp-ui-cp-coal: radial-gradient(circle at 35% 30%, #6A6A72 0 8%, #34343A 35%, #141418 100%);
+  /* 07 Colour fight (frames) */
+  --sp-ui-cp-slot: #8A9BAA;
+  --sp-ui-cp-slot-text: #4A5A6C;
+  --sp-ui-cp-cross: #8A9BAA;
+  --sp-ui-cp-muted: #4A5A6C;
+  /* 06 Lobby · mode (frames) */
+  --sp-ui-lm-track: #F7C948;
+  --sp-ui-lm-lane: #9FB0BF;
+  --sp-ui-lm-banner: rgba(247,201,72,0.12);
+  --sp-ui-lm-dash: #2E4A66;
+  /* 05 Lobby · waiting (frames) */
+  --sp-ui-lw-swap: rgba(247,201,72,0.18);
+  --sp-ui-lw-dim-text: #9FB0BF;
+  --sp-ui-lw-dim-border: rgba(255,255,255,0.12);
+  --sp-ui-lw-mantel: #7A4A26;
+  --sp-ui-lw-tag-ink: #7A4A1F;
+  --sp-ui-lw-empty-tag: #C8D3DC;
+  --sp-ui-lw-empty-text: #4A5A6C;
+  --sp-ui-lw-empty-sock: #3A4A5C;
+  --sp-ui-lw-empty-dash: #2A3846;
+  /* 08 Game starting (frames) */
+  --sp-ui-gs-wash: rgba(4,14,26,0.45);
+  --sp-ui-gs-joiner: #8A9BAA;
+  --sp-ui-gs-dial-edge: #111111;
+  --sp-ui-gs-pixel-shadow: #111111;
+  /* 04 Play vs AI (frames) */
+  --sp-ui-meter-off: #2A3F55;
+  --sp-ui-xmas-tile: rgba(255,255,255,0.25);
+  --sp-ui-xmas-pine: #0F3D2E;
+  --sp-ui-xmas-gold-glow: rgba(247,201,72,0.6);
+  --sp-ui-xmas-on-red-muted: #FFFFFF;
+  --sp-ui-xmas-cap: linear-gradient(90deg, #C9921A, #F7C948 40%, #FFF1B8 55%, #C9921A);
+  --sp-ui-xmas-start: linear-gradient(90deg, transparent calc(78% - 7px), #F7C948 calc(78% - 7px), #F7C948 calc(78% + 7px), transparent calc(78% + 7px)), linear-gradient(180deg, #E64053, #E3263C 55%, #BA1F31);
+  --sp-ui-xmas-start-band: linear-gradient(90deg, #F7C948 0%, #F7C948 10%, rgba(247,201,72,0) 30%, rgba(247,201,72,0) 62%, #F7C948 70%, #F7C948 100%);
+  --sp-ui-xmas-start-lip: #7D1521;
+  --sp-ui-label: #FFF8EC;
+  --sp-ui-marble-border: 0;
+  --sp-ui-marble-gloss: radial-gradient(circle at 34% 30%, #FFFFFF 0 9%, rgba(255,255,255,0.35) 20%, rgba(255,255,255,0) 55%, rgba(0,0,0,0.35) 100%);
+  --sp-ui-input-border: 0;
+  --sp-ui-rejoin-bg: rgba(43,43,48,0.55);
+  --sp-ui-rejoin-border: 3px dashed #F7C948;
+  --sp-ui-rejoin-sub: #C8DCD2;
+  --sp-ui-board-bg: #0F1F33;
+  --sp-ui-board-border: 0;
+  --sp-ui-tile-border: 0;
+  --sp-ui-disabled-bg: #3A4A5C;
+  --sp-ui-disabled-text: #9FB0BF;
+  --sp-ui-toggle-off: #4A5A6C;
+  --sp-ui-error: #FFB4BE;
+  --sp-ui-error-bg: rgba(227,38,60,0.16);
+  --sp-ui-scrim: rgba(4,12,22,0.7);
+  --sp-ui-panel: #0B2238;
+  --sp-ui-card: #0B1F35;
+  --sp-ui-card-border: 2px solid #1E3A56;
+  --sp-ui-gift-red: linear-gradient(180deg, #E3263C 0%, #C81C30 100%);
+  --sp-ui-gift-green: linear-gradient(180deg, #2E7553 0%, #17603F 100%);
+  --sp-ui-gift-blue: linear-gradient(180deg, #3E82BF 0%, #2B6699 100%);
+  --sp-ui-ribbon-gold: #F7C948;
+  --sp-ui-ribbon-red: #E3263C;
+  --sp-ui-ribbon-white: #FFFFFF;
+  --sp-ui-gift-lip: 0 6px 0 rgba(0,0,0,0.25), 0 10px 18px rgba(0,0,0,0.3);
+  --sp-ui-row-selected: rgba(247,201,72,0.18);
+}
+
+[data-theme="regal"] {
+  /* Base screen values from docs/themes/regal.md §2 (Task 1). Per-screen Regal values are added with each screen (plan Task 7). */
+  --sp-ui-cp-slot: #B9C7B4;
+  --sp-ui-cp-slot-text: #4C5E53;
+  --sp-ui-cp-cross: #9A7420;
+  --sp-ui-lm-track: #E3B43C;
+  --sp-ui-lm-lane: #68875A;
+  --sp-ui-lm-banner: rgba(227,180,60,0.12);
+  --sp-ui-lm-dash: rgba(227,180,60,0.45);
+  --sp-ui-lw-swap: rgba(248,196,46,0.18);
+  --sp-ui-lw-dim-text: #B9C7B4;
+  --sp-ui-lw-dim-border: rgba(227,180,60,0.25);
+  --sp-ui-gs-wash: rgba(3,20,14,0.62);
+  --sp-ui-gs-joiner: #B9C7B4;
+  --sp-ui-gs-dial-edge: #9A7420;
+  --sp-ui-gs-pixel-shadow: #062419;
+  --sp-ui-meter-off: #304F27;
+  --sp-ui-label: #F6EFD9;
+  --sp-ui-marble-border: 1.5px solid #E3B43C;
+  --sp-ui-marble-gloss: var(--sp-ui-gloss);
+  --sp-ui-input-border: 1.5px solid #E3B43C;
+  --sp-ui-rejoin-bg: rgba(6,36,25,0.62);
+  --sp-ui-rejoin-border: 1.5px solid #E3B43C;
+  --sp-ui-rejoin-sub: #B9C7B4;
+  --sp-ui-board-bg: #F2ECDD;
+  --sp-ui-board-border: 1.5px solid #E3B43C;
+  --sp-ui-tile-border: 1.5px solid rgba(227,180,60,0.45);
+  --sp-ui-disabled-bg: #11483A;
+  --sp-ui-disabled-text: #B9C7B4;
+  --sp-ui-toggle-off: #304F27;
+  --sp-ui-error: #FFB4BE;
+  --sp-ui-error-bg: rgba(200,16,46,0.16);
+  --sp-ui-scrim: rgba(3,20,14,0.62);
+  --sp-ui-panel: #11483A;
+  --sp-ui-card: #11483A;
+  --sp-ui-card-border: 1.5px solid rgba(227,180,60,0.45);
+  --sp-ui-row-selected: rgba(248,196,46,0.18);
+  /* The one Clean colour token tokens.css has no Regal value for (the reconnect spinner ring, offline pills). */
+  --sp-color-surface-2: #11483A;
+}
+
+/* Regal: every per-screen block below that Clean sets is shared with Regal (one selector list for both):
+   Regal keeps Clean's layout (regal.md §1), and each screen's Regal values override it in a later [data-theme="regal"] block
+   as docs/plans/regal-plan.md builds that screen. */
+
+/* 03 Settings theme picker (frames 2026-12-15): the preview swatch, read on the tile's own data-theme; the selected-tile border on the viewer's. */
+[data-theme="none"] { --sp-ui-st-swatch: #FFFFFF; --sp-ui-st-swatch-bar: #111111; --sp-ui-st-dot-1: #FF1F3D; --sp-ui-st-dot-2: #00D5FF; --sp-ui-st-dot-3: #FFF04D; --sp-ui-st-dot-ring: none; --sp-ui-st-selected-border: 4px solid #111111; }
+[data-theme="clean"] { --sp-ui-st-swatch: #F6F5F2; --sp-ui-st-swatch-bar: #1B2333; --sp-ui-st-dot-1: #FF1F3D; --sp-ui-st-dot-2: #00D5FF; --sp-ui-st-dot-3: #FFF04D; --sp-ui-st-dot-ring: none; --sp-ui-st-selected-border: 3px solid #1B2333; }
+[data-theme="retro"] { --sp-ui-st-swatch: linear-gradient(180deg, #1B0B3A, #07031A); --sp-ui-st-swatch-bar: #FF2E97; --sp-ui-st-dot-1: #29E6FF; --sp-ui-st-dot-2: #FF2E97; --sp-ui-st-dot-3: #FFD23F; --sp-ui-st-dot-ring: 0 0 5px #FFFFFF88; }
+[data-theme="christmas"] { --sp-ui-st-swatch: linear-gradient(180deg, #123D5C, #0B2236); --sp-ui-st-swatch-bar: #E3263C; --sp-ui-st-dot-1: #E3263C; --sp-ui-st-dot-2: #1F8A4C; --sp-ui-st-dot-3: #F7C948; --sp-ui-st-dot-ring: none; }
+[data-theme="regal"] { --sp-ui-st-swatch: radial-gradient(circle at 40% 30%, #17664F, #0B3A2C 60%, #062419); --sp-ui-st-swatch-bar: #E3B43C; --sp-ui-st-dot-1: #7CE800; --sp-ui-st-dot-2: #2B3CFF; --sp-ui-st-dot-3: #E400C8; --sp-ui-st-dot-ring: 0 0 0 1.5px #E3B43C; }
+
+/* 09 Game board (docs/design/screens/09-game-board). Marble-coloured parts are mixed from --m in game-board.css. */
+:root {
+  --sp-ui-gb-coin: radial-gradient(circle at 35% 30%, #FFE9A8 0 18%, #E2B04A 45%, #A8761E 100%);
+  --sp-ui-gb-coin-edge: inset 0 0 0 1.5px #8E6420;
+  --sp-ui-gb-coin-text: #5A3D00;
+  --sp-ui-gb-leave: #C8102E;
+  /* The turn-timer bar is orange in every theme's 09 timer frame. */
+  --sp-ui-gb-timer: #FF8A00;
+  --sp-ui-gb-scrim: rgba(17,17,17,0.45);
+  --sp-ui-gb-dot-edge: rgba(17,17,17,0.4);
+  --sp-ui-gb-marble-edge: rgba(17,17,17,0.5);
+  --sp-ui-gb-trail-base: #CDCDCD;
+  --sp-ui-gb-home-dark: #141A2E;
+  --sp-ui-gb-white: #FFFFFF;
+  --sp-ui-gb-black: #000000;
+  --sp-ui-gb-gold: linear-gradient(90deg, #C9921A, #F7C948 40%, #FFF1B8 55%, #C9921A);
+  --sp-ui-gb-xmas-ribbon: #F7C948;
+}
+[data-theme="none"] {
+  --sp-ui-gb-bg: #FFFFFF;
+  --sp-ui-gb-line: 2px solid #111111;
+  --sp-ui-gb-now-btn: #3A3A3A;
+  --sp-ui-gb-hole-edge: 1px solid rgba(17,17,17,0.35);
+  --sp-ui-gb-base-edge: 2px solid #111111;
+  --sp-ui-gb-base-bg: #FFFFFF;
+  --sp-ui-gb-bar-track: #EEEEEE;
+  --sp-ui-gb-sep: #8A8A8A;
+  --sp-ui-gb-modal-edge: 3px solid #111111;
+  --sp-ui-gb-stay-edge: 2px solid #111111;
+}
+[data-theme="clean"], [data-theme="regal"] {
+  --sp-ui-gb-bg: #F6F5F2;
+  --sp-ui-gb-line: 1.5px solid #D9D6CE;
+  --sp-ui-gb-now-btn: #3A4559;
+  --sp-ui-gb-hole-edge: 1px solid rgba(17,17,17,0.35);
+  --sp-ui-gb-base-edge: 1.5px solid #D9D6CE;
+  --sp-ui-gb-base-bg: #F1EFEA;
+  --sp-ui-gb-bar-track: #E6E3DC;
+  --sp-ui-gb-sep: #8A92A0;
+  --sp-ui-gb-modal-edge: 2px solid #1B2333;
+  --sp-ui-gb-stay-edge: 1.5px solid #D9D6CE;
+}
+[data-theme="retro"] {
+  --sp-ui-gb-bg: linear-gradient(180deg, #160A33, #0B0524 60%, #1A0B3D);
+  --sp-ui-gb-line: 2px solid #4A2A8A;
+  --sp-ui-gb-pill-bg: rgba(20,9,48,0.8);
+  --sp-ui-gb-now-bg: rgba(20,9,48,0.95);
+  --sp-ui-gb-badge-bg: #07031A;
+  --sp-ui-gb-hole-edge: 1.5px solid rgba(41,230,255,0.55);
+  --sp-ui-gb-hole-glow: 0 0 3px rgba(41,230,255,0.45), inset 0 0 3px rgba(0,0,0,0.6);
+  --sp-ui-gb-home-bg: rgba(7,3,26,0.9);
+  --sp-ui-gb-base-edge: 1.5px solid #4A2A8A;
+  --sp-ui-gb-base-bg: #120830;
+  --sp-ui-gb-bar-track: #2A1260;
+  --sp-ui-gb-sep: #8A8A8A;
+  --sp-ui-gb-kills: #FF2D55;
+  --sp-ui-gb-kills-edge: #FF8CA2;
+  --sp-ui-gb-chat: #29E6FF;
+  --sp-ui-gb-chat-edge: #89F1FF;
+  --sp-ui-gb-moves: #FFD23F;
+  --sp-ui-gb-moves-edge: #FFE695;
+  --sp-ui-gb-next-edge: 2px solid #3A1E6A;
+  --sp-ui-gb-next-bg: #050212;
+  --sp-ui-gb-next-label: #FF7A1A;
+  --sp-ui-gb-hand-edge: 3px solid #8C5CFF;
+  --sp-ui-gb-hand-bg: linear-gradient(180deg, #2A1260, #1A0B3D);
+  --sp-ui-gb-hand-glow: 0 0 14px rgba(140,92,255,0.45), inset 0 2px 0 rgba(255,255,255,0.12);
+  --sp-ui-gb-screw: #6A5A9A;
+  --sp-ui-gb-screw-edge: #07031A;
+  --sp-ui-gb-alarm-bg: #FEFEFE;
+  --sp-ui-gb-alarm-edge: #FF3B3B;
+  --sp-ui-gb-hazard: repeating-linear-gradient(45deg, #FFD23F 0 4px, #140930 4px 8px);
+  --sp-ui-gb-scan: repeating-linear-gradient(180deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px);
+  --sp-ui-gb-modal-edge: 3px solid #FFD23F;
+  --sp-ui-gb-modal-bg: #140930;
+  --sp-ui-gb-stay-edge: 2px solid #4A2A8A;
+  --sp-ui-gb-logo: linear-gradient(180deg, #29E6FF 45%, #FF2BD6 55%);
+}
+[data-theme="christmas"] {
+  --sp-ui-gb-bg: linear-gradient(180deg, #081A2E 0%, #123A5A 75%, #2E5E80 100%);
+  --sp-ui-gb-line: 2px solid #D9CBB0;
+  --sp-ui-gb-pill-bg: linear-gradient(180deg, #1F7A45, #145A33);
+  --sp-ui-gb-pill-shadow: inset 0 -3px 0 rgba(0,0,0,0.2), 0 3px 8px rgba(0,0,0,0.3);
+  --sp-ui-gb-now-bg: #FFF8EC;
+  --sp-ui-gb-now-text: #1B2B38;
+  --sp-ui-gb-candy: repeating-linear-gradient(-45deg, #E3263C 0 6px, #FFFFFF 6px 12px);
+  --sp-ui-gb-now-glow: 0 0 14px rgba(247,201,72,0.6), 0 4px 10px rgba(0,0,0,0.35);
+  --sp-ui-gb-hole-edge: 1px solid #B9D2E2;
+  --sp-ui-gb-hole-bg: radial-gradient(circle at 50% 35%, #C8DCEA, #E6F1F8 80%);
+  --sp-ui-gb-hole-glow: inset 0 2px 3px rgba(60,100,140,0.35);
+  --sp-ui-gb-bar-track: rgba(0,0,0,0.3);
+  --sp-ui-gb-bar-fill: repeating-linear-gradient(-45deg, #E3263C 0 5px, #FFFFFF 5px 10px);
+  --sp-ui-gb-sep: #8A8A8A;
+  --sp-ui-gb-kills: #E3263C;
+  --sp-ui-gb-chat: #1F8A4C;
+  --sp-ui-gb-moves: #F7C948;
+  --sp-ui-gb-wood: repeating-linear-gradient(180deg, #8A5530 0 9px, #7A4A28 9px 10px);
+  --sp-ui-gb-wood-edge: 3px solid #5E361C;
+  --sp-ui-gb-wood-label: #F7DFA8;
+  --sp-ui-gb-wood-text: #FFF6E0;
+  --sp-ui-gb-mantel: repeating-linear-gradient(180deg, #8A5530 0 13px, #7E4D2B 13px 14px);
+  --sp-ui-gb-mantel-shadow: inset 0 3px 0 rgba(255,255,255,0.12), inset 0 -5px 0 rgba(0,0,0,0.25), 0 8px 18px rgba(0,0,0,0.4);
+  --sp-ui-gb-menu-bg: #FFF8EC;
+  --sp-ui-gb-menu-text: #0F3D2E;
+  --sp-ui-gb-logo-shadow: #A8101F;
+  --sp-ui-gb-ring-fill: #17603F;
+  --sp-ui-gb-ring-track: #E3E9EC;
+  --sp-ui-gb-ring-face: #FFFFFF;
+  --sp-ui-gb-ring-text: #0F3D2E;
+  --sp-ui-gb-dealer: #F7C948;
+  --sp-ui-gb-dealer-text: #3A2A00;
+  --sp-ui-gb-cap-hl: rgba(4,14,26,0.55);
+  --sp-ui-gb-modal-edge: 3px solid #F7C948;
+  --sp-ui-gb-modal-bg: #FFFFFF;
+  --sp-ui-gb-modal-text: #1B2B38;
+  --sp-ui-gb-stay-edge: 2px solid #D9CBB0;
+  --sp-ui-gb-stay-text: #111111;
+}
+
+/* 10 Card choices / 12 confirm-kill: lit spots, labels, rings, ⓧ, Do nothing, callouts (09 card- and
+   marble-selected, 10 and 12 frames). */
+:root {
+  --sp-ui-pl-switch: #2B3CFF;
+  --sp-ui-pl-label-text: #FFFFFF;
+  --sp-ui-pl-kill-halo: rgba(224,24,45,0.35);
+  --sp-ui-pl-kill-fill: rgba(224,24,45,0.25);
+  --sp-ui-pl-kill-shadow: 0 2px 8px rgba(224,24,45,0.5);
+  --sp-ui-pl-kill-label-bg: #FFFFFF;
+  --sp-ui-pl-target-radius: 50%;
+  --sp-ui-pl-target-glow: none;
+  --sp-ui-pl-line-glow: none;
+  --sp-ui-pl-copy-shadow: 0 0 0 3px #FFFFFF, 0 4px 10px rgba(0,0,0,0.3);
+}
+[data-theme="none"] {
+  --sp-ui-pl-dim: rgba(255,255,255,0.55);
+  --sp-ui-pl-copy-target-edge: 2.5px solid #111111;
+  --sp-ui-pl-copy-target-bg: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9) 0 12%, rgba(255,255,255,0) 34%), #F3E2BE;
+  --sp-ui-pl-copy-target-shadow: 0 0 0 3px #FFFFFF, 0 4px 10px rgba(0,0,0,0.3);
+  --sp-ui-pl-copy-label: 900 11px Inter, system-ui, sans-serif;
+  --sp-ui-pl-copy-label-bg: #111111;
+  --sp-ui-pl-copy-label-text: #FFFFFF;
+  --sp-ui-pl-copy-label-radius: 999px;
+  --sp-ui-pl-copy-label-pad: 1px 7px;
+  --sp-ui-pl-copy-label-shadow: none;
+  --sp-ui-pl-target: 3px solid #111111;
+  --sp-ui-pl-target-fill: rgba(201,150,59,0.35);
+  --sp-ui-pl-label-bg: #111111;
+  --sp-ui-pl-ring: 0 0 0 3px #FFFFFF, 0 0 0 5.5px #111111;
+  --sp-ui-pl-pick: 0 0 0 2.5px #FFFFFF, 0 0 0 4.5px #111111;
+  --sp-ui-pl-cancel-edge: 2px solid #111111;
+  --sp-ui-pl-cancel-bg: #FFFFFF;
+  --sp-ui-pl-cancel-x: #111111;
+  --sp-ui-pl-pill: 800 14px Inter, system-ui, sans-serif;
+  --sp-ui-pl-pill-edge: 2px solid #111111;
+  --sp-ui-pl-pill-bg: #FFFFFF;
+  --sp-ui-pl-pill-text: #111111;
+  --sp-ui-pl-pill-radius: 999px;
+  --sp-ui-pl-line: #111111;
+  --sp-ui-pl-line-width: 2px;
+  --sp-ui-pl-copy-edge: 2.5px solid #111111;
+  --sp-ui-pl-sub: #595959;
+}
+[data-theme="clean"], [data-theme="regal"] {
+  --sp-ui-pl-dim: rgba(255,255,255,0.55);
+  --sp-ui-pl-copy-target-edge: 1.5px solid #D9D6CE;
+  --sp-ui-pl-copy-target-bg: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9) 0 12%, rgba(255,255,255,0) 34%), #F3E2BE;
+  --sp-ui-pl-copy-target-shadow: 0 0 0 3px #FFFFFF, 0 4px 10px rgba(0,0,0,0.3);
+  --sp-ui-pl-copy-label: 900 11px Inter, system-ui, sans-serif;
+  --sp-ui-pl-copy-label-bg: #1B2333;
+  --sp-ui-pl-copy-label-text: #FFFFFF;
+  --sp-ui-pl-copy-label-radius: 999px;
+  --sp-ui-pl-copy-label-pad: 1px 7px;
+  --sp-ui-pl-copy-label-shadow: none;
+  --sp-ui-pl-target: 2px solid #1B2333;
+  --sp-ui-pl-target-fill: rgba(201,150,59,0.35);
+  --sp-ui-pl-label-bg: #1B2333;
+  --sp-ui-pl-ring: 0 0 0 3px #FFFFFF, 0 0 0 5.5px #1B2333;
+  --sp-ui-pl-pick: 0 0 0 2.5px #FFFFFF, 0 0 0 4.5px #1B2333;
+  --sp-ui-pl-cancel-edge: 1.5px solid #D9D6CE;
+  --sp-ui-pl-cancel-bg: #FFFFFF;
+  --sp-ui-pl-cancel-x: #1B2333;
+  --sp-ui-pl-pill: 800 14px Inter, system-ui, sans-serif;
+  --sp-ui-pl-pill-edge: 1.5px solid #D9D6CE;
+  --sp-ui-pl-pill-bg: #FFFFFF;
+  --sp-ui-pl-pill-text: #1B2333;
+  --sp-ui-pl-pill-radius: 999px;
+  --sp-ui-pl-line: #1B2333;
+  --sp-ui-pl-line-width: 2px;
+  --sp-ui-pl-copy-edge: 1.5px solid #D9D6CE;
+  --sp-ui-pl-sub: #5B6474;
+}
+[data-theme="retro"] {
+  --sp-ui-pl-dim: rgba(7,3,26,0.6);
+  --sp-ui-pl-copy-target-edge: 3px solid #FFD23F;
+  --sp-ui-pl-copy-target-bg: radial-gradient(circle at 35% 30%, #FFFFFF 0 10%, #FFE27A 32%, #FFB800 100%);
+  --sp-ui-pl-copy-target-shadow: 0 0 12px #FFD23F;
+  --sp-ui-pl-copy-label: 400 8px 'Press Start 2P', monospace;
+  --sp-ui-pl-copy-label-bg: #FFD23F;
+  --sp-ui-pl-copy-label-text: #140930;
+  --sp-ui-pl-copy-label-radius: 3px;
+  --sp-ui-pl-copy-label-pad: 3px 6px;
+  --sp-ui-pl-copy-label-shadow: 0 0 8px rgba(255,210,63,0.53);
+  --sp-ui-pl-target: 3px solid #FFD23F;
+  --sp-ui-pl-target-fill: rgba(255,210,63,0.25);
+  --sp-ui-pl-target-radius: 3px;
+  --sp-ui-pl-target-glow: 0 0 8px #FFD23F;
+  --sp-ui-pl-label-bg: #111111;
+  --sp-ui-pl-kill-halo: rgba(255,45,85,0.4);
+  --sp-ui-pl-kill-label-bg: #140930;
+  --sp-ui-pl-ring: 0 0 0 3px #FFFFFF, 0 0 0 5.5px #111111;
+  --sp-ui-pl-pick: 0 0 0 2.5px #FFFFFF, 0 0 0 4.5px #111111;
+  --sp-ui-pl-cancel-edge: 2px solid #E6E0FF;
+  --sp-ui-pl-cancel-bg: #B9AEE0;
+  --sp-ui-pl-cancel-x: #140930;
+  --sp-ui-pl-pill: 400 8px 'Press Start 2P', monospace;
+  --sp-ui-pl-pill-edge: 2px solid #29E6FF;
+  --sp-ui-pl-pill-bg: #140930;
+  --sp-ui-pl-pill-text: #29E6FF;
+  --sp-ui-pl-pill-radius: 6px;
+  --sp-ui-pl-line: #FFD23F;
+  --sp-ui-pl-line-width: 2.5px;
+  --sp-ui-pl-line-glow: drop-shadow(0 0 3px #FFD23F);
+  --sp-ui-pl-copy-edge: 0 solid transparent;
+  --sp-ui-pl-copy-shadow: none;
+  --sp-ui-pl-sub: #B9AEE0;
+}
+[data-theme="christmas"] {
+  --sp-ui-pl-dim: rgba(8,26,46,0.35);
+  --sp-ui-pl-copy-target-edge: 3px solid #C9921A;
+  --sp-ui-pl-copy-target-bg: rgba(247,201,72,0.45);
+  --sp-ui-pl-copy-target-shadow: 0 0 10px #F7C948;
+  --sp-ui-pl-copy-label: 700 12px Fredoka, sans-serif;
+  --sp-ui-pl-copy-label-bg: #E3263C;
+  --sp-ui-pl-copy-label-text: #FFFFFF;
+  --sp-ui-pl-copy-label-radius: 999px;
+  --sp-ui-pl-copy-label-pad: 2px 9px;
+  --sp-ui-pl-copy-label-shadow: 0 2px 0 #A8101F;
+  --sp-ui-pl-target: 3px solid #C9921A;
+  --sp-ui-pl-target-fill: rgba(247,201,72,0.35);
+  --sp-ui-pl-target-glow: 0 0 8px #F7C948;
+  --sp-ui-pl-label-bg: #111111;
+  --sp-ui-pl-ring: 0 0 0 5px #F7C948, 0 0 12px 4px rgba(247,201,72,0.67);
+  --sp-ui-pl-pick: 0 0 0 4px #F7C948, 0 0 8px 2px rgba(247,201,72,0.53);
+  --sp-ui-pl-cancel-edge: 0 solid transparent;
+  --sp-ui-pl-cancel-bg: #FFF8EC;
+  --sp-ui-pl-cancel-x: #E3263C;
+  --sp-ui-pl-pill: 700 14px 'Fredoka', Inter, sans-serif;
+  --sp-ui-pl-pill-edge: 2px solid #F7C948;
+  --sp-ui-pl-pill-bg: #0F3D2E;
+  --sp-ui-pl-pill-text: #FFF8EC;
+  --sp-ui-pl-pill-radius: 999px;
+  --sp-ui-pl-line: #F7C948;
+  --sp-ui-pl-line-width: 3px;
+  --sp-ui-pl-line-glow: drop-shadow(0 0 3px #F7C948);
+  --sp-ui-pl-copy-edge: 0 solid transparent;
+  --sp-ui-pl-copy-shadow: none;
+  --sp-ui-pl-sub: #F6EBD2;
+}
+
+/* 11 Seven split: the chip panel and the board's step numbers (11 frames). */
+:root {
+  --sp-ui-sv-coin: #C9963B;
+  --sp-ui-sv-coin-edge: #8E6420;
+  --sp-ui-sv-house-hi: #FFE9A8;
+  --sp-ui-sv-house-mid: #E2B04A;
+  --sp-ui-sv-house-lo: #A8761E;
+  --sp-ui-sv-house-edge: #8E6420;
+  --sp-ui-sv-house-text: #4A3200;
+  --sp-ui-sv-kill-bg: #FFF0F1;
+  --sp-ui-sv-kill-text: #B00020;
+  /* 7 step numbers sit beside their spots in a 14 px badge (Blake, 2026-12-05). */
+  --sp-ui-sv-step-font: 900 9px/1 Inter, sans-serif;
+  --sp-ui-sv-step-shadow: none;
+  --sp-ui-sv-step-bg: none;
+  --sp-ui-sv-step-ring: none;
+}
+[data-theme="none"] { --sp-ui-sv-edge: 2px solid #111111; --sp-ui-sv-bg: #FFFFFF; --sp-ui-sv-text: #111111; --sp-ui-sv-muted: #595959; --sp-ui-sv-step: #111111; }
+[data-theme="clean"], [data-theme="regal"] { --sp-ui-sv-edge: 1.5px solid #D9D6CE; --sp-ui-sv-bg: #FFFFFF; --sp-ui-sv-text: #1B2333; --sp-ui-sv-muted: #5B6474; --sp-ui-sv-step: #1B2333; }
+[data-theme="retro"] {
+  --sp-ui-sv-edge: 2px solid #4A2A8A;
+  --sp-ui-sv-bg: #140930;
+  --sp-ui-sv-text: #F4EEFF;
+  --sp-ui-sv-muted: #B9AEE0;
+  --sp-ui-sv-kill-bg: #3A0A1A;
+  /* The frame's #B00020 on #3A0A1A can't be read; the theme's kill red can. */
+  --sp-ui-sv-kill-text: #FF2D55;
+  --sp-ui-sv-step: #FFD23F;
+  --sp-ui-sv-step-font: 400 7px/1 'Press Start 2P', monospace;
+  --sp-ui-sv-step-shadow: 1px 1px 0 #07031A, 0 0 6px #FFD23F;
+}
+[data-theme="christmas"] {
+  --sp-ui-sv-edge: 2px solid #D9CBB0;
+  --sp-ui-sv-bg: #FFFFFF;
+  --sp-ui-sv-text: #1B2B38;
+  --sp-ui-sv-muted: #595959;
+  --sp-ui-sv-step: #A8101F;
+  --sp-ui-sv-step-font: 700 10px/1 'Fredoka', 'Inter', sans-serif;
+  --sp-ui-sv-step-bg: #F7C948;
+  --sp-ui-sv-step-ring: 0 0 0 1.5px #FFFFFF, 0 0 6px #F7C948;
+}
+
+/* 12 Kills & home: markers, sparks, theme words and bubbles (12 frames). */
+:root {
+  --sp-ui-km-cross: #07031A;
+  --sp-ui-km-plinth: #6A5A9A;
+  --sp-ui-km-ribbon: #F7C948;
+  --sp-ui-km-ribbon-edge: #C9921A;
+  --sp-ui-hm-spark: #C9963B;
+  --sp-ui-fx-word-font: 900 30px Inter, sans-serif;
+  --sp-ui-fx-word: #111111;
+  --sp-ui-fx-word-shadow: none;
+  --sp-ui-fx-word-stroke: 0 transparent;
+  --sp-ui-bb-radius: 14px;
+  --sp-ui-bb-name-font: 800 11px Inter, system-ui, sans-serif;
+  --sp-ui-bb-font: 700 14px Inter, system-ui, sans-serif;
+  --sp-ui-fx-double-size: 24px;
+  --sp-ui-fx-home-size: 20px;
+  --sp-ui-fx-home-shadow: none;
+  --sp-ui-fx-allhome-size: 32px;
+  --sp-ui-fx-allhome: #111111;
+  --sp-ui-fx-allhome-shadow: none;
+}
+[data-theme="none"] { --sp-ui-km-edge: #111111; --sp-ui-bb-edge: 2px solid #111111; --sp-ui-bb-bg: #FFFFFF; --sp-ui-bb-text: #111111; --sp-ui-bb-shadow: 0 4px 12px rgba(0,0,0,0.18); --sp-ui-bb-name: #3A3A3A; }
+[data-theme="clean"], [data-theme="regal"] { --sp-ui-km-edge: #1B2333; --sp-ui-bb-edge: 1.5px solid #D9D6CE; --sp-ui-bb-bg: #FFFFFF; --sp-ui-bb-text: #1B2333; --sp-ui-bb-shadow: 0 4px 12px rgba(27,35,51,0.14); --sp-ui-bb-name: #3A4559; }
+[data-theme="retro"] {
+  --sp-ui-km-edge: #07031A;
+  --sp-ui-fx-word-font: 400 34px/1.25 'Press Start 2P', monospace;
+  --sp-ui-fx-word: #FF2D55;
+  --sp-ui-fx-word-shadow: 3px 3px 0 #07031A, 0 0 12px #FF2D55;
+  --sp-ui-bb-edge: 2px solid #FF8A00;
+  --sp-ui-bb-radius: 4px;
+  --sp-ui-bb-bg: #140930;
+  --sp-ui-bb-text: #F4EEFF;
+  --sp-ui-bb-shadow: none;
+  --sp-ui-bb-name: #FF8A00;
+  --sp-ui-bb-name-font: 400 7px 'Press Start 2P', monospace;
+  --sp-ui-fx-double-size: 20px;
+  --sp-ui-fx-home-size: 13px;
+  --sp-ui-fx-home-shadow: 3px 3px 0 #07031A, 0 0 12px var(--m);
+  --sp-ui-fx-allhome-size: 24px;
+  --sp-ui-fx-allhome: #FFD23F;
+  --sp-ui-fx-allhome-shadow: 3px 3px 0 #07031A, 0 0 12px #FFD23F;
+  --sp-ui-bb-font: 700 13px Inter, system-ui, sans-serif;
+}
+[data-theme="christmas"] {
+  --sp-ui-km-edge: #1B2B38;
+  --sp-ui-fx-word-font: 700 44px/1 'Mountains of Christmas', cursive;
+  --sp-ui-fx-word: #E3263C;
+  --sp-ui-fx-word-shadow: 0 4px 0 rgba(0,0,0,0.3), 0 0 18px rgba(255,255,255,0.6);
+  --sp-ui-fx-word-stroke: 3px #FFFFFF;
+  --sp-ui-bb-edge: 0 solid transparent;
+  --sp-ui-bb-bg: #FFF6E0;
+  --sp-ui-bb-text: #1B2B38;
+  --sp-ui-bb-shadow: none;
+  --sp-ui-bb-name: #BF6800;
+  --sp-ui-bb-name-font: 700 11px 'Fredoka', 'Inter', sans-serif;
+  --sp-ui-fx-double-size: 36px;
+  --sp-ui-fx-home-size: 34px;
+  --sp-ui-fx-home: #1F9A52;
+  --sp-ui-fx-home-shadow: 0 4px 0 rgba(0,0,0,0.3), 0 0 18px rgba(255,255,255,0.6);
+  --sp-ui-fx-allhome-size: 50px;
+  --sp-ui-fx-allhome: #E3263C;
+  --sp-ui-fx-allhome-shadow: 0 4px 0 rgba(0,0,0,0.3), 0 0 18px rgba(255,255,255,0.6);
+  --sp-ui-bb-font: 600 14px 'Fredoka', 'Inter', sans-serif;
+}
+
+/* 14 Pass phase: Pass button, timer ring, private timeout note, "Passed" tag (14 frames). */
+:root { --sp-ui-ps-ring-track: #3A3A3A; --sp-ui-ps-ring-face: #FFFFFF; --sp-ui-ps-btn-text: #FFFFFF; }
+[data-theme="none"] { --sp-ui-ps-btn: #111111; --sp-ui-ps-note-edge: 2px dashed #8A8A8A; --sp-ui-ps-note-bg: #F7F7F7; --sp-ui-ps-note-text: #3A3A3A; --sp-ui-ps-tag: #111111; }
+[data-theme="clean"], [data-theme="regal"] { --sp-ui-ps-btn: #1B2333; --sp-ui-ps-ring-track: #3A4559; --sp-ui-ps-note-edge: 2px dashed #8A92A0; --sp-ui-ps-note-bg: #F1EFEA; --sp-ui-ps-note-text: #3A4559; --sp-ui-ps-tag: #1B2333; }
+[data-theme="retro"] { --sp-ui-ps-btn: #FF2BD6; --sp-ui-ps-btn-text: #140930; --sp-ui-ps-ring-face: #140930; --sp-ui-ps-note-edge: 2px dashed #8A8A8A; --sp-ui-ps-note-bg: #1E0F45; --sp-ui-ps-note-text: #B9AEE0; --sp-ui-ps-tag: #FF2BD6; }
+[data-theme="christmas"] { --sp-ui-ps-btn: #E3263C; --sp-ui-ps-note-edge: 2px dashed #8A8A8A; --sp-ui-ps-note-bg: #F7F7F7; --sp-ui-ps-note-text: #3A3A3A; --sp-ui-ps-tag: #E3263C; }
+
+/* Step 5 (R3, Blake 2026-12-05): colours that sat in component CSS. Neutral shadows are shared; theme colours
+   point at the palette (tokens.css) where it already has the value. */
+:root {
+  --sp-ui-shade-20: rgba(0,0,0,0.2);
+  --sp-ui-shade-25: rgba(0,0,0,0.25);
+  --sp-ui-shade-30: rgba(0,0,0,0.3);
+  --sp-ui-shade-35: rgba(0,0,0,0.35);
+  --sp-ui-shade-45: rgba(0,0,0,0.45);
+  --sp-ui-fx-ink: #07031A;
+}
+[data-theme="retro"] {
+  --sp-ui-hb-alarm-glow: rgba(255,45,45,0.6);
+  --sp-ui-hb-nothing-glow: rgba(41,230,255,0.4);
+  --sp-ui-hb-brick: #7A2A1A;
+  --sp-ui-hb-brick-mortar: #3A0E06;
+  --sp-ui-hb-brick-glow: rgba(255,80,40,0.5);
+  --sp-ui-hb-sign-text: var(--sp-color-yellow);
+  --sp-ui-hb-sign-shadow: 3px 3px 0 var(--sp-color-board), 0 0 12px var(--sp-color-yellow);
+  --sp-ui-hb-passed-text: var(--sp-color-surface-2);
+  --sp-ui-fx-ink: var(--sp-color-board);
+  --sp-ui-fx-allhome-bg: rgba(7,3,26,0.82);
+  --sp-ui-fx-allhome-line: var(--sp-color-yellow);
+  --sp-ui-fx-allhome-glow: rgba(255,210,63,0.53);
+  --sp-ui-nr-retro-title: var(--sp-color-magenta);
+  --sp-ui-nr-retro-sub: var(--sp-color-cyan);
+  --sp-ui-nr-retro-ink: var(--sp-color-board);
+}
+[data-theme="christmas"] {
+  --sp-ui-hb-snow-text: #2E6E96;
+  --sp-ui-hb-snow-stroke: #FFFFFF;
+  --sp-ui-hb-snow-glow: rgba(255,255,255,0.6);
+  --sp-ui-nr-xmas-tag: #FFF6E0;
+  --sp-ui-nr-xmas-hole: var(--sp-color-background);
+  --sp-ui-nr-xmas-hole-ring: var(--sp-color-gold);
+  --sp-ui-nr-xmas-title: var(--sp-color-kill);
+  --sp-ui-nr-xmas-sub: #8A5A2A;
+}
+
+/* 15 / 16 / 17 sheets (bottom sheets with a Close bar), from the 15–17 frames. */
+:root {
+  --sp-ui-sh-bg: #FFFFFF;
+  --sp-ui-sh-edge: 1.5px solid #D9D6CE;
+  --sp-ui-sh-radius: 22px;
+  --sp-ui-sh-shadow: 0 12px 36px rgba(27,35,51,0.22);
+  --sp-ui-sh-text: #1B2333;
+  --sp-ui-sh-muted: #5B6474;
+  --sp-ui-sh-line-muted: #3A4559;
+  --sp-ui-sh-row: #FFFFFF;
+  --sp-ui-sh-row-alt: #F1EFEA;
+  --sp-ui-sh-close-bg: #1B2333;
+  --sp-ui-sh-close-text: #FFFFFF;
+  --sp-ui-sh-tabs: #ECEAE5;
+  --sp-ui-sh-tab-on-bg: #1B2333;
+  --sp-ui-sh-tab-on-text: #FFFFFF;
+  --sp-ui-sh-tab-off-text: #1B2333;
+  --sp-ui-sh-rank-edge: 1.5px solid #D9D6CE;
+  --sp-ui-sh-rank-bg: #FFFFFF;
+  --sp-ui-sh-lead-edge: 2px solid #1B2333;
+  --sp-ui-sh-lead-bg: #FFF8E6;
+  --sp-ui-sh-coin4-edge: #CFCBC2;
+  --sp-ui-sh-silver: radial-gradient(circle at 35% 30%, #EFEDE8 0 20%, #CFCBC2 60%, #7A7A7A 100%);
+  --sp-ui-sh-gold: radial-gradient(circle at 35% 30%, #FFE9A8 0 20%, #E2B04A 60%, #8E6420 100%);
+  --sp-ui-sh-bronze: radial-gradient(circle at 35% 30%, #F6D8B8 0 20%, #C98A4B 60%, #7A4A1F 100%);
+  --sp-ui-sh-coin-text: #2A1A00;
+  --sp-ui-sh-gold-ring: #8E6420;
+  --sp-ui-sh-silver-ring: #7A7A7A;
+  --sp-ui-sh-bronze-ring: #7A4A1F;
+  --sp-ui-sh-tag-kill: #E0182D;
+  --sp-ui-sh-tag-home-bg: #F3E6C4;
+  --sp-ui-sh-tag-home-text: #6B4A0E;
+  --sp-ui-sh-tag-burn-bg: #FFE7CC;
+  --sp-ui-sh-tag-burn-text: #8A4B00;
+  /* DESIGN-SPEC §6.F: a black ELIMINATION tag. */
+  --sp-ui-sh-tag-elim-bg: #111111;
+  --sp-ui-sh-tag-elim-edge: none;
+  --sp-ui-sh-pill-edge: 1.5px solid #D9D6CE;
+  --sp-ui-sh-pill-bg: #FFFFFF;
+  --sp-ui-sh-pill-text: #1B2333;
+}
+[data-theme="none"] {
+  --sp-ui-sh-edge: 2px solid #111;
+  --sp-ui-sh-shadow: 0 12px 36px rgba(0,0,0,0.28);
+  --sp-ui-sh-text: #111;
+  --sp-ui-sh-muted: #595959;
+  --sp-ui-sh-line-muted: #3A3A3A;
+  --sp-ui-sh-row-alt: #F7F7F7;
+  --sp-ui-sh-close-bg: #111;
+  --sp-ui-sh-tabs: #F2F2F2;
+  --sp-ui-sh-tab-on-bg: #111;
+  --sp-ui-sh-tab-off-text: #111;
+  --sp-ui-sh-rank-edge: 2px solid #111;
+  --sp-ui-sh-lead-edge: 3px solid #111;
+  --sp-ui-sh-coin4-edge: #C4C4C4;
+  --sp-ui-sh-silver: radial-gradient(circle at 35% 30%, #F4F4F4 0 20%, #C4C4C4 60%, #7A7A7A 100%);
+  --sp-ui-sh-pill-edge: 2px solid #111;
+  --sp-ui-sh-pill-text: #111;
+}
+[data-theme="retro"] {
+  --sp-ui-sh-bg: #140930;
+  --sp-ui-sh-edge: 3px solid #29E6FF;
+  --sp-ui-sh-radius: 14px;
+  --sp-ui-sh-shadow: 0 12px 36px rgba(0,0,0,0.28);
+  --sp-ui-sh-text: #F4EEFF;
+  --sp-ui-sh-muted: #B9AEE0;
+  --sp-ui-sh-line-muted: #B9AEE0;
+  --sp-ui-sh-row: #140930;
+  --sp-ui-sh-row-alt: #1E0F45;
+  --sp-ui-sh-close-bg: #FF2BD6;
+  --sp-ui-sh-close-text: #140930;
+  --sp-ui-sh-tabs: #1E0F45;
+  --sp-ui-sh-tab-on-bg: #FF2BD6;
+  --sp-ui-sh-tab-on-text: #140930;
+  --sp-ui-sh-tab-off-text: #F4EEFF;
+  --sp-ui-sh-rank-edge: 2px solid #4A2A8A;
+  --sp-ui-sh-rank-bg: #140930;
+  --sp-ui-sh-lead-edge: 3px solid #FFD23F;
+  --sp-ui-sh-lead-bg: #3A2A0A;
+  --sp-ui-sh-coin4-edge: #C4C4C4;
+  --sp-ui-sh-silver: radial-gradient(circle at 35% 30%, #F4F4F4 0 20%, #C4C4C4 60%, #7A7A7A 100%);
+  --sp-ui-sh-tag-kill: #FF2D55;
+  /* Black on the dark sheet needs a light edge to read (Retro has no frame with this tag). */
+  --sp-ui-sh-tag-elim-edge: 1px solid #F4EEFF;
+  --sp-ui-sh-pill-edge: 2px solid #4A2A8A;
+  --sp-ui-sh-pill-bg: #140930;
+  --sp-ui-sh-pill-text: #F4EEFF;
+}
+[data-theme="christmas"] {
+  --sp-ui-sh-bg: #FFFDF7;
+  --sp-ui-sh-edge: 0;
+  --sp-ui-sh-radius: 20px;
+  --sp-ui-sh-shadow: 0 12px 36px rgba(0,0,0,0.28);
+  --sp-ui-sh-text: #1B2B38;
+  --sp-ui-sh-muted: #595959;
+  --sp-ui-sh-line-muted: #3A3A3A;
+  --sp-ui-sh-row-alt: #F7F7F7;
+  --sp-ui-sh-close-bg: #E3263C;
+  --sp-ui-sh-tabs: #F2F2F2;
+  --sp-ui-sh-tab-on-bg: #E3263C;
+  --sp-ui-sh-tab-off-text: #111;
+  --sp-ui-sh-rank-edge: 2px solid #D9CBB0;
+  --sp-ui-sh-lead-edge: 3px solid #F7C948;
+  --sp-ui-sh-coin4-edge: #C4C4C4;
+  --sp-ui-sh-silver: radial-gradient(circle at 35% 30%, #F4F4F4 0 20%, #C4C4C4 60%, #7A7A7A 100%);
+  --sp-ui-sh-tag-kill: #E3263C;
+  --sp-ui-sh-pill-edge: 2px solid #D9CBB0;
+  --sp-ui-sh-pill-text: #111;
+}
+
+/* 15 Chat log, 17 pick boxes, vote banner and the passed state (15 / 17 frames). */
+:root {
+  --sp-ui-sh-log: #EFEDE8;
+  --sp-ui-sh-check: #1B2333;
+  --sp-ui-cv-count-bg: #FFF1F2;
+  --sp-ui-cv-yes-bg: #E8F9D6;
+  --sp-ui-cv-yes-text: #1F6B00;
+  --sp-ui-cv-sep: #8A92A0;
+  --sp-ui-cv-glow: rgba(224,24,45,0.45);
+  --sp-ui-cv-ring: rgba(224,24,45,0.85);
+  --sp-ui-cv-ring-on: rgba(224,24,45,1);
+  --sp-ui-cv-haze: rgba(224,24,45,0.35);
+  --sp-ui-cv-haze-on: rgba(224,24,45,0.5);
+}
+[data-theme="none"] { --sp-ui-sh-log: #F4F4F4; --sp-ui-sh-check: #111; }
+[data-theme="retro"] { --sp-ui-sh-log: #1E0F45; --sp-ui-sh-check: #FF2BD6; --sp-ui-cv-count-bg: #3A0A1A; }
+[data-theme="christmas"] { --sp-ui-sh-log: #F4F4F4; --sp-ui-sh-check: #111; }
+
+/* 20 Game over: the viewer's own row in the everyone-else view (frames) */
+[data-theme="none"] {
+  --sp-ui-go-you-edge: 3px solid #111111;
+  --sp-ui-go-you-bg: #F2F2F2;
+  --sp-ui-go-you-tag: #111111;
+  --sp-ui-go-you-tag-text: #FFFFFF;
+}
+[data-theme="clean"], [data-theme="regal"] {
+  --sp-ui-go-you-edge: 2px solid #1B2333;
+  --sp-ui-go-you-bg: #ECEAE5;
+  --sp-ui-go-you-tag: #1B2333;
+  --sp-ui-go-you-tag-text: #FFFFFF;
+}
+[data-theme="retro"] {
+  --sp-ui-go-you-edge: 3px solid #29E6FF;
+  --sp-ui-go-you-bg: #140930;
+  --sp-ui-go-you-tag: #29E6FF;
+  --sp-ui-go-you-tag-text: #140930;
+}
+[data-theme="christmas"] {
+  --sp-ui-go-you-edge: 3px solid #F7C948;
+  --sp-ui-go-you-bg: #FFFFFF;
+  --sp-ui-go-you-tag: #F7C948;
+  --sp-ui-go-you-tag-text: #1B2B38;
+}
+
+/* Card highlight, 20 Game over, 21 Leaderboard and 19 Connection colours (R4 item 3: tokens, not literals in CSS) */
+:root {
+  --sp-ui-card-ring: #FFFFFF;
+  --sp-ui-card-gold: #F7C948;
+  --sp-ui-card-ember: #FF8A00;
+  --sp-ui-card-ember-glow: rgba(255, 90, 0, 0.45);
+  --sp-ui-card-hearth: #FF8A3D;
+  --sp-ui-card-hearth-glow: rgba(255, 120, 40, 0.55);
+  --sp-ui-card-hearth-inner: rgba(255, 140, 40, 0.35);
+  --sp-ui-card-shadow-30: rgba(0, 0, 0, 0.3);
+  --sp-ui-card-shadow-40: rgba(0, 0, 0, 0.4);
+  --sp-ui-card-shadow-45: rgba(0, 0, 0, 0.45);
+  --sp-ui-cn-wash: rgba(250, 250, 250, 0.82);
+}
+[data-theme="retro"] {
+  --sp-ui-go-glow: rgba(255, 210, 63, 0.55);
+  --sp-ui-lb-glow: rgba(140, 92, 255, 0.4);
+}
+[data-theme="christmas"] {
+  --sp-ui-go-lose-fill: #7C8A94;
+  --sp-ui-go-lose-stroke: #EEF3F7;
+  --sp-ui-go-winner: #3DDC84;
+  --sp-ui-lb-card-bg: #FFF8EC;
+  --sp-ui-lb-card-edge: #D9CBB0;
+}
+
+/* Leaderboard §6, Q12 (2026-12-09): the fill for a grey-dot row's bars, win stack and FFA blocks. Never a marble
+   colour (a row with no colour must not look like Red or Magenta) and never the empty-segment grey. */
+[data-theme="none"] { --sp-ui-lb-fill: #111111; }
+[data-theme="clean"] { --sp-ui-lb-fill: #1B2333; }
+[data-theme="regal"] { --sp-ui-lb-fill: #E3B43C; }
+/* Regal move targets (handoff §2; Blake iPhone 2026-12-15 A): the gold ring and fill are set above; a dark hairline and glow keep it clear on ivory. */
+[data-theme="regal"] {
+  --sp-ui-pl-target-glow: 0 0 0 1px rgba(19,36,29,0.7), 0 0 10px rgba(248,196,46,0.75);
+  /* Crowded picker (Blake iPhone 2026-12-15 B, 10 --regal frames): a dark emerald wash, so the enlarged gems keep their real colour. */
+  --sp-ui-pl-dim: rgba(3,20,14,0.38);
+  --sp-ui-pl-copy-edge: 0;
+  --sp-ui-pl-copy-shadow: 0 0 0 4px #E3B43C, 0 0 0 5.8px #9A7420, 0 3.6px 6.5px rgba(0,0,0,0.45);
+  --sp-ui-pl-line: #F8C42E;
+  --sp-ui-pl-line-width: 2.5px;
+  --sp-ui-pl-copy-target-edge: 3px solid #F8C42E;
+  --sp-ui-pl-copy-target-bg: rgba(248,196,46,0.3);
+  --sp-ui-pl-copy-target-shadow: 0 0 0 1.5px #9A7420;
+}
+[data-theme="retro"] { --sp-ui-lb-fill: #F4EEFF; }
+[data-theme="christmas"] { --sp-ui-lb-fill: #17603F; }
+
+/* 14 pass heading flash (Blake, 2026-12-15): the highlighted "Pass a card to [Name]" heading. */
+:root { --sp-ui-ps-head: inherit; --sp-ui-ps-head-glow: none; --sp-ui-ps-head-grad: none; }
+[data-theme="none"] { --sp-ui-ps-head: #111111; }
+[data-theme="clean"] { --sp-ui-ps-head: #1B2333; }
+[data-theme="regal"] { --sp-ui-ps-head: #F6EFD9; }
+[data-theme="retro"] { --sp-ui-ps-head: #FFE94D; --sp-ui-ps-head-glow: 0 0 8px rgba(255,233,77,0.8); }
+[data-theme="christmas"] { --sp-ui-ps-head-grad: linear-gradient(100deg, #F7C948 0%, #F7C948 38%, #FFF6D0 50%, #F7C948 62%, #F7C948 100%); }
+
+/* Regal 09 Game board and 10 play layer (game-board--*--regal frames; regal.md §1). Overrides the shared Clean values above. */
+[data-theme="regal"] {
+  --sp-ui-gb-bg: radial-gradient(ellipse at 50% 30%, #145A45, #0B3A2C 55%, #062419);
+  --sp-ui-gb-line: 1.5px solid #E3B43C;
+  --sp-ui-gb-now-btn: #062419;
+  --sp-ui-gb-base-edge: 2px solid #E3B43C;
+  --sp-ui-gb-base-bg: #EFE6D0;
+  --sp-ui-gb-bar-track: #062419;
+  --sp-ui-gb-sep: #B9C7B4;
+  --sp-ui-gb-trail-base: #F8C42E;
+  --sp-ui-rg-gem: radial-gradient(circle at 34% 28%, #FFFFFF 0 10%, color-mix(in srgb, var(--m) 65%, #FFFFFF) 22%, var(--m) 52%, color-mix(in srgb, var(--m) 55%, #000000) 100%);
+  --sp-ui-rg-bezel: 0 0 0 1.5px #E3B43C, 0 0 0 2.2px #9A7420;
+  --sp-ui-rg-pill: linear-gradient(180deg, #17664F, #145A45 50%, #0E4636);
+  --sp-ui-rg-medal: radial-gradient(circle at 40% 32%, #1E7A5E, #145A45 55%, #0A3428);
+  --sp-ui-rg-velvet: radial-gradient(ellipse at 50% 0%, #17604B, #0B3A2C 60%, #082C21);
+  --sp-ui-pl-target: 3px solid #F8C42E;
+  --sp-ui-pl-target-fill: rgba(248,196,46,0.28);
+  --sp-ui-pl-target-glow: 0 0 8px rgba(248,196,46,0.55);
+  --sp-ui-pl-label-bg: #0B3A2C;
+  --sp-ui-pl-line: #9A7420;
+  --sp-ui-pl-ring: 0 0 0 1.5px #E3B43C, 0 0 0 2.2px #9A7420;
+  --sp-ui-pl-pick: 0 0 0 1.5px #E3B43C, 0 0 0 2.2px #9A7420;
+}
+
+/* Regal interim (Checkpoint A review, 2026-12-15): until plan Task 7 styles each screen, the ivory surfaces Regal shares with
+   Clean read in ink, not in Regal's cream text. Each Task 7 commit removes its screen's selectors from this list. */
+[data-theme="regal"] :is(.sp-notice-card, .sp-notice-button.sp-notice-quiet, .sp-rw-row, .jg-dialog, .jg-code, .cp-sheet, .cn-note, .cn-card, .cn-secondary, .lba-btn, .lba-search, .lbd-size select, .sp-confirm, .cc-close) { --sp-color-text: #13241D; --sp-color-text-muted: #4C5E53; color: #13241D; }
+/* The unavailable modes stay dark emerald with muted text, and the selected tile keeps its gold. */
+[data-theme="regal"] .lw-mode[data-dim] { color: var(--sp-ui-lw-dim-text); }
+[data-theme="regal"] .lw-mode[aria-checked="true"] { color: #13241D; }
+
+/* Regal 12 theme words (12 --regal frames): gold Cinzel on a dark emerald stroke. */
+[data-theme="regal"] {
+  --sp-ui-fx-word-font: 900 40px/1 var(--sp-font-display);
+  --sp-ui-fx-word: #F8C42E;
+  --sp-ui-fx-word-shadow: 0 0 14px rgba(248,196,46,0.55);
+  --sp-ui-fx-word-stroke: 3px #062419;
+  --sp-ui-fx-double-size: 26px;
+  --sp-ui-fx-home-size: 22px;
+  --sp-ui-fx-home: #F8C42E;
+  --sp-ui-fx-home-shadow: 0 0 14px rgba(248,196,46,0.55);
+  --sp-ui-fx-allhome-size: 56px;
+  --sp-ui-fx-allhome: #F8C42E;
+  --sp-ui-fx-allhome-shadow: 0 0 14px rgba(248,196,46,0.55);
+}
+
+/* Regal 15 / 16 / 17 sheets and 12 / 15 bubbles (11–19 --regal frames): ivory with a gold edge, ink text, emerald Close and chosen tab. */
+[data-theme="regal"] {
+  --sp-ui-sh-bg: #F2ECDD;
+  --sp-ui-sh-edge: 3px solid #E3B43C;
+  --sp-ui-sh-shadow: 0 0 0 1.5px #9A7420, 0 12px 36px rgba(0,0,0,0.5);
+  --sp-ui-sh-text: #13241D;
+  --sp-ui-sh-muted: #4C5E53;
+  --sp-ui-sh-line-muted: #4C5E53;
+  --sp-ui-sh-row: #F2ECDD;
+  --sp-ui-sh-row-alt: #EAE2CC;
+  --sp-ui-sh-close-bg: linear-gradient(180deg, #145A45, #0B3A2C);
+  --sp-ui-sh-close-text: #F8C42E;
+  --sp-ui-sh-tabs: #E4D9BF;
+  --sp-ui-sh-tab-on-bg: #0B3A2C;
+  --sp-ui-sh-tab-on-text: #F8C42E;
+  --sp-ui-sh-tab-off-text: #13241D;
+  --sp-ui-sh-rank-edge: 2px solid #C9B98F;
+  --sp-ui-sh-rank-bg: #F2ECDD;
+  --sp-ui-sh-lead-edge: 3px solid #E3B43C;
+  --sp-ui-sh-lead-bg: #FBF1D0;
+  --sp-ui-sh-pill-edge: 1.5px solid #C9B98F;
+  --sp-ui-sh-pill-bg: #F2ECDD;
+  --sp-ui-sh-pill-text: #13241D;
+  --sp-ui-sh-tag-kill: #C8102E;
+  --sp-ui-bb-edge: 1.5px solid #E3B43C;
+  --sp-ui-bb-bg: #F2ECDD;
+  --sp-ui-bb-text: #13241D;
+  --sp-ui-bb-name: #4C5E53;
+  --sp-ui-bb-shadow: 0 0 0 1px #9A7420, 0 4px 12px rgba(0,0,0,0.4);
+  --sp-ui-cn-wash: rgba(3,20,14,0.66);
+  --sp-ui-gb-scrim: rgba(3,20,14,0.62);
+}
+
+/* Regal Task 11 batch 2 (11 and 14 --regal frames): the Seven panel is cream with an ink edge; the Pass strip is emerald with gold text. */
+[data-theme="regal"] {
+  --sp-ui-sv-edge: 2px solid #111111;
+  --sp-ui-sv-bg: #F2ECDD;
+  --sp-ui-sv-text: #13241D;
+  --sp-ui-sv-muted: #595959;
+  --sp-ui-ps-btn: #0B3A2C;
+  --sp-ui-ps-btn-text: #F8C42E;
+}
+
+/* Regal Task 11 batch 3 (15–17 --regal frames): the sheets reuse Clean's controls, so pills and rows have ink edges on white, and the message log is pale grey. */
+[data-theme="regal"] {
+  --sp-ui-sh-pill-edge: 2px solid #111111;
+  --sp-ui-sh-pill-bg: #FFFFFF;
+  --sp-ui-sh-rank-edge: 2px solid #111111;
+  --sp-ui-sh-rank-bg: #FFFFFF;
+  --sp-ui-sh-row: #FFFFFF;
+  --sp-ui-sh-row-alt: #FFFFFF;
+  --sp-ui-sh-log: #F4F4F4;
+  --sp-ui-sh-tabs: #F4F4F4;
+}

@@ -1,0 +1,28 @@
+/* Confirm card (09 leave-confirm frames). */
+.sp-scrim { position: absolute; inset: 0; z-index: 20; background: var(--sp-ui-gb-scrim); }
+.sp-confirm {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 330px;
+  z-index: 21;
+  box-sizing: border-box;
+  padding: 22px;
+  border: var(--sp-ui-gb-modal-edge, var(--sp-ui-gb-line));
+  border-radius: 22px;
+  background: var(--sp-ui-gb-modal-bg, var(--sp-color-surface));
+  color: var(--sp-ui-gb-modal-text, var(--sp-color-text));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sp-confirm h2 { margin: 0 0 4px; text-align: center; font: 900 24px var(--sp-font-body); }
+.sp-confirm button { border-radius: 14px; cursor: pointer; }
+.sp-confirm-danger { height: 52px; border: 2px solid var(--sp-ui-gb-leave); background: var(--sp-ui-gb-leave); color: var(--sp-ui-gb-white); font: 900 17px var(--sp-font-body); }
+.sp-confirm-safe { height: 48px; border: var(--sp-ui-gb-stay-edge); background: var(--sp-ui-gb-modal-bg, var(--sp-color-surface)); color: var(--sp-ui-gb-stay-text, var(--sp-ui-gb-modal-text, var(--sp-color-text))); font: 800 16px var(--sp-font-body); }
+
+/* Q12 create choice (Blake, 2026-12-07): the box, then a small ✕ under it. */
+.cc-wrap { position: absolute; left: 40px; right: 40px; top: 300px; z-index: 21; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cc-wrap .cc-box { position: static; width: 100%; }
+.cc-rejoin { height: 52px; border: 0; border-radius: 14px; background: var(--sp-color-accent); color: var(--sp-color-on-accent); font: 900 17px var(--sp-font-body); cursor: pointer; }
+.cc-close { width: 44px; height: 44px; border: var(--sp-ui-gb-stay-edge, 2px solid var(--sp-color-text-muted)); border-radius: 50%; background: var(--sp-ui-gb-modal-bg, var(--sp-color-surface)); color: var(--sp-color-text); font: 800 18px var(--sp-font-body); cursor: pointer; }

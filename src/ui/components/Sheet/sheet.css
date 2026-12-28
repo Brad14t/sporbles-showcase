@@ -1,0 +1,37 @@
+/* 15–17 sheets (frames: left/right 14, bottom level with the hand box, 18/16/12 padding, 14 gap). */
+.sh {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  /* Level with the hand box's bottom (the frames' 53 pt, moved down with the board: --gb-shift). */
+  bottom: calc(var(--sp-safe-bottom) + 19px - var(--gb-shift, 0px));
+  /* Blake, 2026-12-05: at most up to just under the turn bar; then only the list scrolls. */
+  max-height: calc(100% - var(--sp-safe-top) - 96px - var(--sp-safe-bottom) - 19px + var(--gb-shift, 0px));
+  z-index: 12;
+  box-sizing: border-box;
+  padding: 18px 16px 12px;
+  border: var(--sp-ui-sh-edge);
+  border-radius: var(--sp-ui-sh-radius);
+  background: var(--sp-ui-sh-bg);
+  box-shadow: var(--sp-ui-sh-shadow);
+  color: var(--sp-ui-sh-text);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: Inter, system-ui, sans-serif;
+}
+.sh-title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 900; }
+.sh-scroll { min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 4px; }
+.sh-close {
+  flex-shrink: 0;
+  margin-top: 4px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sp-ui-sh-close-bg);
+  color: var(--sp-ui-sh-close-text);
+  font: 900 18px Inter, system-ui, sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+.sh:focus { outline: none; }

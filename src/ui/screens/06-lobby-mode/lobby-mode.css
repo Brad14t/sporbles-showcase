@@ -1,0 +1,138 @@
+/* 06 Lobby · mode & settings (docs/design/screens/06-lobby-mode). Back, toggles and Start reuse 03 and 04 styles. */
+.lm-head { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.lm-title { margin: 0; flex: 1; font: var(--sp-type-weight-black) 28px var(--sp-font-display); }
+.lm-code { font-size: 15px; font-weight: 800; letter-spacing: 1px; color: var(--sp-color-text-muted); }
+
+.lm-banner { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--sp-ui-lm-banner); display: flex; align-items: center; gap: 12px; }
+.lm-banner-text { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 19px; }
+.lm-banner-title { font-weight: 800; }
+.lm-fight { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--sp-color-accent); color: var(--sp-color-on-accent); font: 800 16px var(--sp-font-body); }
+
+.lm-diagram { position: relative; align-self: center; width: 150px; height: 150px; margin: 18px 0 20px; }
+.lm-diagram svg { position: absolute; inset: 0; }
+.lm-track { fill: none; stroke: var(--sp-ui-lm-track); stroke-linejoin: round; }
+.lm-lane { fill: none; stroke: var(--sp-ui-lm-lane); stroke-linecap: round; }
+.lm-seat-pos { position: absolute; width: 0; height: 0; }
+.lm-seat.sp-marble { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-width: 1.5px; box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.lm-label { position: absolute; max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 800; line-height: 1; }
+
+.lm-teams { display: none; }
+.lm-ffa { display: none; }
+
+.lm-seats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lm-row { min-height: 60px; box-sizing: border-box; padding: 0 8px 0 10px; border: var(--sp-ui-tile-border); border-radius: 14px; background: var(--sp-color-surface); display: flex; align-items: center; gap: 8px; }
+.lm-row[data-tappable] { cursor: pointer; }
+.lm-row[data-swap] { background: var(--sp-ui-lw-swap); box-shadow: 0 0 0 2px var(--sp-color-accent); }
+.lm-swap-tag { background: var(--sp-color-accent); color: var(--sp-color-on-accent); border-color: transparent; }
+[data-theme="retro"] .lm-swap-tag > span { display: none; }
+.lm-num { width: 16px; font-size: 15px; font-weight: 800; color: var(--sp-color-text-muted); }
+.lm-color { width: 60px; height: 44px; flex-shrink: 0; gap: 4px; padding: 0 7px; border: var(--sp-ui-tile-border); border-radius: 12px; background: none; display: flex; align-items: center; justify-content: space-between; }
+.lm-color .sp-marble { width: 24px; height: 24px; }
+/* Other players' colours: the marble alone, in the same slot so rows stay aligned. */
+.lm .lm-color[data-static] { border-color: transparent; }
+.lm-chev { width: 7px; height: 7px; margin: 0 2px 4px 0; border-right: 2.5px solid var(--sp-color-text); border-bottom: 2.5px solid var(--sp-color-text); transform: rotate(45deg); }
+.lm-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lm-name { display: flex; min-width: 0; font-size: 17px; font-weight: 700; }
+.lm-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lm-host { flex-shrink: 0; margin-left: 4px; white-space: nowrap; }
+.lm-clash { display: flex; white-space: nowrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sp-color-text-muted); }
+/* DESIGN-SPEC §6.E: fists punch and dissolve, looping, on the clashing rows only. */
+.lm-fists span { display: inline-block; animation: lm-punch-l 1.4s ease-in-out infinite; }
+.lm-fists span + span { animation-name: lm-punch-r; }
+@keyframes lm-punch-l { 0%, 100% { transform: translateX(-4px); opacity: 0.4; } 45% { transform: translateX(2px); opacity: 1; } }
+@keyframes lm-punch-r { 0%, 100% { transform: translateX(4px); opacity: 0.4; } 45% { transform: translateX(-2px); opacity: 1; } }
+.lm-tag { flex-shrink: 0; white-space: nowrap; padding: 4px 8px; border: var(--sp-ui-tile-border); border-radius: 999px; font-size: 12px; font-weight: 800; }
+
+.lm-rules { margin-top: 0; }
+.lm-rule { flex-direction: column; align-items: stretch; }
+.lm-rule-top { display: flex; align-items: center; gap: 14px; }
+.lm-length { margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--sp-ui-lm-dash); display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.lm-length > span:first-child { flex: 1; }
+.lm-length-value { width: 60px; height: 40px; box-sizing: border-box; border: var(--sp-ui-tile-border); border-radius: 10px; background: var(--sp-color-surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+.lm-unit { display: flex; border: var(--sp-ui-tile-border); border-radius: 10px; overflow: hidden; }
+.lm-unit span { min-width: 48px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+.lm-unit [aria-checked="true"] { background: var(--sp-color-accent); color: var(--sp-color-on-accent); }
+.lm-fight-first { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--sp-ui-error); }
+.lm-start-wrap { margin-top: 0; padding-top: 0; }
+
+/* Retro */
+[data-theme="retro"] .lm-title { text-align: center; white-space: nowrap; font: clamp(14px, 5vw, 22px) var(--sp-font-display); color: var(--sp-color-text); text-shadow: 0 0 10px var(--sp-color-magenta); }
+[data-theme="retro"] .lm-code { font: 13px var(--sp-font-display); color: var(--sp-color-yellow); }
+[data-theme="retro"] .lm-banner { border: 3px solid var(--sp-ui-error); border-radius: 12px; background: var(--sp-ui-error-bg); }
+[data-theme="retro"] .lm-banner-title { font: 13px var(--sp-font-display); color: var(--sp-ui-error); }
+[data-theme="retro"] .lm-fight { border-radius: 10px; background: var(--sp-ui-error); color: var(--sp-ui-panel); box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25); font: 13px var(--sp-font-display); }
+[data-theme="retro"] .lm-teams, [data-theme="christmas"] .lm-teams { display: flex; justify-content: space-around; align-items: center; padding: 10px; border-radius: 14px; }
+[data-theme="retro"] .lm-teams { border: 3px solid var(--sp-ui-retro-tile); background: var(--sp-ui-board-bg); }
+[data-theme="retro"] .lm-ffa, [data-theme="christmas"] .lm-ffa { display: block; margin: 0; text-align: center; }
+[data-theme="retro"] .lm-ffa { font: 11px var(--sp-font-display); color: var(--sp-color-yellow); }
+.lm-team-wrap { display: flex; align-items: center; gap: 18px; }
+.lm-team-label { white-space: nowrap; }
+.lm-team { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; }
+.lm-team-member { display: flex; align-items: center; gap: 6px; }
+.lm-dot.sp-marble { width: 14px; height: 14px; border-width: 1px; box-shadow: none; }
+[data-theme="retro"] .lm-team-label { font: 11px var(--sp-font-display); color: var(--sp-color-text-muted); }
+[data-theme="retro"] .lm-vs { font: 20px var(--sp-font-display); color: var(--sp-color-yellow); text-shadow: 2px 2px 0 var(--sp-color-magenta); }
+[data-theme="retro"] .lm-row { border: 3px solid var(--sp-ui-retro-tile); border-radius: 10px; background: var(--sp-ui-board-bg); }
+[data-theme="retro"] .lm-row[data-clash] { border-color: var(--sp-ui-error); box-shadow: 0 0 10px var(--sp-ui-error); }
+[data-theme="retro"] .lm-clash { color: var(--sp-ui-error); }
+[data-theme="retro"] .lm-num { font: 10px var(--sp-font-display); }
+[data-theme="retro"] .lm-color { border: 3px solid var(--sp-color-border); border-radius: 8px; }
+/* Retro marbles (docs/design 06 retro): --m border, opaque pastel gloss, neon glow. The shared token's var(--m) border is empty here (--m is set on the marble), so the finish is spelled out. */
+[data-theme="retro"] .lm-color .sp-marble, [data-theme="retro"] .lm-dot.sp-marble { background: radial-gradient(circle at 35% 30%, #FFFFFF 0 10%, color-mix(in srgb, var(--m) 30%, #FFFFFF) 30%, color-mix(in srgb, var(--m) 50%, #FFFFFF) 100%); border: 2.2px solid var(--m); }
+[data-theme="retro"] .lm-color .sp-marble { width: 22px; height: 22px; box-shadow: 0 0 6px var(--m), 0 0 13px color-mix(in srgb, var(--m) 40%, transparent); }
+[data-theme="retro"] .lm-dot.sp-marble { width: 12px; height: 12px; border-width: 2px; box-shadow: 0 0 3px var(--m), 0 0 7px color-mix(in srgb, var(--m) 40%, transparent); }
+[data-theme="retro"] .lm-seat.sp-marble { border: 1.5px solid rgba(17,17,17,0.5); background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.8) 0 12%, rgba(255,255,255,0) 32%), var(--m); }
+[data-theme="retro"] .lm-chev { width: 0; height: 0; margin: 0; border: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--sp-color-cyan); transform: none; }
+/* The frame's pixel label; 11 px would run into the team tag on a 393 pt row. */
+[data-theme="retro"] .lm-clash { font: 9px var(--sp-font-display); }
+[data-theme="retro"] .lm-tag { padding: 3px 6px; }
+[data-theme="retro"] .lm-fists { display: none; }
+[data-theme="retro"] .lm-tag { border: 2px solid var(--sp-color-cyan); border-radius: 4px; color: var(--sp-color-cyan); font: 11px var(--sp-font-display); }
+[data-theme="retro"] .lm-length-value { border: 3px solid var(--sp-color-cyan); color: var(--sp-color-yellow); background: none; font: 16px var(--sp-font-display); }
+[data-theme="retro"] .lm-unit { border: 3px solid var(--sp-color-cyan); }
+[data-theme="retro"] .lm-unit span { font: 12px var(--sp-font-display); color: var(--sp-color-cyan); }
+[data-theme="retro"] .lm-unit [aria-checked="true"] { background: var(--sp-color-cyan); color: var(--sp-ui-panel); }
+[data-theme="retro"] .lm-fight-first { font: 10px var(--sp-font-display); }
+[data-theme="retro"] .lm-start-wrap { margin-top: 0; }
+
+/* Christmas */
+[data-theme="christmas"] .lm-title { text-align: center; font: var(--sp-type-weight-bold) 40px var(--sp-font-display); color: var(--sp-color-text); text-shadow: 0 3px 0 var(--sp-color-accent-dark); }
+[data-theme="christmas"] .lm-code { padding: 6px 14px; border-radius: 999px; background: var(--sp-color-surface); color: var(--sp-color-accent); font: var(--sp-type-weight-bold) 15px var(--sp-font-ui); letter-spacing: 2px; }
+[data-theme="christmas"] .lm-banner { border: 3px dashed var(--sp-color-gold); background: var(--sp-ui-rejoin-bg); }
+[data-theme="christmas"] .lm-banner-title { font: var(--sp-type-weight-bold) 17px var(--sp-font-ui); color: var(--sp-color-gold); }
+[data-theme="christmas"] .lm-fight { background: var(--sp-ui-gift-red); color: var(--sp-color-text); font: var(--sp-type-weight-bold) 16px var(--sp-font-ui); }
+[data-theme="christmas"] .lm-track { stroke: var(--sp-color-gold); }
+[data-theme="christmas"] .lm-teams { border: var(--sp-ui-card-border); background: var(--sp-ui-card); }
+[data-theme="christmas"] .lm-ffa { font: var(--sp-type-weight-bold) 16px var(--sp-font-ui); color: var(--sp-color-gold); }
+[data-theme="christmas"] .lm-team-label { padding: 3px 10px; border-radius: 999px; color: var(--sp-color-text); font: var(--sp-type-weight-bold) 14px var(--sp-font-ui); }
+[data-theme="christmas"] [data-team="A"].lm-team-label, [data-theme="christmas"] .lm-tag[data-team="A"] { background: var(--sp-ui-gift-red); }
+[data-theme="christmas"] [data-team="B"].lm-team-label, [data-theme="christmas"] .lm-tag[data-team="B"] { background: var(--sp-ui-gift-green); }
+[data-theme="christmas"] [data-team="C"].lm-team-label, [data-theme="christmas"] .lm-tag[data-team="C"] { background: var(--sp-ui-gift-blue); }
+[data-theme="christmas"] .lm-vs { font: var(--sp-type-weight-bold) 30px var(--sp-font-display); color: var(--sp-color-text); text-shadow: 2px 2px 0 var(--sp-color-accent); }
+[data-theme="christmas"] .lm-row { border: var(--sp-ui-card-border); border-radius: 16px; background: var(--sp-ui-card); }
+[data-theme="christmas"] .lm-row[data-clash] { border-color: var(--sp-color-gold); }
+[data-theme="christmas"] .lm-name { font: var(--sp-type-weight-bold) 16px var(--sp-font-ui); }
+[data-theme="christmas"] .lm-host { margin-left: 2px; }
+[data-theme="christmas"] .lm-color { border: 2px solid var(--sp-ui-xmas-tile); }
+[data-theme="christmas"] .lm-chev { width: 0; height: 0; margin: 0; border: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--sp-color-gold); transform: none; }
+[data-theme="christmas"] .lm-clash { color: var(--sp-color-gold); }
+[data-theme="christmas"] .lm-tag { border: 0; color: var(--sp-color-text); font-family: var(--sp-font-ui); }
+[data-theme="christmas"] .lm-length-value { border: 0; color: var(--sp-color-text-on-surface); }
+[data-theme="christmas"] .lm-unit { border: 3px solid var(--sp-color-gold); }
+[data-theme="christmas"] .lm-unit [aria-checked="true"] { background: var(--sp-color-gold); color: var(--sp-color-text-on-surface); }
+[data-theme="christmas"] .lm-fight-first { color: var(--sp-color-gold); font-family: var(--sp-font-ui); }
+
+/* Live (phase-4-online): the colour picker under your own row, and the editable turn length. */
+.lm-row:has(.lm-swatches) { flex-wrap: wrap; }
+.lm-swatches { flex: 0 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 10px 2px 2px; }
+.lm-swatch { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; }
+.lm-swatch[aria-checked="true"] { border-color: var(--sp-color-text); }
+.lm-length-input { font: inherit; font-size: 20px; font-weight: 800; text-align: center; color: inherit; }
+.lm-length-input:disabled { opacity: 0.5; }
+.lm-unit [role="radio"] { cursor: pointer; }
+
+/* online-bots §6.E: the line under a disabled Start (R-15.5) and the locked leaderboard row. */
+.lm-need-people { margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--sp-color-text-muted); }
+[data-theme="retro"] .lm-need-people { font: 10px var(--sp-font-display); }
+[data-theme="christmas"] .lm-need-people { font-family: var(--sp-font-ui); }
+.st-switch[data-locked] { opacity: 0.45; }

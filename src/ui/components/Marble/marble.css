@@ -1,0 +1,135 @@
+/* Marbles and dots (09 frames). The colour is --m; everything else is the theme's finish. */
+.gb-marble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid var(--sp-ui-gb-marble-edge);
+  background: var(--sp-ui-gloss), var(--m);
+  box-shadow: 0 1px 3px var(--sp-ui-shade-35), inset 0 -2px 3px var(--sp-ui-shade-20);
+  transition: transform 450ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.gb-marble-cap, .gb-dot-cap, .gb-dot-shine { display: none; }
+[data-theme="none"] .gb-marble { box-shadow: none; }
+[data-theme="retro"] .gb-marble {
+  border: 1.8px solid var(--m);
+  background: radial-gradient(circle at 35% 30%, var(--sp-ui-gb-white) 0 10%, color-mix(in srgb, var(--m) 30%, var(--sp-ui-gb-white)) 30%, color-mix(in srgb, var(--m) 50%, var(--sp-ui-gb-white)) 100%);
+  box-shadow: 0 0 calc(var(--h, 14px) * 0.35) var(--m);
+}
+[data-theme="christmas"] .gb-marble {
+  border: 0;
+  background: radial-gradient(circle at 34% 30%, var(--sp-ui-gb-white) 0 9%, color-mix(in srgb, var(--m) 55%, var(--sp-ui-gb-white)) 20%, var(--m) 55%, color-mix(in srgb, var(--m) 65%, var(--sp-ui-gb-black)) 100%);
+  box-shadow: inset -1.1px -1.4px 2.1px var(--sp-ui-shade-25), 0 1.1px 2.1px var(--sp-ui-shade-35);
+}
+[data-theme="christmas"] .gb-marble-cap {
+  display: block;
+  position: absolute;
+  left: 32%;
+  top: -14%;
+  width: 36%;
+  height: 20%;
+  border-radius: 2px 2px 1px 1px;
+  background: var(--sp-ui-gb-gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gb-marble { transition: none; }
+}
+
+.gb-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--m);
+  border: 1px solid var(--sp-ui-gb-dot-edge);
+}
+[data-theme="retro"] .gb-dot {
+  border: 2px solid var(--m);
+  background: radial-gradient(circle at 35% 30%, var(--sp-ui-gb-white) 0 10%, color-mix(in srgb, var(--m) 30%, var(--sp-ui-gb-white)) 30%, color-mix(in srgb, var(--m) 50%, var(--sp-ui-gb-white)) 100%);
+  box-shadow: 0 0 3px var(--m), 0 0 7px color-mix(in srgb, var(--m) 40%, transparent);
+}
+[data-theme="christmas"] .gb-dot {
+  border: 0;
+  margin-top: calc(var(--d) * 0.12);
+  background: radial-gradient(circle at 34% 30%, var(--sp-ui-gb-white) 0 9%, color-mix(in srgb, var(--m) 55%, var(--sp-ui-gb-white)) 20%, var(--m) 55%, color-mix(in srgb, var(--m) 65%, var(--sp-ui-gb-black)) 100%);
+  box-shadow: inset -1px -1.2px 1.8px var(--sp-ui-shade-25), 0 0 4px color-mix(in srgb, var(--m) 47%, transparent);
+}
+[data-theme="christmas"] .gb-dot-shine {
+  display: block;
+  position: absolute;
+  left: 22%;
+  bottom: 50%;
+  width: 18%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--sp-ui-gb-cap-hl);
+  transform: rotate(25deg);
+}
+[data-theme="christmas"] .gb-dot-cap {
+  display: block;
+  position: absolute;
+  left: 33%;
+  top: -16%;
+  width: 34%;
+  height: 16%;
+  border-radius: 2px 2px 1px 1px;
+  background: var(--sp-ui-gb-gold);
+  box-shadow: 0 1px 0 var(--sp-ui-shade-25);
+}
+
+/* 10 Card choices: the pick ring (09 card- and marble-selected frames). */
+.gb-marble[data-ring] { z-index: 4; box-shadow: 0 1px 3px var(--sp-ui-shade-35), inset 0 -2px 3px var(--sp-ui-shade-20), var(--sp-ui-pl-pick); }
+.gb-marble[data-ring="picked"] { box-shadow: 0 1px 3px var(--sp-ui-shade-35), inset 0 -2px 3px var(--sp-ui-shade-20), var(--sp-ui-pl-ring); }
+[data-theme="retro"] .gb-marble[data-ring] { box-shadow: 0 0 calc(var(--h, 14px) * 0.35) var(--m), var(--sp-ui-pl-pick); }
+[data-theme="retro"] .gb-marble[data-ring="picked"] { box-shadow: 0 0 calc(var(--h, 14px) * 0.35) var(--m), var(--sp-ui-pl-ring); }
+[data-theme="christmas"] .gb-marble[data-ring] { outline: 2px solid var(--sp-ui-gb-white); outline-offset: 1px; box-shadow: var(--sp-ui-pl-pick); }
+[data-theme="christmas"] .gb-marble[data-ring="picked"] { outline-width: 3px; box-shadow: var(--sp-ui-pl-ring); }
+
+/* §14.4 / Q11: while a marble walks spot by spot or flies back in its arc, each step is a short glide. */
+.gb-marble[data-step] { z-index: 5; transition: transform 120ms linear; }
+
+/* Regal: polished gems in a gold bezel (1.5 px #E3B43C + 0.7 px #9A7420), at 0.86 × the hole (regal.md §1, §6). */
+[data-theme="regal"] .gb-marble {
+  border: 0;
+  /* In the transform (Marble.tsx), after the translate: the separate `scale` property would shrink the translate too. */
+  --gem-scale: 0.86;
+  background: radial-gradient(circle at 34% 28%, #FFFFFF 0 10%, color-mix(in srgb, var(--m) 65%, #FFFFFF) 22%, var(--m) 52%, color-mix(in srgb, var(--m) 55%, #000000) 100%);
+  box-shadow: 0 0 0 1.5px #E3B43C, 0 0 0 2.2px #9A7420, 0 1.2px 2.2px rgba(0,0,0,0.45);
+}
+[data-theme="regal"] .gb-dot {
+  border: 0;
+  background: radial-gradient(circle at 34% 28%, #FFFFFF 0 10%, color-mix(in srgb, var(--m) 65%, #FFFFFF) 22%, var(--m) 52%, color-mix(in srgb, var(--m) 55%, #000000) 100%);
+  box-shadow: 0 0 0 1.5px #E3B43C, 0 0 0 2.2px #9A7420, 0 1.4px 2.5px rgba(0,0,0,0.45);
+}
+/* Blake iPhone 2026-12-15 A: a 2 px outline merged into the gold bezel and barely showed. Playable = a gold dashed ring
+   drawn 6 px clear of the gem (painted dashes in a 3 px band, as the switch ring does: WebKit draws small dashed
+   borders as three long dashes), pulsing; picked = a solid white ring 2 px off the gem. Both carry a dark edge so they read on ivory. */
+[data-theme="regal"] .gb-marble[data-ring]::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#F8C42E 0 20deg, transparent 20deg 40deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  filter: drop-shadow(0 0 1px #13241D) drop-shadow(0 0 3px rgba(248,196,46,0.9));
+  animation: rg-playable 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+[data-theme="regal"] .gb-marble[data-ring="picked"]::after {
+  inset: -5px;
+  background: #FFFFFF;
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  filter: drop-shadow(0 0 1px #13241D) drop-shadow(0 0 1px #13241D) drop-shadow(0 0 1px #13241D);
+  animation: none;
+}
+@keyframes rg-playable { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="regal"] .gb-marble[data-ring]::after { animation: none; }
+}
